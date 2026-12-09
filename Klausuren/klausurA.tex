@@ -1,0 +1,333 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{get-klausur}
+\renewcommand{\klausurbuchstabe}{A}
+\renewcommand{\blattnr}{A}
+
+\begin{document}
+
+\deckblatt{90}{%
+\begin{tabular}{|l|*{7}{c|}c|}\hline
+Aufgabe & 1 & 2 & 3 & 4 & 5 & 6 & 7 & $\Sigma$\\\hline
+Thema & \scriptsize Messung & \scriptsize Netzwerk & \scriptsize Schaltvorg. & \scriptsize Effektivw. & \scriptsize Zeigerbild & \scriptsize Schwingkr. & \scriptsize Bode & \\\hline
+max.\ Punkte & 10 & 12 & 14 & 12 & 16 & 12 & 14 & 90\\\hline
+erreicht & & & & & & & & \\\hline
+\end{tabular}}
+
+\ifloesung
+\begin{tcolorbox}[colback=loesungfarbe!6,colframe=loesungfarbe,boxrule=0.5pt,arc=2pt,fontupper=\small]
+\textbf{Herkunft der Aufgaben:} zusammengestellt aus \emph{GET\_Musterloesungen.pdf} (Aufgaben 2, 10, 18, 21, 31, 35, 43), teilweise leicht angepasst und mit Zahlen nachgerechnet. Die Punkte in eckigen Klammern sind ein Vorschlag für die Bewertung; Folgefehler werden nicht erneut abgezogen.
+\end{tcolorbox}
+\fi
+
+\newpage
+% ===================================================================
+\begin{kaufgabe}{Messbereichserweiterung eines Spannungsmessers}{10}{GET 1}
+Ein Spannungsmesser mit dem Innenwiderstand $R_\text{i}$ hat den Messbereich $\SI{0}{V}\dots\SI{10}{V}$. Mit einem externen Widerstand $R_\text{a}$ soll der Messbereich auf $\SI{50}{V}$ erweitert werden.
+\begin{teilaufgaben}
+  \item Zeichnen Sie das vollständige Schaltbild der Messbereichserweiterung. \pkt{3}
+  \item Wie groß muss $R_\text{a}$ gewählt werden? \pkt{3}
+  \item Die Messschaltung wird an die Klemmen A und B der folgenden Schaltung angeschlossen. Berechnen Sie die Spannung $U_\text{M}$ am Messwerk und den angezeigten Wert $U_\text{A}$ (Skala $0\dots\SI{50}{V}$) in Abhängigkeit von allen Widerständen und dem Strom $I_0$. \pkt{4}
+\end{teilaufgaben}
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) to[I, l=$I_0$] (0,2.5) to[R, l=$R_1$] (2.5,2.5) -- (3.5,2.5) node[ocirc]{} node[right]{A};
+  \draw (2.5,2.5) to[R, l_=$R_2$, *-*] (2.5,0);
+  \draw (0,0) -- (3.5,0) node[ocirc]{} node[right]{B};
+\end{circuitikz}
+\end{center}
+\platz{4cm}
+\end{kaufgabe}
+
+\begin{loesung}
+\schritt{a) Schaltbild\hfill[3~P]}
+$R_\text{a}$ in \emph{Reihe} zum Messwerk; die zu messende Spannung $U\le\SI{50}{V}$ liegt an der Reihenschaltung, am Messwerk liegt $U_\text{M}\le\SI{10}{V}$.
+\begin{center}
+\begin{circuitikz}
+  \draw (0,2.2) node[ocirc]{} to[R, l=$R_\text{a}$] (2.5,2.2) -- (4.5,2.2);
+  \draw (2.5,2.2) to[R, l_=$R_\text{i}$, *-*] (2.5,0);
+  \draw (4.5,2.2) to[rmeter, t=V, v^=$U_\text{M}$] (4.5,0) -- (0,0) node[ocirc]{};
+  \draw (0,2.2) to[open, v<=$U$] (0,0);
+\end{circuitikz}
+\end{center}
+(Das Symbol V steht für die ideale Anzeige, $R_\text{i}$ für den Innenwiderstand des Geräts.)
+\schritt{b) Vorwiderstand\hfill[3~P]}
+Spannungsteiler: $\dfrac{U_\text{M}}{U} = \dfrac{R_\text{i}}{R_\text{i}+R_\text{a}} = \dfrac{\SI{10}{V}}{\SI{50}{V}}$ \ $\Rightarrow$ \ $\ergebnis{R_\text{a} = 4R_\text{i}}$
+\schritt{c) Anzeige\hfill[4~P]}
+$R_1$ liegt in Reihe zur idealen Stromquelle und hat keinen Einfluss. Stromteiler zwischen $R_2$ und dem Messzweig $R_\text{a}+R_\text{i}$:
+\[
+  I_\text{M} = I_0\,\frac{R_2}{R_2+R_\text{i}+R_\text{a}},\qquad
+  \ergebnis{U_\text{M} = R_\text{i}I_\text{M} = I_0\,\frac{R_\text{i}R_2}{R_2+R_\text{i}+R_\text{a}}}
+\]
+Die Skala ist auf den $\SI{50}{V}$-Bereich umgerechnet ($U_\text{A} = 5\,U_\text{M}$):
+$\ergebnis{U_\text{A} = I_0\,\dfrac{R_2(R_\text{i}+R_\text{a})}{R_2+R_\text{i}+R_\text{a}} = I_0\,\dfrac{5R_\text{i}R_2}{R_2+5R_\text{i}}}$ -- das ist die Spannung an $R_2$ \emph{mit} angeschlossenem Messgerät (belasteter Teiler, Anzeige kleiner als $I_0R_2$).
+\end{loesung}
+
+% ===================================================================
+\begin{kaufgabe}{Leistung im Widerstandsnetzwerk}{12}{GET 1}
+Die Schaltung wird von einer Gleichspannung $U$ gespeist. Es gilt $R_1 = \SI{12}{\ohm}$, $R_2 = \SI{10}{\ohm}$, $R_3 = \SI{15}{\ohm}$, $R_4 = \SI{18}{\ohm}$. Im Widerstand $R_2$ wird die Leistung $P_{R2} = \SI{22.5}{W}$ umgesetzt.
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) to[V, v<=$U$, i<=$I$] (0,4) to[R, l=$R_1$] (3,4) -- (3,3.6);
+  \draw (2,3.6) -- (4,3.6);
+  \draw (2,3.6) to[R, l_=$R_2$] (2,1.8) -- (4,1.8);
+  \draw (4,3.6) to[R, l=$R_3$] (4,1.8);
+  \draw (3,3.6) node[circ]{}; \draw (3,1.8) node[circ]{} to[R, l=$R_4$] (3,0) -- (0,0);
+\end{circuitikz}
+\end{center}
+Berechnen Sie
+\begin{teilaufgaben}
+  \item die im Widerstand $R_3$ umgesetzte Leistung $P_{R3}$, \pkt{3}
+  \item den Strom $I$, \pkt{3}
+  \item die Spannung $U$, \pkt{4}
+  \item die Energie $W_{R3}$, die in einer Stunde in $R_3$ umgesetzt wird. \pkt{2}
+\end{teilaufgaben}
+\platz{3cm}
+\end{kaufgabe}
+
+\begin{loesung}
+\schritt{a) Leistung in $R_3$\hfill[3~P]}
+$R_2$ und $R_3$ liegen parallel: $U_{23} = \sqrt{P_{R2}R_2} = \SI{15}{V}$, \ $P_{R3} = \dfrac{U_{23}^2}{R_3} = \dfrac{\SI{225}{V^2}}{\SI{15}{\ohm}} = \ergebnis{\SI{15}{W}}$
+\schritt{b) Strom\hfill[3~P]}
+$I_2 = U_{23}/R_2 = \SI{1.5}{A}$, \ $I_3 = U_{23}/R_3 = \SI{1}{A}$, \ $I = I_2+I_3 = \ergebnis{\SI{2.5}{A}}$
+\schritt{c) Spannung\hfill[4~P]}
+$R_\text{ges} = R_1+R_4+\dfrac{R_2R_3}{R_2+R_3} = (12+18+6)\,\si{\ohm} = \SI{36}{\ohm}$, \quad $U = IR_\text{ges} = \ergebnis{\SI{90}{V}}$
+\schritt{d) Energie\hfill[2~P]}
+$W_{R3} = P_{R3}\cdot t = \SI{15}{W}\cdot\SI{3600}{s} = \ergebnis{\SI{54}{kJ}} = \SI{15}{Wh}$
+\end{loesung}
+
+% ===================================================================
+\begin{kaufgabe}{Ladevorgang an einer realen Stromquelle}{14}{GET 1}
+Eine reale Stromquelle (Kurzschlussstrom $I_\text{k}$, Innenleitwert $G_\text{i}$) wird zum Zeitpunkt $t = 0$ auf die Parallelschaltung aus einem Leitwert $G$ und einem vollständig entladenen Kondensator $C$ geschaltet.
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) to[I, l=$I_\text{k}$] (0,3) -- (1.8,3) to[closing switch, l={$t=0$}] (3.6,3) -- (5.4,3);
+  \draw (1.8,3) to[R, l_=$G_\text{i}$, *-*] (1.8,0);
+  \draw (3.6,3) to[R, l_=$G$, *-*] (3.6,0);
+  \draw (5.4,3) to[C, l_=$C$, v^=$u_C(t)$] (5.4,0) -- (0,0);
+\end{circuitikz}
+\end{center}
+\begin{teilaufgaben}
+  \item Berechnen Sie die Spannung $U_\text{s} = u_C(t\to\infty)$ nach Ende des Ladevorgangs. \pkt{3}
+  \item Stellen Sie die Differentialgleichung für $u_C(t)$ auf und bestimmen Sie die Zeitkonstante $\tau$. \pkt{4}
+  \item Berechnen und skizzieren Sie $u_C(t)$. \pkt{5}
+  \item Zu welchem Zeitpunkt $t_1$ gilt $u_C(t_1) = U_\text{s}/2$? \pkt{2}
+\end{teilaufgaben}
+\platz{4cm}
+\end{kaufgabe}
+
+\begin{loesung}
+\schritt{a) Endwert\hfill[3~P]}
+Für $t\to\infty$ ist $C$ ein Leerlauf; $I_\text{k}$ fließt durch $G_\text{i}+G$: \ $\ergebnis{U_\text{s} = \dfrac{I_\text{k}}{G_\text{i}+G}}$
+\schritt{b) Differentialgleichung\hfill[4~P]}
+Knotensatz: $I_\text{k} = (G_\text{i}+G)\,u_C + C\,\dfrac{\mathrm du_C}{\mathrm dt}$ \ $\Rightarrow$ \
+$\dfrac{C}{G_\text{i}+G}\,\dfrac{\mathrm du_C}{\mathrm dt} + u_C = \dfrac{I_\text{k}}{G_\text{i}+G}$, \quad $\ergebnis{\tau = \dfrac{C}{G_\text{i}+G}}$
+\schritt{c) Lösung\hfill[5~P]}
+Ansatz $u_C = k_1+k_2\ee^{-t/\tau}$; Endwert $k_1 = U_\text{s}$, Anfangswert $u_C(0) = 0 \Rightarrow k_2 = -U_\text{s}$:
+\[
+  \ergebnis{u_C(t) = U_\text{s}\left(1-\ee^{-t/\tau}\right)},\quad t\ge0
+\]
+Skizze: Start bei $0$, Tangente im Ursprung schneidet $U_\text{s}$ bei $t = \tau$, nach $5\tau$ praktisch $U_\text{s}$ erreicht.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=8cm,height=3.8cm,axis lines=left,xlabel={$t/\tau$},ylabel={$u_C/U_\text{s}$},xmin=0,xmax=5,ymin=0,ymax=1.15,
+  label style={font=\small},tick label style={font=\small},grid=major,grid style={gray!25}]
+  \addplot[thick,loesungfarbe,domain=0:5,samples=80] {1-exp(-x)};
+  \addplot[dashed,gray] coordinates {(0,0) (1,1)};
+  \addplot[dashed,gray] coordinates {(0,1) (5,1)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\schritt{d) Halbwertszeit\hfill[2~P]}
+$1-\ee^{-t_1/\tau} = \frac12$ \ $\Rightarrow$ \ $\ergebnis{t_1 = \tau\ln2 = \dfrac{C}{G_\text{i}+G}\ln 2}$
+\end{loesung}
+
+% ===================================================================
+\begin{kaufgabe}{Mittelwert, Gleichrichtwert, Effektivwert}{12}{GET 2}
+Eine reale Spannungsquelle mit der Quellenspannung $u_\text{q}(t)$ und dem Innenwiderstand $R$ speist einen Lastwiderstand $R$. Die Spannung $u_\text{q}(t)$ ist periodisch mit dem skizzierten Verlauf (Bereich I: linearer Anstieg von $0$ auf $\SI{4}{V}$; Bereich II: linearer Abfall von $\SI{-2}{V}$ auf $\SI{-4}{V}$).
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) to[V, v<=$u_\text{q}(t)$] (0,2.5) to[R, l=$R$, i=$i(t)$] (3,2.5) to[R, l=$R$, v=$u_R(t)$, -o] (3,0) -- (0,0);
+\end{circuitikz}
+\qquad
+\begin{tikzpicture}[>=Latex,xscale=1.1,yscale=0.32,baseline=(current bounding box.center)]
+  \draw[gray!30] (0,-6) grid[xstep=1,ystep=2] (4,6);
+  \draw[->] (-0.2,0) -- (4.5,0) node[right]{$t$};
+  \draw[->] (0,-6.5) -- (0,7) node[above]{$u_\text{q}/\si{V}$};
+  \foreach \y in {-6,-4,-2,2,4,6} \node[left] at (0,\y) {\small\y};
+  \foreach \x/\l in {1/{T/4},2/{T/2},3/{3T/4},4/T} \node[below] at (\x,-6.2) {\small$\l$};
+  \draw[very thick,hsublau] (0,0) -- (2,4) -- (2,-2) -- (4,-4) -- (4,0);
+  \node at (1,6.8) {\small I}; \node at (3,6.8) {\small II};
+\end{tikzpicture}
+\end{center}
+Berechnen Sie für die Spannung $u_R(t)$ am Lastwiderstand
+\begin{teilaufgaben}
+  \item den Mittelwert $\overline{u_R}$, \pkt{3}
+  \item den Gleichrichtwert $\overline{|u_R|}$, \pkt{3}
+  \item den Effektivwert $U_R$. \pkt{6}
+\end{teilaufgaben}
+\platz{4cm}
+\end{kaufgabe}
+
+\begin{loesung}
+\schritt{Vorüberlegung}
+Spannungsteiler aus zwei gleichen Widerständen: $u_R(t) = u_\text{q}(t)/2$. Bereich I: $u_R = \SI{4}{V}\cdot t/T$ (von $0$ auf $\SI{2}{V}$); Bereich II: $u_R = -\SI{2}{V}\cdot t/T$ (von $\SI{-1}{V}$ auf $\SI{-2}{V}$).
+\schritt{a) Mittelwert\hfill[3~P]}
+Flächen: Bereich I Dreieck $\frac12\cdot\SI{2}{V}\cdot\frac T2$, Bereich II Trapez mit Mittelwert $\SI{-1.5}{V}$:
+\[
+  \overline{u_R} = \frac1T\left(\SI{0.5}{V}\cdot T - \SI{0.75}{V}\cdot T\right) = \ergebnis{\SI{-0.25}{V}}
+\]
+\schritt{b) Gleichrichtwert\hfill[3~P]}
+$\overline{|u_R|} = \SI{0.5}{V}+\SI{0.75}{V} = \ergebnis{\SI{1.25}{V}}$
+\schritt{c) Effektivwert\hfill[6~P]}
+\[
+  U_R^2 = \frac1T\left(\int_0^{T/2}\Big(\frac{\SI{4}{V}}{T}t\Big)^2\mathrm dt + \int_{T/2}^{T}\Big(\frac{\SI{-2}{V}}{T}t\Big)^2\mathrm dt\right)
+  = \frac1T\left(\frac{16\,\si{V^2}}{T^2}\cdot\frac{T^3}{24} + \frac{4\,\si{V^2}}{T^2}\cdot\frac{7T^3}{24}\right) = \frac{11}{6}\,\si{V^2}
+\]
+$\ergebnis{U_R = \sqrt{11/6}\,\si{V} \approx \SI{1.35}{V}}$ \quad (Punkte: Ansatz 2, Integrale 3, Ergebnis 1)
+\end{loesung}
+
+% ===================================================================
+\begin{kaufgabe}{Phasenbedingung und Zeigerbild}{16}{GET 2}
+In der folgenden Schaltung sind $\cx U_0$, $C$ und $R$ bekannt.
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) to[sV, v<=$\cx U_0$] (0,3) to[L, l=$L$, i=$\cx I_L$] (3,3) -- (5,3)
+        to[R, l=$R$, i>^=$\cx I_R$] (5,0) -- (0,0);
+  \draw (3,3) to[C, l_=$C$, i>_=$\cx I_C$, *-*] (3,0);
+\end{circuitikz}
+\end{center}
+\begin{teilaufgaben}
+  \item Für die Kreisfrequenz $\omega = \omega_1$ eilt die Spannung $\cx U_0$ dem Strom $\cx I_R$ um $\pi/2$ voraus. Bestimmen Sie für diesen Fall $L$ als Funktion von $\omega_1$, $C$ und $R$. \pkt{8}
+  \item Zeichnen Sie für den Fall aus a) ein vollständiges Zeigerbild mit allen Strömen und Spannungen ($\cx I_R$ als Bezug, Beispielwerte $\omega_1CR = 1$). \pkt{8}
+\end{teilaufgaben}
+\platz{6cm}
+\end{kaufgabe}
+
+\begin{loesung}
+\schritt{a) Bedingung\hfill[8~P]}
+Strom $\cx I_R$ über den Stromteiler bzw.\ von hinten nach vorn:
+\[
+  \cx I_L = \cx I_R(1+\jj\omega_1CR),\qquad
+  \cx U_0 = \jj\omega_1L\,\cx I_L + R\cx I_R = \cx I_R\big(R - \omega_1^2LCR + \jj\omega_1L\big)
+\]
+$\cx U_0$ eilt $\cx I_R$ um $\ang{90}$ vor $\Leftrightarrow$ $\cx U_0/\cx I_R$ positiv imaginär $\Leftrightarrow$ Realteil null:
+\[
+  R - \omega_1^2LCR = 0\quad\Rightarrow\quad \ergebnis{L = \frac{1}{\omega_1^2C}}
+\]
+(Ansatz 3, Umformung 3, Ergebnis + Vorzeichenprüfung des Imaginärteils 2)
+\schritt{b) Zeigerbild\hfill[8~P]}
+Mit $\omega_1CR = 1$ ist auch $\omega_1L = R$. Bezug $\cx I_R$ reell:
+$\cx U_R = \cx U_C = R\cx I_R$ (in Phase mit $\cx I_R$), \ $\cx I_C = \jj\omega_1C\cx U_C = \jj\cx I_R$, \ $\cx I_L = \cx I_R+\cx I_C = (1+\jj)\cx I_R$, \
+$\cx U_L = \jj\omega_1L\cx I_L = R(-1+\jj)\cx I_R$, \ $\cx U_0 = \cx U_L+\cx U_C = \jj R\cx I_R$.
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=1.6]
+  \draw[->,gray] (-0.3,0) -- (1.6,0) node[right,black]{\small$\Real$};
+  \draw[->,gray] (0,-0.3) -- (0,1.4) node[above,black]{\small$\Imag$};
+  \begin{scope}[-{Latex[length=2.5mm]},very thick]
+  \draw[black] (0,0) -- (1,0) node[below]{$\cx I_R$};
+  \draw[hinweisfarbe] (1,0) -- (1,1) node[right]{$\cx I_C$};
+  \draw[hsublau] (0,0) -- (1,1) node[above left]{$\cx I_L$};
+  \end{scope}
+  \node at (0.7,-0.5) {\small Ströme};
+\end{tikzpicture}\qquad\qquad
+\begin{tikzpicture}[>=Latex,scale=1.6]
+  \draw[->,gray] (-0.3,0) -- (1.6,0) node[right,black]{\small$\Real$};
+  \draw[->,gray] (0,-0.3) -- (0,1.4) node[above,black]{\small$\Imag$};
+  \begin{scope}[-{Latex[length=2.5mm]},very thick]
+  \draw[loesungfarbe] (0,0) -- (1,0) node[below]{$\cx U_C = \cx U_R$};
+  \draw[hsublau] (1,0) -- (0,1) node[pos=0.4,above right]{$\cx U_L$};
+  \draw[red!70!black] (0,0) -- (0,1) node[left]{$\cx U_0$};
+  \end{scope}
+  \node at (0.7,-0.5) {\small Spannungen};
+\end{tikzpicture}
+\end{center}
+Kontrolle: $\cx U_L \perp \cx I_L$ (Spule, $+\ang{90}$), $\cx I_C \perp \cx U_C$ (Kondensator, Strom eilt vor), $\cx U_0\perp\cx I_R$ \checkmark\
+(Bewertung: je Zeiger richtig nach Richtung 1 P, Konsistenz der Zeigerdreiecke 2 P)
+\end{loesung}
+
+% ===================================================================
+\begin{kaufgabe}{Schwingkreis}{12}{GET 2}
+\begin{center}
+\begin{circuitikz}
+  \draw (0,4) node[ocirc]{} -- (2,4) to[R, l=$R$] (2,2.6) -- (1.2,2.6);
+  \draw (2,2.6) -- (2.8,2.6);
+  \draw (1.2,2.6) to[R, l_=$R_2$] (1.2,1.2) -- (2.8,1.2);
+  \draw (2.8,2.6) to[C, l=$C$] (2.8,1.2);
+  \draw (2,2.6) node[circ]{}; \draw (2,1.2) node[circ]{} to[L, l=$L$] (2,0) -- (0,0) node[ocirc]{};
+\end{circuitikz}
+\end{center}
+\begin{teilaufgaben}
+  \item Bestimmen Sie die Resonanzkreisfrequenz $\omega_0$ des Schwingkreises in Abhängigkeit der bekannten Größen $R$, $R_2$, $L$ und $C$. \pkt{7}
+  \item Bestimmen Sie $\lim\limits_{R_2\to\infty}\omega_0$ und begründen Sie das Ergebnis anschaulich. \pkt{2}
+  \item Berechnen Sie die Impedanz des Schwingkreises bei Resonanz. \pkt{3}
+\end{teilaufgaben}
+\platz{4cm}
+\end{kaufgabe}
+
+\begin{loesung}
+\schritt{a) Resonanzfrequenz\hfill[7~P]}
+\[
+  \cx Z = R + \jj\omega L + \frac{R_2}{1+\jj\omega CR_2} = R + \frac{R_2}{1+(\omega CR_2)^2} + \jj\left(\omega L - \frac{\omega CR_2^2}{1+(\omega CR_2)^2}\right)
+\]
+$\Imag\{\cx Z\} = 0$ (mit $\omega_0\neq0$): $L\big(1+(\omega_0CR_2)^2\big) = CR_2^2$ \ $\Rightarrow$
+\[
+  \ergebnis{\omega_0 = \sqrt{\frac{1}{LC}-\frac{1}{C^2R_2^2}}} \qquad(\text{existiert nur für } R_2^2 > L/C)
+\]
+(Admittanz von $R_2\parallel C$ 2, Zerlegung in Re/Im 3, Auflösen 2)
+\schritt{b) Grenzwert\hfill[2~P]}
+$\lim_{R_2\to\infty}\omega_0 = \ergebnis{1/\sqrt{LC}}$: $R_2$ wird zum Leerlauf, übrig bleibt ein idealer Reihenschwingkreis aus $R$, $L$, $C$.
+\schritt{c) Resonanzimpedanz\hfill[3~P]}
+Mit $1+(\omega_0CR_2)^2 = CR_2^2/L$ aus a):
+\[
+  \cx Z(\omega_0) = R + \frac{R_2}{1+(\omega_0CR_2)^2} = \ergebnis{R + \frac{L}{CR_2}}
+\]
+\end{loesung}
+
+% ===================================================================
+\begin{kaufgabe}{Bodediagramm}{14}{GET 2}
+An den Eingang der Schaltung wird eine sinusförmige Wechselspannung $\cx U_1$ beliebiger Frequenz gelegt. Der Ausgang ist unbelastet.
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) node[ocirc]{} to[open, v<=$\cx U_1$] (0,2.5) node[ocirc]{} to[R, l=$9R$] (2.5,2.5) to[L, l=$L$] (5,2.5)
+        to[R, l=$R$, *-*] (5,0) -- (0,0);
+  \draw (5,2.5) -- (6.5,2.5) node[ocirc]{} to[open, v^=$\cx U_2$] (6.5,0) node[ocirc]{} -- (5,0);
+\end{circuitikz}
+\end{center}
+\begin{teilaufgaben}
+  \item Stellen Sie die Übertragungsfunktion $\cx k = \cx U_2/\cx U_1$ auf und bringen Sie sie auf die Form $\cx k = K\cdot\dfrac{1}{1+\jj\omega/\omega_\text{g}}$. \pkt{5}
+  \item Geben Sie die Grenzfrequenz $\omega_\text{g}$ an. \pkt{2}
+  \item Zeichnen Sie das Bodediagramm (Betrag in dB und Phase) mit Asymptoten, Frequenzachse normiert auf $\omega_\text{g}$, für $0{,}01\le\omega/\omega_\text{g}\le100$. \pkt{7}
+\end{teilaufgaben}
+\platz{6cm}
+\end{kaufgabe}
+
+\begin{loesung}
+\schritt{a) Übertragungsfunktion\hfill[5~P]}
+\[
+  \cx k = \frac{R}{10R+\jj\omega L} = \frac{1}{10}\cdot\frac{1}{1+\jj\omega L/(10R)}\quad\Rightarrow\quad \ergebnis{K = 0{,}1 \ \hat=\ \SI{-20}{dB}}
+\]
+\schritt{b) Grenzfrequenz\hfill[2~P]}
+$\ergebnis{\omega_\text{g} = \dfrac{10R}{L}}$
+\schritt{c) Bodediagramm\hfill[7~P]}
+Betrag: $\SI{-20}{dB}$ bis $\omega_\text{g}$ (exakt $\SI{-23}{dB}$ bei $\omega_\text{g}$), danach $\SI{-20}{dB}$/Dekade. Phase: $\ang{0}\to\ang{-90}$, $\ang{-45}$ bei $\omega_\text{g}$ (Asymptote von $0{,}1\,\omega_\text{g}$ bis $10\,\omega_\text{g}$).
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=4cm,xmode=log,axis lines=left,grid=both,grid style={gray!25},minor grid style={gray!12},
+  xmin=0.01,xmax=100,ymin=-65,ymax=-10,ylabel={$|\cx k|/\si{dB}$},xticklabels={},label style={font=\small},tick label style={font=\small}]
+  \addplot[hsublau,dashed,thick] coordinates {(0.01,-20) (1,-20) (100,-60)};
+  \addplot[loesungfarbe,thick,domain=0.01:100,samples=100] {-20-10*log10(1+x^2)};
+\end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=4cm,xmode=log,axis lines=left,grid=both,grid style={gray!25},minor grid style={gray!12},
+  xmin=0.01,xmax=100,ymin=-100,ymax=10,ytick={-90,-45,0},xlabel={$\omega/\omega_\text{g}$},ylabel={$\arg\cx k/{}^\circ$},label style={font=\small},tick label style={font=\small}]
+  \addplot[hsublau,dashed,thick] coordinates {(0.01,0) (0.1,0) (10,-90) (100,-90)};
+  \addplot[loesungfarbe,thick,domain=0.01:100,samples=100] {-atan(x)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+(Betrag: Niveau 2, Knick + Steigung 2; Phase: Endwerte 2, $\ang{-45}$-Punkt 1)
+\end{loesung}
+
+\end{document}

@@ -3,6 +3,8 @@ build/tmp/
 *.aux
 *.log
 *.out
+*.synctex.gz
 
-# Vorlesungsskript (Fremdmaterial, nicht versionieren)
+# Vorlesungsskripte (Fremdmaterial, nicht versionieren)
 GET_Teil1_Gleichspannung_Schenke_Klein.pdf
+GET_Teil2_Wechselspannung_Schenke.pdf

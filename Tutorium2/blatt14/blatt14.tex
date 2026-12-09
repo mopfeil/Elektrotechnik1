@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{get-uebung}
+
+\blatt{14}{Sinusgrößen, Spule und Kondensator, komplexe Zahlen}{Kap.~5.1--5.3}
+
+\begin{document}
+
+\blattkopf{
+  \item einen Sinusverlauf in der Form $x(t) = \hat x\sin(\omega t+\varphi)$ angeben und Cosinus- in Sinusform umrechnen,
+  \item mit $u_L = L\,\mathrm{d}i/\mathrm{d}t$ und $i_C = C\,\mathrm{d}u/\mathrm{d}t$ begründen, warum an Spule und Kondensator eine Phasenverschiebung von $\pm\ang{90}$ auftritt,
+  \item Reaktanzen $X_L = \omega L$ und $X_C = 1/(\omega C)$ berechnen,
+  \item sicher mit komplexen Zahlen in Komponenten- und Exponentialform rechnen.
+}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Sinusverläufe beschreiben}{12}
+\begin{teilaufgaben}
+  \item Geben Sie die dargestellte Spannung als Zeitfunktion $u(\omega t) = \hat u\sin(\omega t + \varphi_u)$ an.
+\begin{center}
+\begin{tikzpicture}[>=Latex,xscale=0.8,yscale=0.9]
+  \draw[->] (-0.3,0) -- (8.4,0) node[below]{$\omega t$};
+  \draw[->] (0,-1.3) -- (0,1.5) node[left]{$u$};
+  \draw[very thick,hsublau,domain=0:8,samples=80] plot (\x,{sin((\x-1.0472) r)});
+  \foreach \x/\l in {1.0472/{\pi/3},3.1416/\pi,6.2832/2\pi} \draw (\x,0.08) -- (\x,-0.08) node[below]{$\l$};
+  \draw (0.08,1) -- (-0.08,1) node[left]{$\hat u$};
+  \draw[dashed,gray] (2.618,0) -- (2.618,1);
+  \draw (2.618,-0.08) node[below]{$\tfrac{5\pi}{6}$};
+\end{tikzpicture}
+\end{center}
+  \item Ein Strom ist gegeben durch $i(t) = \SI{8}{A}\cdot\cos(\omega t + \ang{60})$. Schreiben Sie ihn in Sinusform $i(t) = \hat\imath\sin(\omega t+\varphi_i)$.
+  \item Eilt $u$ aus a) dem Strom $i$ aus b) vor oder nach? Um welchen Winkel?
+  \item Bei $f = \SI{50}{Hz}$: Welcher Zeitverschiebung entspricht dieser Winkel?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Phase ablesen}
+\leitfrage{Wo hat $\hat u\sin(\omega t + \varphi_u)$ seinen steigenden Nulldurchgang?}
+Bei $\omega t + \varphi_u = 0$, also bei $\omega t = -\varphi_u$. Im Bild liegt er bei $\omega t = \pi/3$ -- die Kurve ist gegenüber $\sin(\omega t)$ nach \emph{rechts} verschoben:
+\[
+  \varphi_u = -\frac{\pi}{3}\quad\Rightarrow\quad \ergebnis{u(\omega t) = \hat u\sin\!\left(\omega t-\tfrac{\pi}{3}\right)}
+\]
+Probe: Maximum bei $\omega t - \pi/3 = \pi/2$, also $\omega t = 5\pi/6$ \checkmark
+\schritt{b) Cosinus in Sinus umrechnen}
+$\cos x = \sin(x + \ang{90})$ (der Cosinus ist dem Sinus um $\ang{90}$ voraus):
+\[
+  i(t) = \SI{8}{A}\cdot\sin(\omega t + \ang{60}+\ang{90}) = \ergebnis{\SI{8}{A}\cdot\sin(\omega t + \ang{150})}
+\]
+\schritt{c) Phasenverschiebung}
+$\varphi_u - \varphi_i = \ang{-60} - \ang{150} = \ang{-210}$. Winkel werden auf den Bereich $\ang{-180}\dots\ang{180}$ gebracht: $\ang{-210}+\ang{360} = \ang{150}$.
+\[
+  \ergebnis{u \text{ eilt } i \text{ um } \ang{150} \text{ vor}}\quad(\text{gleichbedeutend: } i \text{ eilt } u \text{ um } \ang{150} \text{ nach})
+\]
+\schritt{d) Zeitverschiebung}
+Eine Periode $T = \SI{20}{ms}$ entspricht $\ang{360}$:\quad
+$\Delta t = \frac{\ang{150}}{\ang{360}}\cdot\SI{20}{ms} \approx \ergebnis{\SI{8.33}{ms}}$
+\typfehler{Vorzeichenfehler bei der Verschiebung: Eine Kurve, die \emph{später} durch null geht (nach rechts verschoben), hat einen \emph{negativen} Nullphasenwinkel. Prüfen Sie Ihr Ergebnis immer, indem Sie einen markanten Punkt (Nulldurchgang, Maximum) einsetzen.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Sinusstrom durch Spule und Kondensator}{14}
+Durch eine Spule mit $L = \SI{50}{mH}$ und -- in einem zweiten Versuch -- durch einen Kondensator mit $C = \SI{100}{\micro F}$ fließt jeweils der Strom $i(t) = \hat\imath\sin(\omega t)$ mit $\hat\imath = \SI{2}{A}$ und $f = \SI{50}{Hz}$ (Verbraucherzählpfeilsystem).
+\begin{teilaufgaben}
+  \item Berechnen Sie mit der Bauelementgleichung die Spulenspannung $u_L(t)$. Geben Sie Amplitude und Nullphasenwinkel an.
+  \item Für den Kondensator gilt $u_C(t) = \frac1C\int i\,\mathrm{d}t$ (ohne Gleichanteil). Berechnen Sie $u_C(t)$.
+  \item Geben Sie die Reaktanzen $X_L = \hat u_L/\hat\imath$ und $X_C = \hat u_C/\hat\imath$ an. Wie hängen sie von der Frequenz ab?
+  \item Bei welcher Frequenz sind die beiden Reaktanzen gleich groß?
+  \item Skizzieren Sie $i(t)$, $u_L(t)$ und $u_C(t)$ in einem Diagramm über eine Periode.
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Spule}
+\[
+  u_L = L\frac{\mathrm{d}i}{\mathrm{d}t} = \omega L\,\hat\imath\cos(\omega t) = \omega L\,\hat\imath\sin(\omega t+\ang{90})
+\]
+Mit $\omega = 2\pi\cdot\SI{50}{Hz} \approx \SI{314.16}{s^{-1}}$:
+$\hat u_L = \SI{314.16}{s^{-1}}\cdot\SI{0.05}{H}\cdot\SI{2}{A} \approx \ergebnis{\SI{31.4}{V}}$, \ $\varphi_{uL} = \ergebnis{\ang{+90}}$.
+Die Spannung eilt dem Strom um $\ang{90}$ \emph{voraus}.
+\schritt{b) Kondensator}
+\[
+  u_C = \frac1C\int\hat\imath\sin(\omega t)\,\mathrm{d}t = -\frac{\hat\imath}{\omega C}\cos(\omega t) = \frac{\hat\imath}{\omega C}\sin(\omega t-\ang{90})
+\]
+$\hat u_C = \dfrac{\SI{2}{A}}{\SI{314.16}{s^{-1}}\cdot\SI{100e-6}{F}} \approx \ergebnis{\SI{63.7}{V}}$, \ $\varphi_{uC} = \ergebnis{\ang{-90}}$: Die Spannung eilt dem Strom um $\ang{90}$ \emph{nach}.
+\schritt{c) Reaktanzen}
+\[
+  X_L = \omega L \approx \ergebnis{\SI{15.7}{\ohm}} \ (\text{wächst mit } f),\qquad
+  X_C = \frac{1}{\omega C} \approx \ergebnis{\SI{31.8}{\ohm}} \ (\text{fällt mit } f)
+\]
+Grenzfälle: Bei $f\to0$ (Gleichstrom) wird $X_L\to0$ (Kurzschluss) und $X_C\to\infty$ (Leerlauf) -- genau wie in Teil~1.
+\schritt{d) Gleiche Reaktanzen}
+$\omega L = \dfrac1{\omega C}\ \Rightarrow\ \omega = \dfrac1{\sqrt{LC}}$, \quad
+$f = \dfrac{1}{2\pi\sqrt{\SI{0.05}{H}\cdot\SI{100e-6}{F}}} \approx \ergebnis{\SI{71.2}{Hz}}$.
+Diese Frequenz begegnet Ihnen auf Blatt 18 als \emph{Resonanzfrequenz} wieder.
+\schritt{e) Skizze}
+\begin{center}
+\begin{tikzpicture}[>=Latex,xscale=1.2,yscale=0.035]
+  \draw[->] (-0.2,0) -- (6.8,0) node[below]{$\omega t$};
+  \draw[->] (0,-70) -- (0,75);
+  \draw[thick,black,domain=0:6.2832,samples=60] plot (\x,{20*sin(\x r)}) node[above left]{$i$ \small(×10)};
+  \draw[thick,loesungfarbe,domain=0:6.2832,samples=60] plot (\x,{31.4*cos(\x r)}) node[right]{$u_L$};
+  \draw[thick,hinweisfarbe,domain=0:6.2832,samples=60] plot (\x,{-63.7*cos(\x r)}) node[right]{$u_C$};
+  \foreach \x/\l in {1.5708/{\pi/2},3.1416/\pi,4.7124/{3\pi/2},6.2832/2\pi} \draw (\x,2) -- (\x,-2) node[below]{$\l$};
+\end{tikzpicture}
+\end{center}
+Bekannte Eselsbrücke: „Beim Kondensator eilt der Strom vor, bei Induktivitäten sich die Ströme verspäten.“
+\typfehler{Die Reaktanzen in Grad oder mit $\mathrm{j}$ angeben. $X_L$ und $X_C$ sind reelle, positive Zahlen (Einheit $\si{\ohm}$) -- sie beschreiben nur das Verhältnis der \emph{Amplituden}. Die Phasenlage kommt erst mit den komplexen Impedanzen auf Blatt 16 dazu.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Rechentraining komplexe Zahlen}{18}
+Gegeben sind $\cx z_1 = 3+\jj4$ und $\cx z_2 = 2-\jj2$.
+\begin{teilaufgaben}
+  \item Geben Sie $\cx z_1$ und $\cx z_2$ in Exponentialform $z\,\ee^{\jj\varphi}$ an und skizzieren Sie beide in der komplexen Ebene.
+  \item Berechnen Sie $\cx z_1+\cx z_2$ und $\cx z_1-\cx z_2$.
+  \item Berechnen Sie $\cx z_1\cdot\cx z_2$ einmal in Komponentenform und einmal in Exponentialform. Vergleichen Sie.
+  \item Berechnen Sie $\cx z_1/\cx z_2$ (Tipp: mit dem konjugiert Komplexen erweitern) und $1/\cx z_1$.
+  \item Wandeln Sie $\cx z_3 = -3+\jj4$ in Exponentialform und $\cx z_4 = 10\,\eg{120}$ in Komponentenform um.
+  \item Vereinfachen Sie: $\jj^2$, \ $1/\jj$, \ $\ee^{\jj\,\ang{90}}$, \ $\ee^{-\jj\,\ang{90}}$, \ $\ee^{\jj\,\ang{180}}$.
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Exponentialform}
+\leitfrage{Wie bestimmt man Betrag und Winkel aus Real- und Imaginärteil?}
+$z = \sqrt{\Real^2+\Imag^2}$, \ $\varphi = \arctan(\Imag/\Real)$ -- \emph{aber} nur, wenn der Realteil positiv ist (1. und 4. Quadrant).
+\[
+  \cx z_1 = \sqrt{9+16}\;\ee^{\jj\arctan(4/3)} = \ergebnis{5\,\eg{53.13}},\qquad
+  \cx z_2 = \sqrt{8}\;\ee^{\jj\arctan(-1)} = \ergebnis{2{,}83\,\eg{-45}}
+\]
+\schritt{b) Addition und Subtraktion -- immer in Komponentenform}
+$\cx z_1+\cx z_2 = \ergebnis{5+\jj2}$, \qquad $\cx z_1-\cx z_2 = \ergebnis{1+\jj6}$
+\schritt{c) Multiplikation}
+Komponentenform (mit $\jj^2=-1$): $(3+\jj4)(2-\jj2) = 6-\jj6+\jj8-\jj^2 8 = \ergebnis{14+\jj2}$\\
+Exponentialform: Beträge multiplizieren, Winkel addieren: $5\cdot2{,}83\,\ee^{\jj(\ang{53.13}-\ang{45})} = 14{,}14\,\eg{8.13}$.\\
+Probe: $\sqrt{14^2+2^2} = 14{,}14$, $\arctan(2/14) = \ang{8.13}$ \checkmark
+\schritt{d) Division und Kehrwert}
+\[
+  \frac{\cx z_1}{\cx z_2} = \frac{(3+\jj4)(2+\jj2)}{(2-\jj2)(2+\jj2)} = \frac{6+\jj6+\jj8-8}{4+4} = \ergebnis{-0{,}25+\jj1{,}75}
+\]
+Exponentialform zur Kontrolle: $\tfrac{5}{2{,}83}\,\ee^{\jj(\ang{53.13}+\ang{45})} = 1{,}77\,\eg{98.13}$ \checkmark
+\[
+  \frac{1}{\cx z_1} = \frac{3-\jj4}{25} = \ergebnis{0{,}12-\jj0{,}16} = 0{,}2\,\eg{-53.13}
+\]
+Beim Kehrwert wird der Betrag invertiert und der Winkel wechselt das Vorzeichen -- das brauchen Sie bei jeder Admittanz und bei Ortskurven ständig.
+\schritt{e) Umwandlungen}
+$\cx z_3 = -3+\jj4$ liegt im \textbf{2.\ Quadranten}. Der Taschenrechner liefert $\arctan(4/(-3)) = \ang{-53.13}$ -- das ist falsch! Richtig:
+\[
+  \cx z_3 = 5\,\ee^{\jj(\ang{180}-\ang{53.13})} = \ergebnis{5\,\eg{126.87}}
+\]
+$\cx z_4 = 10\cos(\ang{120}) + \jj10\sin(\ang{120}) = \ergebnis{-5+\jj8{,}66}$
+\schritt{f) Wichtige Spezialfälle}
+$\jj^2 = -1$, \quad $\dfrac1\jj = \dfrac{\jj}{\jj^2} = -\jj$, \quad $\ee^{\jj\,\ang{90}} = \jj$, \quad $\ee^{-\jj\,\ang{90}} = -\jj$, \quad $\ee^{\jj\,\ang{180}} = -1$.\\
+Merke: Multiplikation mit $\jj$ dreht einen Zeiger um $\ang{+90}$, Division durch $\jj$ um $\ang{-90}$.
+\typfehler{Den Arcustangens blind verwenden. Skizzieren Sie die Zahl \emph{immer} kurz in der komplexen Ebene -- dann sehen Sie sofort, in welchem Quadranten der Winkel liegen muss.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Fiese Falle: Spannungen im Wechselstromkreis}{14}
+Ein Widerstand $R = \SI{30}{\ohm}$ und eine Spule mit $X_L = \omega L = \SI{40}{\ohm}$ liegen in Reihe. Es fließt der Strom $i(t) = \sqrt2\cdot\SI{1}{A}\cdot\sin(\omega t)$.
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) to[sV, v<=$u$] (0,3) to[R, l=$R$, v=$u_R$, i=$i$] (3.5,3)
+        to[L, l=$L$, v=$u_L$] (3.5,0) -- (0,0);
+\end{circuitikz}
+\end{center}
+\begin{teilaufgaben}
+  \item Geben Sie $u_R(t)$ und $u_L(t)$ an. Welche Effektivwerte $U_R$ und $U_L$ zeigen zwei Voltmeter an $R$ und an $L$?
+  \item Ein Studierender behauptet: „Die Quelle muss $U = U_R + U_L = \SI{70}{V}$ liefern.“ Prüfen Sie das, indem Sie $u(t) = u_R(t)+u_L(t)$ mit dem Additionstheorem
+  \[ a\sin x + b\cos x = \sqrt{a^2+b^2}\,\sin\!\big(x+\arctan(b/a)\big)\quad(a>0) \]
+  zusammenfassen.
+  \item Um welchen Winkel eilt $u$ dem Strom voraus?
+  \item Welchen geometrischen Zusammenhang zwischen $U_R$, $U_L$ und $U$ erkennen Sie?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Teilspannungen}
+\[
+  u_R = R\,i = \sqrt2\cdot\SI{30}{V}\sin(\omega t),\qquad
+  u_L = \omega L\,\hat\imath\sin(\omega t+\ang{90}) = \sqrt2\cdot\SI{40}{V}\cos(\omega t)
+\]
+Effektivwerte: $U_R = \ergebnis{\SI{30}{V}}$, \ $U_L = \ergebnis{\SI{40}{V}}$.
+\schritt{b) Summenspannung}
+\leitfrage{Erreichen $u_R$ und $u_L$ ihr Maximum zum selben Zeitpunkt?}
+Nein -- $u_L$ ist um $\ang{90}$ verschoben. Mit dem Additionstheorem ($a = \sqrt2\cdot\SI{30}{V}$, $b = \sqrt2\cdot\SI{40}{V}$):
+\[
+  u(t) = \sqrt2\cdot\sqrt{30^2+40^2}\,\si{V}\cdot\sin\!\big(\omega t + \arctan\tfrac{40}{30}\big)
+       = \sqrt2\cdot\SI{50}{V}\cdot\sin(\omega t+\ang{53.13})
+\]
+Also $\ergebnis{U = \SI{50}{V}}$, nicht $\SI{70}{V}$. Die Behauptung ist falsch.
+\schritt{c) Phasenwinkel}
+$\ergebnis{\varphi = \ang{53.13}}$: Die Spannung eilt dem Strom vor, aber weniger als $\ang{90}$ -- typisch für ein \emph{ohmsch-induktives} Verhalten.
+\schritt{d) Geometrie}
+$U = \sqrt{U_R^2+U_L^2}$: ein rechtwinkliges Dreieck (Pythagoras) mit $U_R$ und $U_L$ als Katheten. Genau dieses Dreieck wird auf Blatt 15 zum \emph{Zeigerdiagramm} -- und dort braucht man keine Additionstheoreme mehr, sondern addiert einfach komplexe Zahlen.
+\typfehler{Effektivwerte (oder Amplituden) phasenverschobener Spannungen einfach addieren. Der Maschensatz gilt immer für die \emph{Augenblickswerte} $u(t)$ und für die \emph{komplexen} Größen -- aber nicht für die Beträge.}
+\end{loesung}
+
+\end{document}

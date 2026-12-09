@@ -1,0 +1,189 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{get-uebung}
+
+\blatt{16}{Impedanzen und Admittanzen}{Kap.~5.5}
+
+\begin{document}
+
+\blattkopf{
+  \item Impedanz $\cx Z$ und Admittanz $\cx Y = 1/\cx Z$ von Reihen- und Parallelschaltungen aufstellen,
+  \item aus einem geforderten Phasenwinkel ein Bauteil dimensionieren,
+  \item aus Messwerten (Betrag und Phase) eine Ersatzschaltung bestimmen,
+  \item Spannungs- und Stromteiler mit komplexen Größen genauso einsetzen wie in Teil~1.
+}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Reihen- und Parallelersatzschaltung}{12}
+Eine Spule hat bei $f = \SI{50}{Hz}$ den Wicklungswiderstand $R = \SI{40}{\ohm}$ und die Reaktanz $\omega L = \SI{30}{\ohm}$ (Reihenersatzschaltung).
+\begin{teilaufgaben}
+  \item Geben Sie die Impedanz $\cx Z$ in Komponenten- und Exponentialform an.
+  \item Berechnen Sie die Admittanz $\cx Y = G + \jj B$. Welche Einheit hat sie?
+  \item Bei dieser Frequenz soll die Spule durch eine \emph{Parallel}schaltung aus $R_\text{p}$ und $L_\text{p}$ ersetzt werden, die sich an den Klemmen genauso verhält. Bestimmen Sie $R_\text{p}$ und $\omega L_\text{p}$.
+  \item Gilt die Ersatzschaltung aus c) auch bei $f = \SI{100}{Hz}$?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Impedanz}
+$\cx Z = R+\jj\omega L = \ergebnis{(40+\jj30)\,\si{\ohm} = \SI{50}{\ohm}\cdot\eg{36.87}}$
+\schritt{b) Admittanz}
+\[
+  \cx Y = \frac1{\cx Z} = \frac{40-\jj30}{40^2+30^2}\,\si{S} = \ergebnis{(16-\jj12)\,\si{mS}} = \SI{20}{mS}\cdot\eg{-36.87}
+\]
+Einheit: Siemens, $\SI{1}{S} = \SI{1}{\ohm^{-1}}$.
+\schritt{c) Parallelersatzschaltung}
+\leitfrage{Was addiert sich bei einer Parallelschaltung?}
+Die Admittanzen: $\cx Y = \dfrac{1}{R_\text{p}} + \dfrac{1}{\jj\omega L_\text{p}} = \dfrac1{R_\text{p}} - \jj\dfrac1{\omega L_\text{p}}$. Koeffizientenvergleich mit b):
+\[
+  R_\text{p} = \frac{1}{\SI{16}{mS}} = \ergebnis{\SI{62.5}{\ohm}},\qquad
+  \omega L_\text{p} = \frac{1}{\SI{12}{mS}} \approx \ergebnis{\SI{83.3}{\ohm}}
+\]
+\schritt{d) Andere Frequenz}
+Nein. Bei $\SI{100}{Hz}$ wird $\omega L = \SI{60}{\ohm}$, damit ändert sich $\cx Y$ -- und $R_\text{p}$ hängt plötzlich von der Frequenz ab. Ersatzschaltungen mit anderer Struktur gelten immer nur bei \emph{einer} Frequenz.
+\typfehler{$R_\text{p} = R = \SI{40}{\ohm}$ annehmen oder $G = 1/R$ rechnen. Der Realteil der Admittanz ist \emph{nicht} der Kehrwert des Realteils der Impedanz: $G = R/(R^2+X^2)$.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Phasenwinkel einstellen}{12}
+Ein Widerstand $R = \SI{10}{\ohm}$ wird mit einem Blindelement kombiniert. Bei $f = \SI{50}{Hz}$ soll der Phasenwinkel $\varphi = \varphi_u-\varphi_i$ zwischen Gesamtspannung und Gesamtstrom den angegebenen Wert haben. Dimensionieren Sie jeweils das Blindelement.
+\begin{center}
+\begin{tabular}{clc}
+\toprule
+ & Schaltung & gefordert\\\midrule
+a) & $R$ und $L$ in Reihe & $\varphi = \ang{+40}$\\
+b) & $R$ und $L$ parallel & $\varphi = \ang{+40}$\\
+c) & $R$ und $C$ in Reihe & $\varphi = \ang{-40}$\\
+d) & $R$ und $C$ parallel & $\varphi = \ang{-40}$\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{tipp}Der Winkel von $\cx Z$ ist $\varphi$, der Winkel von $\cx Y$ ist $-\varphi$. Stellen Sie bei Reihenschaltungen $\cx Z$ auf, bei Parallelschaltungen $\cx Y$.\end{tipp}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{Vorüberlegung}
+$\omega = 2\pi\cdot\SI{50}{Hz} \approx \SI{314.16}{s^{-1}}$, \ $\tan\ang{40} \approx 0{,}8391$.
+\schritt{a) Reihe R--L}
+$\cx Z = R+\jj\omega L$, \ $\tan\varphi = \dfrac{\omega L}{R}$ \ $\Rightarrow$ \
+$L = \dfrac{R\tan\ang{40}}{\omega} \approx \ergebnis{\SI{26.7}{mH}}$
+\schritt{b) Parallel R--L}
+\leitfrage{Wo steht jetzt $\omega L$ -- im Zähler oder im Nenner?}
+$\cx Y = \dfrac1R - \jj\dfrac{1}{\omega L}$, \ $\tan(-\varphi) = -\dfrac{R}{\omega L}$ \ $\Rightarrow$ \
+$\omega L = \dfrac{R}{\tan\ang{40}}$, \ $L \approx \ergebnis{\SI{37.9}{mH}}$
+\schritt{c) Reihe R--C}
+$\cx Z = R - \jj\dfrac{1}{\omega C}$, \ $\tan\varphi = -\dfrac{1}{\omega CR}$ \ $\Rightarrow$ \
+$C = \dfrac{1}{\omega R\tan\ang{40}} \approx \ergebnis{\SI{379}{\micro F}}$
+\schritt{d) Parallel R--C}
+$\cx Y = \dfrac1R + \jj\omega C$, \ $\tan(-\varphi) = \omega CR$ \ $\Rightarrow$ \
+$C = \dfrac{\tan\ang{40}}{\omega R} \approx \ergebnis{\SI{267}{\micro F}}$
+\typfehler{Bei der Parallelschaltung $\tan\varphi = \omega L/R$ schreiben (Formel der Reihenschaltung übernommen). Probe: Bei sehr großem $L$ fließt kaum Strom durch die Spule, die Parallelschaltung wird \emph{ohmsch} ($\varphi\to0$) -- die Formel muss das liefern.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Black Box: Was steckt drin?}{10}
+\begin{teilaufgaben}
+  \item An fünf unbekannten Zweipolen wird jeweils der Phasenwinkel $\varphi = \varphi_u-\varphi_i$ gemessen: $\ang{0}$, $\ang{90}$, $\ang{-90}$, $\ang{30}$, $\ang{-60}$. Ordnen Sie jedem Wert eines der Verhalten \emph{ohmsch, induktiv, kapazitiv, ohmsch-induktiv, ohmsch-kapazitiv} zu.
+  \item An einer Black Box messen Sie bei $f = \SI{1}{kHz}$: $U = \SI{10}{V}$, $I = \SI{0.5}{A}$, und der Strom eilt der Spannung um $\ang{30}$ voraus. Bestimmen Sie eine Reihenersatzschaltung aus zwei Bauelementen und deren Werte.
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Zuordnung}
+$\ang{0}$: ohmsch \quad $\ang{90}$: induktiv \quad $\ang{-90}$: kapazitiv \quad $\ang{30}$: ohmsch-induktiv \quad $\ang{-60}$: ohmsch-kapazitiv.
+\schritt{b) Ersatzschaltung}
+\leitfrage{Welches Vorzeichen hat $\varphi$, wenn der Strom vorauseilt?}
+$\varphi_i > \varphi_u$, also $\varphi = \ang{-30}$: ohmsch-kapazitiv.
+\[
+  \cx Z = \frac{U}{I}\,\eg{-30} = \SI{20}{\ohm}\cdot\eg{-30} = (17{,}32 - \jj10)\,\si{\ohm}
+\]
+Reihenschaltung aus $\ergebnis{R = \SI{17.3}{\ohm}}$ und einem Kondensator mit $\dfrac{1}{\omega C} = \SI{10}{\ohm}$, also
+$C = \dfrac{1}{2\pi\cdot\SI{1}{kHz}\cdot\SI{10}{\ohm}} \approx \ergebnis{\SI{15.9}{\micro F}}$.
+\typfehler{„Strom eilt vor“ als positiven Winkel $\varphi$ eintragen. $\varphi$ ist immer \emph{Spannungs}winkel minus \emph{Strom}winkel -- induktiv heißt $\varphi>0$.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Gemischte Schaltung mit Spannungsteiler}{14}
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) to[sV, v<=$\cx U$] (0,3) to[R, l=$R_1$, v=$\cx U_1$, i=$\cx I$] (3.5,3) -- (5.5,3)
+        to[R, l=$R_2$] (5.5,0);
+  \draw (3.5,3) to[C, l_=$C$, *-*] (3.5,0) -- (0,0);
+  \draw (5.5,0) -- (3.5,0);
+  \draw (7,3) to[open, v^=$\cx U_2$] (7,0);
+  \draw (5.5,3) -- (7,3) node[circ]{}; \draw (5.5,0) -- (7,0) node[circ]{};
+\end{circuitikz}
+\end{center}
+\gegeben{$\cx U = \SI{10}{V}\cdot\eg{0}$, $f = \SI{1}{kHz}$, $R_1 = \SI{100}{\ohm}$, $R_2 = \SI{200}{\ohm}$, $C = \SI{1}{\micro F}$}
+\begin{teilaufgaben}
+  \item Berechnen Sie die Impedanz $\cx Z_\text{p}$ der Parallelschaltung aus $R_2$ und $C$.
+  \item Berechnen Sie die Gesamtimpedanz $\cx Z$ und den Strom $\cx I$.
+  \item Berechnen Sie $\cx U_2$ mit der Spannungsteilerregel und kontrollieren Sie über $\cx U_2 = \cx U - \cx U_1$.
+  \item Welcher Effektivwert und welcher Phasenwinkel ergeben sich für $\cx U_2$? Eilt $\cx U_2$ der Quellenspannung vor oder nach?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Parallelschaltung}
+Erst die Admittanz (Addition), dann invertieren. $\omega C = 2\pi\cdot\SI{1}{kHz}\cdot\SI{1}{\micro F} \approx \SI{6.283}{mS}$:
+\[
+  \cx Y_\text{p} = \frac1{R_2} + \jj\omega C = (5+\jj6{,}283)\,\si{mS},\qquad
+  \cx Z_\text{p} = \frac{1}{\cx Y_\text{p}} \approx \ergebnis{(77{,}5-\jj97{,}4)\,\si{\ohm}} = \SI{124.5}{\ohm}\cdot\eg{-51.5}
+\]
+\schritt{b) Gesamtimpedanz und Strom}
+\[
+  \cx Z = R_1 + \cx Z_\text{p} \approx (177{,}5-\jj97{,}4)\,\si{\ohm} = \SI{202.5}{\ohm}\cdot\eg{-28.8},\qquad
+  \cx I = \frac{\cx U}{\cx Z} \approx \ergebnis{\SI{49.4}{mA}\cdot\eg{28.8}}
+\]
+\schritt{c) Spannungsteiler}
+\[
+  \cx U_2 = \cx U\,\frac{\cx Z_\text{p}}{R_1+\cx Z_\text{p}}
+  = \SI{10}{V}\cdot\frac{\SI{124.5}{\ohm}\,\eg{-51.5}}{\SI{202.5}{\ohm}\,\eg{-28.8}}
+  \approx \ergebnis{\SI{6.15}{V}\cdot\eg{-22.7}}
+\]
+Kontrolle: $\cx U_1 = R_1\cx I \approx \SI{4.94}{V}\,\eg{28.8} = (4{,}33+\jj2{,}38)\,\si{V}$, \
+$\cx U - \cx U_1 = (5{,}67-\jj2{,}38)\,\si{V} \approx \SI{6.15}{V}\,\eg{-22.7}$ \checkmark
+\schritt{d) Interpretation}
+$U_2 \approx \SI{6.15}{V}$; $\cx U_2$ eilt $\cx U$ um $\ang{22.7}$ \emph{nach}. Beachten Sie: $U_1+U_2 = \SI{11.1}{V} > \SI{10}{V}$ -- schon wieder kein Widerspruch (vgl.\ Blatt 15).
+\typfehler{$\cx Z_\text{p} = R_2 + \frac1{\jj\omega C}$ rechnen, also Parallel- und Reihenschaltung verwechseln. Zeichnen Sie sich die Struktur vorher als „Kästchenbild“ mit $\cx Z_1$ und $\cx Z_\text{p}$ auf -- dann ist es exakt der Spannungsteiler aus Teil~1.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Fiese Falle: Der RC-Spannungsteiler und die Frequenz}{12}
+Ein Widerstand $R = \SI{1}{k\ohm}$ und ein Kondensator $C = \SI{100}{nF}$ bilden einen Spannungsteiler. Die Ausgangsspannung $\cx U_2$ wird am Kondensator abgegriffen.
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) to[open, v<=$\cx U_1$, o-o] (0,2.5) to[R, l=$R$] (3,2.5) to[C, l=$C$, *-*] (3,0) -- (0,0);
+  \draw (3,2.5) -- (4.5,2.5) node[ocirc]{} to[open, v^=$\cx U_2$] (4.5,0) node[ocirc]{} -- (3,0);
+\end{circuitikz}
+\end{center}
+\begin{teilaufgaben}
+  \item Stellen Sie das Spannungsverhältnis $\cx k = \cx U_2/\cx U_1$ allgemein auf und bringen Sie es auf die Form $\cx k = \dfrac{1}{1+\jj\omega RC}$.
+  \item Berechnen Sie $|\cx k|$ und $\arg(\cx k)$ für $f\to0$, für $f_\text{g} = \dfrac1{2\pi RC}$ und für $f = \SI{10}{kHz}$.
+  \item Was macht diese Schaltung mit einem Signalgemisch aus tiefen und hohen Frequenzen? Wie heißt sie?
+  \item Ein Kommilitone setzt in b) für $f = \SI{10}{kHz}$ den Wert $\omega = \SI{10}{kHz}$ ein. Welches (falsche) Ergebnis erhält er?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Übertragungsfunktion}
+\[
+  \cx k = \frac{\frac1{\jj\omega C}}{R+\frac{1}{\jj\omega C}}\cdot\frac{\jj\omega C}{\jj\omega C} = \ergebnis{\frac{1}{1+\jj\omega RC}}
+\]
+\schritt{b) Drei Frequenzen}
+$f_\text{g} = \dfrac{1}{2\pi\cdot\SI{1}{k\ohm}\cdot\SI{100}{nF}} \approx \SI{1592}{Hz}$, dort ist $\omega RC = 1$.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & $f\to0$ & $f_\text{g}\approx\SI{1.59}{kHz}$ & $\SI{10}{kHz}$\\\midrule
+$\omega RC$ & $0$ & $1$ & $6{,}28$\\
+$|\cx k| = 1/\sqrt{1+(\omega RC)^2}$ & $1$ & $1/\sqrt2 \approx 0{,}707$ & $0{,}157$\\
+$\arg\cx k = -\arctan(\omega RC)$ & $\ang{0}$ & $\ang{-45}$ & $\ang{-81}$\\\bottomrule
+\end{tabular}
+\end{center}
+\schritt{c) Tiefpass}
+Tiefe Frequenzen kommen fast unverändert durch, hohe werden stark abgeschwächt: ein \ergebnis{\text{Tiefpass}}. $f_\text{g}$ heißt Grenzfrequenz -- dort ist $|\cx k|^2$ -- und damit die Leistung an einem hochohmigen Verbraucher -- auf die Hälfte gefallen. Auf Blatt 23 zeichnen Sie dazu das Bodediagramm.
+\schritt{d) Frequenz vs.\ Kreisfrequenz}
+Mit $\omega = 10^4\,\si{s^{-1}}$ wird $\omega RC = 1$ und $|\cx k| = 0{,}707$ -- ein Fehler um den Faktor $2\pi$ in der Frequenz.
+\typfehler{$f$ und $\omega$ verwechseln. In jeder Formel mit $\jj\omega L$ oder $\jj\omega C$ steht die Kreisfrequenz $\omega = 2\pi f$. Kontrollieren Sie Ihre Einheiten: $\omega$ in $\si{s^{-1}}$, $f$ in $\si{Hz}$.}
+\end{loesung}
+
+\end{document}

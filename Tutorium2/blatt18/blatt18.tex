@@ -1,0 +1,194 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{get-uebung}
+
+\blatt{18}{Schwingkreise}{Kap.~5.6}
+
+\begin{document}
+
+\blattkopf{
+  \item die Resonanzfrequenz über die Bedingung $\Imag\{\cx Z\} = 0$ bzw.\ $\Imag\{\cx Y\} = 0$ bestimmen,
+  \item Grenzfrequenzen, Bandbreite und Güte von Reihen- und Parallelschwingkreis berechnen,
+  \item Spannungsüberhöhung (Reihenkreis) und Stromüberhöhung (Parallelkreis) erklären und berechnen,
+  \item bei Schaltungen, die weder reine Reihen- noch reine Parallelkreise sind, die Resonanzfrequenz(en) finden.
+}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Reihenschwingkreis}{15}
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) to[sV, v<=$\cx U$] (0,3) to[R, l=$R$, i=$\cx I$] (2.8,3) to[L, l=$L$, v=$\cx U_L$] (5.6,3)
+        to[C, l=$C$, v=$\cx U_C$] (5.6,0) -- (0,0);
+\end{circuitikz}
+\end{center}
+\gegeben{$U = \SI{1}{V}$ (frequenzunabhängig), $R = \SI{10}{\ohm}$, $L = \SI{10}{mH}$, $C = \SI{1}{\micro F}$}
+\begin{teilaufgaben}
+  \item Begründen Sie ohne Rechnung: Wie groß ist $I$ für $f \to 0$ und für $f\to\infty$?
+  \item Berechnen Sie die Resonanzfrequenz $f_0$ und den Strom $I_\text{max}$.
+  \item Berechnen Sie $U_L$ und $U_C$ bei Resonanz. Vergleichen Sie mit $U$.
+  \item Berechnen Sie die Bandbreite $B$ und die Güte $Q$. Was fällt Ihnen im Vergleich mit c) auf?
+  \item Berechnen Sie die beiden Grenzfrequenzen $f_1$ und $f_2$ und skizzieren Sie $I(f)$.
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Grenzfälle}
+$f\to0$: Der Kondensator sperrt, $I\to0$. \ $f\to\infty$: Die Spule sperrt, $I\to0$. Dazwischen muss es ein Maximum geben.
+\schritt{b) Resonanz}
+$\cx Z = R+\jj\left(\omega L - \frac{1}{\omega C}\right)$. Der Strom ist maximal, wenn $|\cx Z|$ minimal ist, also bei $\Imag\{\cx Z\}=0$:
+\[
+  \omega_0 = \frac1{\sqrt{LC}} = \SI{10000}{s^{-1}},\qquad f_0 = \ergebnis{\SI{1592}{Hz}},\qquad
+  I_\text{max} = \frac UR = \ergebnis{\SI{100}{mA}}
+\]
+\schritt{c) Spannungsüberhöhung}
+\[
+  U_L = \omega_0L\,I_\text{max} = \SI{100}{\ohm}\cdot\SI{0.1}{A} = \ergebnis{\SI{10}{V}},\qquad
+  U_C = \frac{I_\text{max}}{\omega_0C} = \ergebnis{\SI{10}{V}}
+\]
+Zehnmal so groß wie die Quellenspannung! $\cx U_L$ und $\cx U_C$ heben sich genau auf, die Quelle „sieht“ nur $R$.
+\schritt{d) Bandbreite und Güte}
+\[
+  B = \frac{R}{2\pi L} \approx \ergebnis{\SI{159}{Hz}},\qquad Q = \frac{f_0}{B} = \ergebnis{10}
+\]
+Die Güte ist gleich dem Überhöhungsfaktor $U_L/U$. Allgemein gilt beim Reihenkreis $Q = \dfrac{\omega_0L}{R} = \dfrac1R\sqrt{\dfrac LC}$.
+\schritt{e) Grenzfrequenzen}
+Bei $f_{1,2}$ ist $|\Imag\{\cx Z\}| = R$, also $|\cx Z| = \sqrt2R$ und $I = I_\text{max}/\sqrt2$. Mit den Formeln aus dem Skript ($R/(2L) = \SI{500}{s^{-1}}$):
+\[
+  \omega_{1,2} = \mp\frac{R}{2L}+\sqrt{\left(\frac{R}{2L}\right)^2+\frac1{LC}}
+  \quad\Rightarrow\quad f_1 \approx \ergebnis{\SI{1514}{Hz}},\quad f_2 \approx \ergebnis{\SI{1673}{Hz}}
+\]
+Kontrolle: $f_2-f_1 = \SI{159}{Hz} = B$ \checkmark. (Die Grenzfrequenzen liegen \emph{nicht} symmetrisch um $f_0$, sondern es gilt $f_1f_2 = f_0^2$.)
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=4.5cm,axis lines=left,xlabel={$f/\si{Hz}$},ylabel={$I/\si{mA}$},
+  xmin=1000,xmax=2400,ymin=0,ymax=110,grid=major,grid style={gray!25},
+  label style={font=\small},tick label style={font=\small}]
+  \addplot[thick,loesungfarbe,domain=1000:2400,samples=200]
+    {100/sqrt(1+(2*pi*x*0.01-1/(2*pi*x*1e-6))^2/100)};
+  \addplot[dashed,gray] coordinates {(1000,70.7) (2400,70.7)};
+  \addplot[dashed,gray] coordinates {(1514,0) (1514,70.7)};
+  \addplot[dashed,gray] coordinates {(1673,0) (1673,70.7)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\typfehler{Glauben, an keinem Bauteil könne eine größere Spannung als die Quellenspannung liegen. In Schwingkreisen ist das gerade der Normalfall -- bei Hochspannungs-Resonanzprüfanlagen nutzt man es sogar gezielt aus. Kondensatoren müssen für $U_C$, nicht für $U$ ausgelegt sein!}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Parallelschwingkreis an einer Stromquelle}{12}
+Eine Wechselstromquelle mit $I = \SI{10}{mA}$ (frequenzunabhängig) speist die Parallelschaltung aus $R = \SI{10}{k\ohm}$, $L = \SI{10}{mH}$ und $C = \SI{1}{\micro F}$.
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) to[sI, l=$\cx I$] (0,3) -- (6,3);
+  \draw (2,3) to[R, l=$R$, *-*] (2,0);
+  \draw (4,3) to[L, l=$L$, *-*, i>^=$\cx I_L$] (4,0);
+  \draw (6,3) to[C, l=$C$, i>^=$\cx I_C$] (6,0) -- (0,0);
+  \draw (7.2,3) to[open, v^=$\cx U$] (7.2,0);
+\end{circuitikz}
+\end{center}
+\begin{teilaufgaben}
+  \item Stellen Sie $\cx Y$ auf und bestimmen Sie die Resonanzfrequenz.
+  \item Berechnen Sie die maximale Spannung $U_\text{max}$.
+  \item Berechnen Sie $I_L$ und $I_C$ bei Resonanz. Welches Phänomen beobachten Sie?
+  \item Bandbreite und Güte eines Parallelkreises sind $B = \frac{1}{2\pi RC}$ und $Q = f_0/B$. Berechnen Sie beide. Was bewirkt ein \emph{größeres} $R$?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Resonanz}
+$\cx Y = \dfrac1R + \jj\left(\omega C-\dfrac1{\omega L}\right)$, \ $\Imag\{\cx Y\} = 0$ \ $\Rightarrow$ \
+$\omega_0 = \dfrac1{\sqrt{LC}}$, \ $f_0 = \ergebnis{\SI{1592}{Hz}}$ (wie beim Reihenkreis).
+\schritt{b) Maximale Spannung}
+Bei Resonanz ist $|\cx Y|$ minimal ($=1/R$), also $U$ maximal: $U_\text{max} = I\cdot R = \ergebnis{\SI{100}{V}}$.
+\schritt{c) Stromüberhöhung}
+\[
+  I_L = \frac{U_\text{max}}{\omega_0L} = \frac{\SI{100}{V}}{\SI{100}{\ohm}} = \ergebnis{\SI{1}{A}},\qquad I_C = \omega_0C\,U_\text{max} = \ergebnis{\SI{1}{A}}
+\]
+Hundertmal so groß wie der Quellenstrom! $\cx I_L$ und $\cx I_C$ sind gegenphasig, der Strom pendelt zwischen $L$ und $C$ hin und her, ohne durch die Quelle zu fließen.
+\schritt{d) Bandbreite und Güte}
+$B = \dfrac{1}{2\pi\cdot\SI{10}{k\ohm}\cdot\SI{1}{\micro F}} \approx \ergebnis{\SI{15.9}{Hz}}$, \quad $Q = \ergebnis{100} = I_L/I$.\\
+\leitfrage{Wie wirkt $R$ hier -- im Vergleich zum Reihenkreis?}
+Beim Parallelkreis ist $R$ ein \emph{Nebenschluss}: Je größer $R$, desto weniger Dämpfung, desto schmaler die Resonanzkurve und desto höher die Güte. Beim Reihenkreis ist es genau umgekehrt.
+\typfehler{Die Bandbreitenformel des Reihenkreises $B = R/(2\pi L)$ übernehmen: Das ergäbe $\SI{159}{kHz}$ -- völlig falsch. Leiten Sie im Zweifel die Grenzfrequenzen aus $|\Imag\{\cx Y\}| = \Real\{\cx Y\}$ her.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Realer Parallelschwingkreis}{18}
+Eine reale Spule (Wicklungswiderstand $R$ in Reihe mit $L$) liegt parallel zu einem Kondensator $C$.
+\begin{center}
+\begin{circuitikz}
+  \draw (0,3) node[ocirc]{} node[left]{1} -- (4,3);
+  \draw (0,0) node[ocirc]{} node[left]{2} -- (4,0);
+  \draw (1.8,3) to[C, l_=$C$, *-*] (1.8,0);
+  \draw (4,3) to[R, l=$R$] (4,1.5) to[L, l=$L$] (4,0);
+\end{circuitikz}
+\end{center}
+\gegeben{$R = \SI{10}{\ohm}$, $L = \SI{10}{mH}$, $C = \SI{1}{\micro F}$}
+\begin{teilaufgaben}
+  \item Stellen Sie die Admittanz $\cx Y_{12}$ auf und zerlegen Sie sie in Real- und Imaginärteil.
+  \item Leiten Sie die Resonanzkreisfrequenz her: $\omega_0 = \sqrt{\dfrac{1}{LC}-\dfrac{R^2}{L^2}}$.
+  \item Berechnen Sie $f_0$ und vergleichen Sie mit dem idealen Wert $1/(2\pi\sqrt{LC})$.
+  \item Zeigen Sie, dass die Impedanz bei Resonanz $Z_0 = \dfrac{L}{RC}$ beträgt, und berechnen Sie sie.
+  \item Für welche Werte von $R$ gibt es überhaupt keine Resonanz?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Admittanz zerlegen}
+Parallelschaltung $\Rightarrow$ Admittanzen addieren. Den Bruch mit dem konjugiert Komplexen erweitern:
+\[
+  \cx Y_{12} = \jj\omega C + \frac{1}{R+\jj\omega L} = \jj\omega C + \frac{R-\jj\omega L}{R^2+\omega^2L^2}
+  = \underbrace{\frac{R}{R^2+\omega^2L^2}}_{\Real} + \jj\underbrace{\left(\omega C-\frac{\omega L}{R^2+\omega^2L^2}\right)}_{\Imag}
+\]
+\schritt{b) Resonanzbedingung}
+\[
+  \omega_0C = \frac{\omega_0L}{R^2+\omega_0^2L^2}\ \Rightarrow\ R^2+\omega_0^2L^2 = \frac LC\ \Rightarrow\ \ergebnis{\omega_0 = \sqrt{\frac{1}{LC}-\frac{R^2}{L^2}}}
+\]
+(Die Lösung $\omega=0$ ist hier uninteressant -- dort ist die Admittanz trivial reell.)
+\schritt{c) Zahlenwert}
+$\omega_0 = \sqrt{10^8-10^6}\,\si{s^{-1}} \approx \SI{9950}{s^{-1}}$, \ $f_0 \approx \ergebnis{\SI{1584}{Hz}}$, also etwa $\SI{0.5}{\percent}$ unter dem idealen Wert $\SI{1592}{Hz}$.
+\schritt{d) Resonanzimpedanz}
+Mit $R^2+\omega_0^2L^2 = L/C$ aus b) wird der Realteil $\Real\{\cx Y\} = \dfrac{R}{L/C} = \dfrac{RC}{L}$, der Imaginärteil ist null:
+\[
+  Z_0 = \frac{L}{RC} = \frac{\SI{10}{mH}}{\SI{10}{\ohm}\cdot\SI{1}{\micro F}} = \ergebnis{\SI{1}{k\ohm}}
+\]
+Ein kleiner Wicklungswiderstand ($\SI{10}{\ohm}$) erscheint bei Resonanz als großer Parallelwiderstand ($\SI{1}{k\ohm}$).
+\schritt{e) Keine Resonanz}
+\leitfrage{Wann hat die Wurzel aus b) keine reelle Lösung?}
+Für $\dfrac{R^2}{L^2} \ge \dfrac1{LC}$, also $\ergebnis{R \ge \sqrt{L/C} = \SI{100}{\ohm}}$. Dann ist die Dämpfung so groß, dass der Imaginärteil für kein $\omega>0$ verschwindet.
+\typfehler{Einfach $\omega_0 = 1/\sqrt{LC}$ hinschreiben. Diese Formel gilt nur für den idealen Reihen- oder Parallelkreis. Sobald $R$ \emph{in Reihe} zu einem Element eines Parallelkreises liegt (oder umgekehrt), muss man $\Imag = 0$ neu ansetzen.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Fiese Falle: Zwei Resonanzen}{13}
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) to[sV, v<=$\cx U$] (0,3) to[L, l=$L_1$, i=$\cx I$] (3,3) -- (5,3);
+  \draw (3,3) to[L, l_=$L_2$, *-*] (3,0);
+  \draw (5,3) to[C, l=$C$] (5,0) -- (0,0);
+\end{circuitikz}
+\end{center}
+\gegeben{$L_1 = L_2 = \SI{10}{mH}$, $C = \SI{1}{\micro F}$, $U = \SI{1}{V}$ (frequenzunabhängig, verlustfreie Bauteile)}
+\begin{teilaufgaben}
+  \item Ein Student sagt: „Da steht ein $C$ und zwei $L$ -- die Resonanzfrequenz ist $1/\sqrt{(L_1+L_2)C}$.“ Prüfen Sie das, indem Sie $\cx Z(\omega)$ aufstellen.
+  \item Bei welcher Kreisfrequenz wird der Quellenstrom $I$ null? Bei welcher wird er (theoretisch) unendlich groß?
+  \item Welche der beiden Resonanzen ist eine Reihen-, welche eine Parallelresonanz?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Impedanz aufstellen}
+\[
+  \cx Z = \jj\omega L_1 + \frac{\jj\omega L_2\cdot\frac{1}{\jj\omega C}}{\jj\omega L_2+\frac{1}{\jj\omega C}}
+        = \jj\omega L_1 + \frac{\jj\omega L_2}{1-\omega^2L_2C}
+\]
+$\cx Z$ ist rein imaginär. „Resonanz“ (reelles $\cx Z$) gibt es an zwei Stellen: wo $\cx Z = 0$ und wo $|\cx Z|\to\infty$. Die Formel des Studenten liefert $\SI{7071}{s^{-1}}$ -- dort passiert gar nichts Besonderes.
+\schritt{b) Nullstelle und Polstelle}
+\leitfrage{Wann wird der Nenner null, wann der ganze Ausdruck?}
+Pol (Nenner null): $\omega_\text{p} = \dfrac{1}{\sqrt{L_2C}} = \ergebnis{\SI{10000}{s^{-1}}}$ $\Rightarrow$ $|\cx Z|\to\infty$, \ $\ergebnis{I = 0}$.\\
+Nullstelle: $L_1(1-\omega^2L_2C)+L_2 = 0$ $\Rightarrow$ $\omega_\text{s} = \sqrt{\dfrac{L_1+L_2}{L_1L_2C}} \approx \ergebnis{\SI{14142}{s^{-1}}}$ $\Rightarrow$ $\cx Z = 0$, \ $\ergebnis{I\to\infty}$.
+\schritt{c) Einordnung}
+Bei $\omega_\text{p}$ schwingen $L_2$ und $C$ als \textbf{Parallelkreis} (Sperrkreis). Bei $\omega_\text{s}$ wirkt die Parallelschaltung $L_2\parallel C$ kapazitiv und bildet mit $L_1$ einen \textbf{Reihenkreis} (Saugkreis). Solche Schaltungen werden als Filter eingesetzt, die eine Frequenz sperren und eine andere durchlassen.
+\typfehler{Bei Schaltungen mit mehreren Speichern nach einer „Standardformel“ suchen. Es gilt immer: Impedanz aufstellen, auf $\Imag = 0$ (bzw.\ Nullstellen und Pole) untersuchen. Mit $n$ Blindelementen kann es bis zu $n-1$ Resonanzfrequenzen geben.}
+\end{loesung}
+
+\end{document}

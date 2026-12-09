@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{get-uebung}
+
+\blatt{23}{Bodediagramme}{Kap.~6.2 und Anhang A.3}
+
+% Stil fuer Bodediagramme (x-Achse normiert, logarithmisch)
+\pgfplotsset{bodeax/.style={width=12cm,height=4.6cm,axis lines=left,grid=both,
+  grid style={gray!25},minor grid style={gray!12},label style={font=\small},tick label style={font=\small},
+  every axis plot/.append style={thick}}}
+
+% Leeres Bodediagramm zum Einzeichnen (nur Aufgabenblatt): \leerbode{x-Label}{ymin}{ymax}{yLabel}
+\newcommand{\leerbode}[4]{%
+  \ifloesung\else
+  \begin{center}
+  \begin{tikzpicture}
+  \begin{axis}[bodeax,xmode=log,height=4cm,xlabel={#1},ylabel={#4},xmin=0.01,xmax=100,ymin=#2,ymax=#3]
+  \addplot[draw=none] coordinates {(1,0)};
+  \end{axis}
+  \end{tikzpicture}
+  \end{center}
+  \fi}
+
+\begin{document}
+
+\blattkopf{
+  \item Beträge in Dezibel umrechnen und die Rechenregel „Multiplikation $\to$ Addition der Pegel“ nutzen,
+  \item die Übertragungsfunktion $\cx k = \cx U_2/\cx U_1$ einfacher Filterschaltungen aufstellen und auf Eckfrequenzen normieren,
+  \item Betrags- und Phasengang mit Asymptoten zeichnen und die Abweichung an den Eckfrequenzen angeben,
+  \item zusammengesetzte Übertragungsfunktionen aus Grundfunktionen (Anhang A.3) aufbauen.
+}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Pegel in Dezibel}{8}
+Für einen Betrag $|\cx k|$ ist der Pegel $|\cx k|/\si{dB} = 20\lg|\cx k|$.
+\begin{teilaufgaben}
+  \item Füllen Sie die Tabelle aus (ohne Taschenrechner, wo möglich):
+  \begin{center}
+  \begin{tabular}{l*{8}{c}}
+  \toprule
+  $|\cx k|$ & $1$ & $10$ & $100$ & $0{,}1$ & $\sqrt2$ & $1/\sqrt2$ & $2$ & $0{,}5$\\\midrule
+  $|\cx k|/\si{dB}$ & & & & & & & & \\\bottomrule
+  \end{tabular}
+  \end{center}
+  \item Eine Übertragungsfunktion ist das Produkt $\cx k = \cx k_1\cdot\cx k_2$ mit $|\cx k_1| = 10$ und $|\cx k_2| = 1/\sqrt2$. Berechnen Sie den Gesamtpegel auf zwei Wegen.
+  \item Was folgt aus b) für Betrag \emph{und} Phase im Bodediagramm?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Tabelle}
+\begin{center}
+\begin{tabular}{l*{8}{c}}
+\toprule
+$|\cx k|$ & $1$ & $10$ & $100$ & $0{,}1$ & $\sqrt2$ & $1/\sqrt2$ & $2$ & $0{,}5$\\\midrule
+$|\cx k|/\si{dB}$ & $0$ & $20$ & $40$ & $-20$ & $\approx3$ & $\approx-3$ & $\approx6$ & $\approx-6$\\\bottomrule
+\end{tabular}
+\end{center}
+Merke: Faktor 10 $\hat=$ $\SI{20}{dB}$, Faktor 2 $\hat=$ $\SI{6}{dB}$, Faktor $\sqrt2$ $\hat=$ $\SI{3}{dB}$.
+\schritt{b) Produkt}
+Direkt: $20\lg(10/\sqrt2) \approx \SI{17}{dB}$. \ Über die Pegel: $\SI{20}{dB}+(\SI{-3}{dB}) = \SI{17}{dB}$ \checkmark
+\schritt{c) Folgerung}
+$\lg(ab) = \lg a + \lg b$ und $\arg(\cx a\cx b) = \arg\cx a + \arg\cx b$: Man zeichnet die Bodediagramme der einzelnen Faktoren und \emph{addiert} sie grafisch -- für Betrag und Phase. Genau dafür gibt es die Tabelle der Grundfunktionen im Anhang A.3 des Skripts.
+\typfehler{$10\lg$ statt $20\lg$ verwenden. Bei Spannungs- und Stromverhältnissen steht $20\lg$, weil die Leistung quadratisch von der Spannung abhängt ($10\lg(|k|^2) = 20\lg|k|$).}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{RC-Tiefpass}{14}
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) node[ocirc]{} to[open, v<=$\cx U_1$] (0,2.5) node[ocirc]{} to[R, l=$R$] (3,2.5) to[C, l=$C$, *-*] (3,0) -- (0,0);
+  \draw (3,2.5) -- (4.5,2.5) node[ocirc]{} to[open, v^=$\cx U_2$] (4.5,0) node[ocirc]{} -- (3,0);
+\end{circuitikz}
+\end{center}
+\gegeben{$R = \SI{1}{k\ohm}$, $C = \SI{100}{nF}$, Ausgang unbelastet}
+\begin{teilaufgaben}
+  \item Stellen Sie $\cx k = \cx U_2/\cx U_1$ auf und normieren Sie auf die Grenzfrequenz: $\cx k = \dfrac{1}{1+\jj\,\omega/\omega_\text{g}}$. Wie groß ist $\omega_\text{g}$?
+  \item Leiten Sie die Asymptoten des Betragsgangs für $\omega\ll\omega_\text{g}$ und $\omega\gg\omega_\text{g}$ her. Welche Steigung hat die zweite Asymptote?
+  \item Berechnen Sie Betrag (in dB) und Phase exakt bei $\omega/\omega_\text{g} = 0{,}1$, $1$ und $10$.
+  \item Zeichnen Sie das Bodediagramm (Betrag und Phase) über $0{,}01\le\omega/\omega_\text{g}\le100$.
+\end{teilaufgaben}
+\leerbode{$\omega/\omega_\text{g}$}{-45}{5}{$|\cx k|/\si{dB}$}
+\leerbode{$\omega/\omega_\text{g}$}{-100}{10}{$\arg\cx k/{}^\circ$}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Übertragungsfunktion}
+Spannungsteiler (vgl.\ Aufgabe 16.5): $\cx k = \dfrac{1}{1+\jj\omega RC}$, also $\omega_\text{g} = \dfrac{1}{RC} = \ergebnis{\SI{e4}{s^{-1}}}$ ($f_\text{g}\approx\SI{1.59}{kHz}$).
+\schritt{b) Asymptoten}
+\leitfrage{Welcher Summand im Nenner überwiegt jeweils?}
+$\omega\ll\omega_\text{g}$: $\cx k\approx1$ $\Rightarrow$ $\SI{0}{dB}$, $\ang{0}$.\\
+$\omega\gg\omega_\text{g}$: $\cx k\approx\dfrac{\omega_\text{g}}{\jj\omega}$ $\Rightarrow$ $20\lg(\omega_\text{g}/\omega)$: pro Dekade $\ergebnis{\SI{-20}{dB}}$; Phase $\ang{-90}$.
+\schritt{c) Exakte Werte}
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+$\omega/\omega_\text{g}$ & $0{,}1$ & $1$ & $10$\\\midrule
+$|\cx k|/\si{dB} = -10\lg(1+(\omega/\omega_\text{g})^2)$ & $-0{,}04$ & $\ergebnis{-3{,}0}$ & $-20{,}04$\\
+$\arg\cx k = -\arctan(\omega/\omega_\text{g})$ & $\ang{-5.7}$ & $\ergebnis{\ang{-45}}$ & $\ang{-84.3}$\\\bottomrule
+\end{tabular}
+\end{center}
+Die größte Abweichung von den Asymptoten liegt an der Eckfrequenz ($\SI{3}{dB}$); eine Dekade daneben ist sie praktisch null. Die Phase wird asymptotisch als Gerade von $\ang{0}$ (bei $0{,}1\,\omega_\text{g}$) bis $\ang{-90}$ (bei $10\,\omega_\text{g}$) genähert.
+\schritt{d) Bodediagramm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[bodeax,xmode=log,xmin=0.01,xmax=100,ymin=-45,ymax=5,ylabel={$|\cx k|/\si{dB}$},xticklabels={}]
+  \addplot[hsublau,dashed] coordinates {(0.01,0) (1,0) (100,-40)};
+  \addplot[loesungfarbe,domain=0.01:100,samples=100] {-10*log10(1+x^2)};
+\end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+\begin{axis}[bodeax,xmode=log,xmin=0.01,xmax=100,ymin=-100,ymax=10,ytick={-90,-45,0},xlabel={$\omega/\omega_\text{g}$},ylabel={$\arg\cx k/{}^\circ$}]
+  \addplot[hsublau,dashed] coordinates {(0.01,0) (0.1,0) (10,-90) (100,-90)};
+  \addplot[loesungfarbe,domain=0.01:100,samples=100] {-atan(x)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\textcolor{hsublau}{gestrichelt}: Asymptoten, \textcolor{loesungfarbe}{durchgezogen}: exakter Verlauf.
+\typfehler{Die Frequenzachse linear statt logarithmisch teilen. Nur in der log.\ Darstellung werden die Asymptoten zu Geraden -- und nur dann gilt „$\SI{-20}{dB}$ pro Dekade“.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{RL-Hochpass}{10}
+Nun liegt der Widerstand $R$ in Reihe und die Spule $L$ am Ausgang (unbelastet).
+\begin{teilaufgaben}
+  \item Zeigen Sie: $\cx k = \dfrac{\jj\,\omega/\omega_\text{g}}{1+\jj\,\omega/\omega_\text{g}}$ mit $\omega_\text{g} = R/L$.
+  \item Zerlegen Sie $\cx k$ in zwei Grundfunktionen und konstruieren Sie das Bodediagramm durch Addition. Skizze genügt.
+  \item Wie verhält sich die Schaltung für sehr tiefe und sehr hohe Frequenzen? Begründen Sie auch anschaulich.
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Übertragungsfunktion}
+$\cx k = \dfrac{\jj\omega L}{R+\jj\omega L} = \dfrac{\jj\omega L/R}{1+\jj\omega L/R}$ \checkmark
+\schritt{b) Grundfunktionen}
+$\cx k = \underbrace{\jj\frac{\omega}{\omega_\text{g}}}_{\cx k_1}\cdot\underbrace{\frac{1}{1+\jj\omega/\omega_\text{g}}}_{\cx k_2}$.
+$\cx k_1$: Gerade mit $\SI{+20}{dB}$/Dekade durch $\SI{0}{dB}$ bei $\omega_\text{g}$, Phase konstant $\ang{+90}$. $\cx k_2$: der Tiefpass aus 23.2.\\
+Summe: Betrag steigt mit $\SI{+20}{dB}$/Dekade bis $\omega_\text{g}$ ($\SI{-3}{dB}$ exakt), danach $\SI{0}{dB}$. Phase von $\ang{90}$ über $\ang{45}$ (bei $\omega_\text{g}$) auf $\ang{0}$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[bodeax,xmode=log,height=4cm,xmin=0.01,xmax=100,ymin=-45,ymax=5,ylabel={$|\cx k|/\si{dB}$},xlabel={$\omega/\omega_\text{g}$}]
+  \addplot[hsublau,dashed] coordinates {(0.01,-40) (1,0) (100,0)};
+  \addplot[loesungfarbe,domain=0.01:100,samples=100] {20*log10(x)-10*log10(1+x^2)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\schritt{c) Grenzfälle}
+Tiefe Frequenzen: Die Spule ist fast ein Kurzschluss, $U_2\to0$. Hohe Frequenzen: Die Spule sperrt, $U_2\to U_1$. Also ein \ergebnis{\text{Hochpass}}.
+\typfehler{Bei $\cx k_1 = \jj\omega/\omega_\text{g}$ die Gerade durch $\SI{0}{dB}$ bei $\omega = 0$ legen. Auf der log.\ Achse gibt es kein $\omega = 0$; die Gerade schneidet die $\SI{0}{dB}$-Linie dort, wo $\omega/\omega_\text{g} = 1$ ist.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Zwei Eckfrequenzen}{15}
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) node[ocirc]{} to[open, v<=$\cx U_1$] (0,3) node[ocirc]{} to[R, l=$9R$] (3,3) to[R, l=$R$, *-] (3,1.5) to[L, l=$L$, -*] (3,0) -- (0,0);
+  \draw (3,3) -- (4.5,3) node[ocirc]{} to[open, v^=$\cx U_2$] (4.5,0) node[ocirc]{} -- (3,0);
+\end{circuitikz}
+\end{center}
+\begin{teilaufgaben}
+  \item Stellen Sie $\cx k = \cx U_2/\cx U_1$ auf und bringen Sie es auf die Form $\cx k = K\cdot\dfrac{1+\jj\,\omega/\omega_1}{1+\jj\,\omega/\omega_2}$. Geben Sie $K$, $\omega_1$ und $\omega_2$ an.
+  \item Welche Werte nimmt $|\cx k|$ für $\omega\to0$ und $\omega\to\infty$ an? Begründen Sie auch anhand der Schaltung.
+  \item Zeichnen Sie die Asymptoten von Betrags- und Phasengang (normiert auf $\omega_1$) als Summe der drei Grundfunktionen.
+  \item Bei welcher Frequenz ist die Phasendrehung am größten, und wie groß ist sie?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Normalform}
+\[
+  \cx k = \frac{R+\jj\omega L}{10R+\jj\omega L} = \frac{1}{10}\cdot\frac{1+\jj\omega L/R}{1+\jj\omega L/(10R)}
+\]
+\[
+  \Rightarrow\quad \ergebnis{K = 0{,}1\ (\SI{-20}{dB}),\quad \omega_1 = \frac RL,\quad \omega_2 = \frac{10R}{L} = 10\,\omega_1}
+\]
+\schritt{b) Grenzwerte}
+$\omega\to0$: Spule ist Kurzschluss, Spannungsteiler $R/(10R)$: $|\cx k| = 0{,}1$. \ $\omega\to\infty$: Spule sperrt, $\cx U_2 = \cx U_1$: $|\cx k| = 1$.
+\schritt{c) Bodediagramm}
+\leitfrage{Welche drei Grundfunktionen aus Anhang A.3 stecken in $\cx k$?}
+Konstante $\SI{-20}{dB}$; $1+\jj\omega/\omega_1$ ($\SI{+20}{dB}$/Dek.\ ab $\omega_1$, Phase $0\to\ang{90}$); $1/(1+\jj\omega/\omega_2)$ ($\SI{-20}{dB}$/Dek.\ ab $\omega_2$, Phase $0\to\ang{-90}$). Summe: $\SI{-20}{dB}$ bis $\omega_1$, Anstieg mit $\SI{20}{dB}$/Dek.\ bis $\omega_2$, dann $\SI{0}{dB}$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[bodeax,xmode=log,xmin=0.01,xmax=1000,ymin=-25,ymax=5,ylabel={$|\cx k|/\si{dB}$},xticklabels={}]
+  \addplot[hsublau,dashed] coordinates {(0.01,-20) (1,-20) (10,0) (1000,0)};
+  \addplot[loesungfarbe,domain=0.01:1000,samples=150] {-20+10*log10(1+x^2)-10*log10(1+(x/10)^2)};
+\end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+\begin{axis}[bodeax,xmode=log,xmin=0.01,xmax=1000,ymin=-10,ymax=70,ytick={0,30,45,60},xlabel={$\omega/\omega_1$},ylabel={$\arg\cx k/{}^\circ$}]
+  \addplot[hsublau,dashed] coordinates {(0.01,0) (0.1,0) (1,45) (10,45) (100,0) (1000,0)};
+  \addplot[loesungfarbe,domain=0.01:1000,samples=150] {atan(x)-atan(x/10)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+(Phasenasymptoten: $+\ang{45}$/Dek.\ von $0{,}1\omega_1$ bis $10\omega_1$, $-\ang{45}$/Dek.\ von $0{,}1\omega_2$ bis $10\omega_2$ -- zwischen $\omega_1$ und $\omega_2$ heben sie sich zu einem Plateau von $\ang{45}$ auf.)
+\schritt{d) Maximale Phase}
+Aus Symmetriegründen in der (logarithmischen) Mitte: $\omega = \sqrt{\omega_1\omega_2} = \sqrt{10}\,\omega_1$:
+\[
+  \varphi_\text{max} = \arctan\sqrt{10}-\arctan\frac{\sqrt{10}}{10} \approx \ang{72.5}-\ang{17.5} = \ergebnis{\ang{54.9}}
+\]
+Die Asymptoten ($\ang{45}$) unterschätzen das hier deutlich, weil die Eckfrequenzen nur eine Dekade auseinanderliegen.
+\typfehler{Vergessen, die Konstante $K$ abzuspalten, und den Betragsgang bei $\SI{0}{dB}$ beginnen lassen. Prüfen Sie den Startwert immer mit $\omega\to0$ in der Originalfunktion.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Fiese Falle: Verstärkung und Vorzeichen}{10}
+Ein Verstärker mit nachgeschaltetem Tiefpass hat die Übertragungsfunktion $\cx k = \dfrac{-10}{1+\jj\,\omega/\omega_\text{g}}$ (invertierender Verstärker).
+\begin{teilaufgaben}
+  \item Ein Student zeichnet den Betragsgang wie in Aufgabe 23.2 und verschiebt ihn um $\SI{-20}{dB}$ („wegen des Minuszeichens“). Was ist richtig?
+  \item Bei welchem Pegel liegt die $\SI{3}{dB}$-Grenze? Bei welcher Frequenz?
+  \item Wie sieht der Phasengang aus?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Betrag}
+$|-10| = 10$ $\Rightarrow$ $\SI{+20}{dB}$. Das Minuszeichen ändert den Betrag nicht, also wird der Tiefpass-Verlauf um $\ergebnis{\SI{+20}{dB}}$ nach \emph{oben} verschoben.
+\schritt{b) Grenzfrequenz}
+$\SI{3}{dB}$ unter dem Durchlasspegel: bei $\ergebnis{\SI{17}{dB}}$ und weiterhin bei $\ergebnis{\omega = \omega_\text{g}}$ -- eine Konstante verschiebt die Kurve nur senkrecht.
+\schritt{c) Phase}
+\leitfrage{Welchen Winkel hat die reelle Zahl $-10$?}
+$\arg(-10) = \ang{180}$ (gleichwertig $\ang{-180}$). Der Phasengang des Tiefpasses wird um $\ang{180}$ verschoben: von $\ang{180}$ über $\ang{135}$ (bei $\omega_\text{g}$) nach $\ang{90}$.
+\typfehler{Negative Konstanten im Betragsgang berücksichtigen oder im Phasengang vergessen. Das Vorzeichen steckt ausschließlich in der Phase (Anhang A.3: „$A<0$“).}
+\end{loesung}
+
+\end{document}

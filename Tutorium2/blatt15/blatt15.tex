@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{get-uebung}
+
+\blatt{15}{Komplexer Effektivwert und Zeigerdiagramm}{Kap.~5.4}
+
+% Koordinatenkreuz fuer Zeigerdiagramme: \zebene{xmin}{xmax}{ymin}{ymax}
+\newcommand{\zebene}[4]{%
+  \draw[->,gray] (#1,0) -- (#2,0) node[below left,black]{$\Real$};
+  \draw[->,gray] (0,#3) -- (0,#4) node[below left,black]{$\Imag$};}
+\tikzset{zeiger/.style={-{Latex[length=2.5mm]},very thick}}
+
+\begin{document}
+
+\blattkopf{
+  \item eine Sinusgröße $x(t)=\hat x\sin(\omega t+\varphi)$ in ihren komplexen Effektivwert $\cx X = X\,\ee^{\jj\varphi}$ übersetzen und zurück,
+  \item die Bauelementgleichungen $\cx U_R = R\cx I$, $\cx U_L = \jj\omega L\,\cx I$, $\cx U_C = \frac{1}{\jj\omega C}\cx I$ anwenden,
+  \item maßstäbliche Zeigerdiagramme zeichnen und Kirchhoffsche Sätze als Zeigeraddition lesen,
+  \item aus gemessenen Effektivwerten mit dem Zeigerdiagramm auf Phasenwinkel und Bauteilwerte schließen.
+}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Vom Zeitsignal zum Zeiger und zurück}{10}
+\begin{teilaufgaben}
+  \item Bestimmen Sie die komplexen Effektivwerte von
+  \[ i_1(t) = \SI{5}{A}\cdot\sin(\omega t+\pi/3),\qquad i_2(t) = \SI{8}{A}\cdot\cos(\omega t+\pi/3),\qquad u_3(t) = \SI{325}{V}\cdot\sin(\omega t-\ang{30}). \]
+  \item Eine Spannung hat den komplexen Effektivwert $\cx U = (100-\jj100)\,\si{V}$, $f = \SI{50}{Hz}$. Geben Sie $u(t)$ an.
+  \item Warum darf man bei der komplexen Rechnung den Faktor $\ee^{\jj\omega t}$ einfach weglassen?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Komplexe Effektivwerte}
+\leitfrage{Welche zwei Informationen trägt der Zeiger -- und welche Bezugsfunktion verwendet das Skript?}
+Der Betrag ist der \emph{Effektivwert} $\hat x/\sqrt2$, der Winkel ist der Nullphasenwinkel bezogen auf die \emph{Sinus}funktion.
+\[
+  \cx I_1 = \frac{\SI{5}{A}}{\sqrt2}\,\eg{60} = \ergebnis{\SI{3.54}{A}\cdot\eg{60}},\qquad
+  \cx U_3 = \ergebnis{\SI{229.8}{V}\cdot\eg{-30}}
+\]
+$i_2$ ist ein Cosinus: $\cos(x) = \sin(x+\ang{90})$, also $i_2 = \SI{8}{A}\sin(\omega t+\ang{150})$ und
+$\cx I_2 = \ergebnis{\SI{5.66}{A}\cdot\eg{150}}$.
+\schritt{b) Rücktransformation}
+$U = \sqrt{100^2+100^2}\,\si{V} = \SI{141.4}{V}$, Winkel $\arctan(-1) = \ang{-45}$ (4.~Quadrant, passt). Amplitude $\hat u = \sqrt2\cdot U = \SI{200}{V}$:
+\[
+  \ergebnis{u(t) = \SI{200}{V}\cdot\sin(2\pi\cdot\SI{50}{Hz}\cdot t - \ang{45})}
+\]
+\schritt{c) Warum $\ee^{\jj\omega t}$ wegfallen darf}
+In einer linearen Schaltung mit einer Frequenz haben \emph{alle} Ströme und Spannungen dieselbe Kreisfrequenz $\omega$. Alle Zeiger rotieren also gemeinsam; ihre Lage \emph{zueinander} ändert sich nie. Man betrachtet deshalb nur das „Standbild“ bei $t = 0$.
+\typfehler{Die Amplitude statt des Effektivwerts als Zeigerlänge nehmen. In diesem Skript sind alle Zeiger Effektivwertzeiger -- dann gilt später ohne Faktor $\tfrac12$: $P = U I\cos\varphi$.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Zeigerdiagramm aus Phasenangaben}{10}
+In einer Schaltung liegt die Spannung $u(t) = \hat u\sin(\omega t+\ang{45})$ an. Der Strom $i(t)$ eilt der Spannung um $\ang{60}$ nach; sein Effektivwert ist halb so groß wie der der Spannung (in beliebigen Einheiten).
+\begin{teilaufgaben}
+  \item Zeichnen Sie das Zeigerdiagramm von $\cx U$ und $\cx I$ für $t = 0$.
+  \item Verhält sich die Schaltung ohmsch-induktiv oder ohmsch-kapazitiv?
+  \item Begründen Sie aus Aufgabe 14.2, warum für die Spule $\cx U_L = \jj\omega L\,\cx I_L$ gilt.
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Zeigerdiagramm}
+$\varphi_u = \ang{45}$, \ $\varphi_i = \ang{45}-\ang{60} = \ang{-15}$.
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=1]
+  \zebene{-0.5}{3.2}{-1}{2.6}
+  \draw[zeiger,hsublau] (0,0) -- ({2.8*cos(45)},{2.8*sin(45)}) node[above]{$\cx U$};
+  \draw[zeiger,loesungfarbe] (0,0) -- ({1.4*cos(-15)},{1.4*sin(-15)}) node[below right]{$\cx I$};
+  \draw[->] (0.9,0) arc (0:45:0.9) node[pos=0.6,right]{\small$\ang{45}$};
+  \draw[<-] ({1.9*cos(-15)},{1.9*sin(-15)}) arc (-15:45:1.9) node[pos=0.5,right]{\small$\ang{60}$};
+\end{tikzpicture}
+\end{center}
+Zeiger drehen sich gegen den Uhrzeigersinn. „Nacheilen“ heißt deshalb: im Uhrzeigersinn dahinter.
+\schritt{b) Verhalten}
+$\varphi = \varphi_u-\varphi_i = \ang{+60}$, also zwischen $\ang{0}$ und $\ang{90}$: \ergebnis{\text{ohmsch-induktiv}}.
+\schritt{c) Spule komplex}
+Aus 14.2: Amplitude der Spannung ist $\omega L$-mal so groß wie die des Stroms, und die Spannung eilt um $\ang{90}$ vor. Beides zusammen ist eine Multiplikation mit $\omega L\,\eg{90} = \jj\omega L$.
+\typfehler{Bei „Strom eilt nach“ den Stromzeiger gegen den Uhrzeigersinn drehen. Merkhilfe: Was \emph{vorauseilt}, liegt in Drehrichtung (also gegen den Uhrzeigersinn) vorn.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{RLC-Reihenschaltung im Zeigerdiagramm}{15}
+Durch die Reihenschaltung aus $R = \SI{10}{\ohm}$, einer Spule mit $\omega L = \SI{20}{\ohm}$ und einem Kondensator mit $1/(\omega C) = \SI{15}{\ohm}$ fließt der Strom $\cx I = \SI{2}{A}\cdot\eg{0}$.
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) to[sV, v<=$\cx U$] (0,3) to[R, l=$R$, v=$\cx U_R$, i=$\cx I$] (3,3)
+        to[L, l=$L$, v=$\cx U_L$] (6,3) to[C, l=$C$, v=$\cx U_C$] (6,0) -- (0,0);
+\end{circuitikz}
+\end{center}
+\begin{teilaufgaben}
+  \item Berechnen Sie $\cx U_R$, $\cx U_L$ und $\cx U_C$.
+  \item Berechnen Sie $\cx U$ nach Betrag und Phase.
+  \item Zeichnen Sie das Zeigerdiagramm mit $\cx I$, $\cx U_R$, $\cx U_L$, $\cx U_C$ und $\cx U$ maßstäblich (Maßstab: $\SI{10}{V} \mathrel{\widehat{=}} \SI{1}{cm}$). Hängen Sie die Spannungszeiger dabei aneinander.
+  \item Ein Voltmeter an der Spule zeigt mehr an als ein Voltmeter an der Quelle. Ist das ein Widerspruch zum Maschensatz?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Teilspannungen}
+\[
+  \cx U_R = R\cx I = \ergebnis{\SI{20}{V}},\qquad
+  \cx U_L = \jj\omega L\,\cx I = \ergebnis{\jj\SI{40}{V}},\qquad
+  \cx U_C = -\jj\frac{1}{\omega C}\cx I = \ergebnis{-\jj\SI{30}{V}}
+\]
+\schritt{b) Gesamtspannung}
+Maschensatz komplex: $\cx U = \cx U_R+\cx U_L+\cx U_C = (20+\jj10)\,\si{V}$
+\[
+  U = \sqrt{20^2+10^2}\,\si{V} \approx \SI{22.4}{V},\quad \varphi_u = \arctan\tfrac{10}{20} \approx \ang{26.6}
+  \quad\Rightarrow\quad \ergebnis{\cx U \approx \SI{22.4}{V}\cdot\eg{26.6}}
+\]
+\schritt{c) Zeigerdiagramm}
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=0.1]
+  \zebene{-5}{38}{-5}{45}
+  \draw[zeiger,black] (0,0) -- (8,0) node[below]{$\cx I$};
+  \draw[zeiger,hsublau] (0,0) -- (20,0) node[below right]{$\cx U_R$};
+  \draw[zeiger,hinweisfarbe] (20,0) -- (20,40) node[right]{$\cx U_L$};
+  \draw[zeiger,loesungfarbe!60!black] (20,40) -- (20,10) node[right]{$\cx U_C$};
+  \draw[zeiger,red!70!black] (0,0) -- (20,10) node[above left=1pt and 4pt]{$\cx U$};
+\end{tikzpicture}
+\end{center}
+\schritt{d) Kein Widerspruch}
+\leitfrage{Für welche Größen gilt der Maschensatz?}
+Für die komplexen Zeiger (und die Augenblickswerte), nicht für die Effektivwerte. $\cx U_L$ und $\cx U_C$ zeigen in entgegengesetzte Richtungen und heben sich größtenteils auf. Die Teilspannungen an $L$ und $C$ können deshalb viel größer als die Quellenspannung sein -- in der Nähe der Resonanz sogar um ein Vielfaches (Blatt 18).
+\typfehler{$U = U_R+U_L+U_C = \SI{90}{V}$ (oder $\SI{30}{V}$ mit Vorzeichen) rechnen. Effektivwerte addiert man nur, wenn die Zeiger parallel sind.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{RC-Parallelschaltung am Netz}{12}
+Ein Widerstand $R = \SI{100}{\ohm}$ und ein Kondensator $C = \SI{10}{\micro F}$ liegen parallel an $\cx U = \SI{230}{V}\cdot\eg{0}$, $f = \SI{50}{Hz}$.
+\begin{teilaufgaben}
+  \item Berechnen Sie $\cx I_R$, $\cx I_C$ und den Gesamtstrom $\cx I$ nach Betrag und Phase.
+  \item Zeichnen Sie das Zeigerdiagramm mit $\cx U$, $\cx I_R$, $\cx I_C$ und $\cx I$ (Ströme aneinandergehängt).
+  \item Drei Amperemeter messen $I_R$, $I_C$ und $I$. Welche Beziehung besteht zwischen den Anzeigen?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Ströme}
+\[
+  \cx I_R = \frac{\cx U}{R} = \ergebnis{\SI{2.3}{A}},\qquad
+  \cx I_C = \jj\omega C\,\cx U = \jj\cdot\SI{314.16}{s^{-1}}\cdot\SI{10e-6}{F}\cdot\SI{230}{V} \approx \ergebnis{\jj\SI{0.723}{A}}
+\]
+Knotensatz: $\cx I = \cx I_R+\cx I_C = (2{,}3+\jj0{,}723)\,\si{A} \approx \ergebnis{\SI{2.41}{A}\cdot\eg{17.4}}$
+\schritt{b) Zeigerdiagramm}
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=1.6]
+  \zebene{-0.3}{4.2}{-0.3}{1.2}
+  \draw[zeiger,hsublau] (0,0) -- (3.4,0) node[below left]{$\cx U$\ \small(nicht maßst.)};
+  \draw[zeiger,black] (0,0) -- (2.3,0) node[pos=0.6,below]{$\cx I_R$};
+  \draw[zeiger,hinweisfarbe] (2.3,0) -- (2.3,0.723) node[right]{$\cx I_C$};
+  \draw[zeiger,loesungfarbe] (0,0) -- (2.3,0.723) node[above left]{$\cx I$};
+\end{tikzpicture}
+\end{center}
+Der Gesamtstrom eilt der Spannung um $\ang{17.4}$ voraus: ohmsch-kapazitives Verhalten.
+\schritt{c) Anzeigen}
+$I = \sqrt{I_R^2+I_C^2}$: $\SI{2.41}{A}$ statt $\SI{2.3}{A}+\SI{0.72}{A} = \SI{3.02}{A}$.
+\typfehler{$\cx I_C = \cx U/(\jj\omega C)$ schreiben. Beim Kondensator steht $\jj\omega C$ im \emph{Zähler} des Stroms: Die Admittanz ist $\jj\omega C$, die Impedanz $1/(\jj\omega C)$. Plausibilitätsprüfung: Bei höherer Frequenz muss durch einen Kondensator \emph{mehr} Strom fließen.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Fiese Falle: Drei-Voltmeter-Methode}{13}
+Eine reale Spule (Wicklungswiderstand $R_\text{S}$ in Reihe mit der Induktivität $L$) soll vermessen werden. Sie wird mit einem bekannten Widerstand $R = \SI{30}{\ohm}$ in Reihe an eine $\SI{50}{Hz}$-Wechselspannung gelegt. Drei Voltmeter zeigen (Effektivwerte):
+\[
+  U = \SI{100}{V}\ (\text{gesamt}),\qquad U_R = \SI{60}{V}\ (\text{an } R),\qquad U_\text{S} = \SI{50}{V}\ (\text{an der Spule}).
+\]
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) to[sV, v<=$\cx U$] (0,3) to[R, l=$R$, v=$\cx U_R$, i=$\cx I$] (3,3)
+        to[short] (5,3) to[R, l=$R_\text{S}$] (5,1.5) to[L, l=$L$] (5,0) -- (0,0);
+  \draw (6.2,3) to[open, v^=$\cx U_\text{S}$] (6.2,0);
+  \draw[dashed] (4.3,3.3) rectangle (5.9,-0.3) node[below left]{\small Spule};
+\end{circuitikz}
+\end{center}
+\begin{teilaufgaben}
+  \item Warum gilt $U \neq U_R + U_\text{S}$? Zeichnen Sie ein qualitatives Zeigerdiagramm mit $\cx I$ als Bezug.
+  \item Bestimmen Sie mit dem Kosinussatz den Winkel $\varphi_\text{S}$ zwischen $\cx U_\text{S}$ und $\cx I$.
+  \item Berechnen Sie $I$, $R_\text{S}$ und $L$.
+\end{teilaufgaben}
+\begin{tipp}Kosinussatz im Dreieck aus $\cx U_R$, $\cx U_\text{S}$ und $\cx U$: \ $U^2 = U_R^2 + U_\text{S}^2 + 2U_RU_\text{S}\cos\varphi_\text{S}$ (mit $\varphi_\text{S}$ als Winkel zwischen den Zeigern $\cx U_R$ und $\cx U_\text{S}$).\end{tipp}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Qualitatives Zeigerdiagramm}
+$\cx U_R$ liegt in Phase mit $\cx I$ (waagrecht). $\cx U_\text{S} = (R_\text{S}+\jj\omega L)\cx I$ ist um $\varphi_\text{S}$ nach oben gedreht. $\cx U$ ist die Zeigersumme -- weil die Zeiger nicht parallel sind, ist $U < U_R+U_\text{S}$ ($\SI{100}{V} < \SI{110}{V}$).
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=0.05]
+  \draw[zeiger,black] (0,0) -- (25,0) node[below]{$\cx I$};
+  \draw[zeiger,hsublau] (0,0) -- (60,0) node[below]{$\cx U_R$};
+  \draw[zeiger,hinweisfarbe] (60,0) -- (92.5,38) node[right]{$\cx U_\text{S}$};
+  \draw[zeiger,loesungfarbe] (0,0) -- (92.5,38) node[above left]{$\cx U$};
+  \draw[dashed,gray] (60,0) -- (100,0);
+  \draw (75,0) arc (0:49.5:15) node[pos=0.5,right]{\small$\varphi_\text{S}$};
+\end{tikzpicture}
+\end{center}
+\schritt{b) Winkel}
+\[
+  \cos\varphi_\text{S} = \frac{U^2-U_R^2-U_\text{S}^2}{2U_RU_\text{S}} = \frac{10000-3600-2500}{6000} = 0{,}65
+  \quad\Rightarrow\quad \ergebnis{\varphi_\text{S} \approx \ang{49.5}}
+\]
+\schritt{c) Spulendaten}
+$I = U_R/R = \ergebnis{\SI{2}{A}}$, \ Spulenimpedanz $Z_\text{S} = U_\text{S}/I = \SI{25}{\ohm}$:
+\[
+  R_\text{S} = Z_\text{S}\cos\varphi_\text{S} \approx \ergebnis{\SI{16.3}{\ohm}},\qquad
+  \omega L = Z_\text{S}\sin\varphi_\text{S} \approx \SI{19.0}{\ohm}\ \Rightarrow\ L \approx \ergebnis{\SI{60.5}{mH}}
+\]
+Mit drei reinen Effektivwertmessungen (ohne Phasenmesser) erhält man also auch die Phasenlage.
+\typfehler{Den Kosinussatz mit Minuszeichen verwenden ($c^2 = a^2+b^2-2ab\cos\gamma$). Das gilt für den Innenwinkel des Dreiecks. Hier ist $\varphi_\text{S}$ der Winkel zwischen den aneinandergehängten Zeigern, also der Außenwinkel ($\ang{180}-\gamma$) -- deshalb das Pluszeichen. Eine Skizze verhindert diesen Fehler.}
+\end{loesung}
+
+\end{document}

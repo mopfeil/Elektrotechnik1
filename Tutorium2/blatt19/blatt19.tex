@@ -1,0 +1,161 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{get-uebung}
+
+\blatt{19}{Wirk-, Blind- und Scheinleistung}{Kap.~5.7}
+
+\begin{document}
+
+\blattkopf{
+  \item Wirk-, Blind- und Scheinleistung an einzelnen Bauelementen und an ganzen Schaltungen berechnen,
+  \item die komplexe Scheinleistung $\cx S = \cx U\cdot\cx I^* = P+\jj Q$ sicher einsetzen,
+  \item einen Kondensator zur Blindleistungskompensation dimensionieren,
+  \item die Bedingung für Leistungsanpassung im Wechselstromkreis ($\cx Z_\text{L} = \cx Z_\text{i}^*$) anwenden.
+}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Leistung an R und L -- zwei Wege}{12}
+Ein Widerstand $R = \SI{100}{\ohm}$ und eine Spule $L = \SI{0.5}{H}$ liegen parallel an $\cx U = \SI{230}{V}\cdot\eg{0}$, $f = \SI{50}{Hz}$.
+\begin{teilaufgaben}
+  \item Berechnen Sie Wirk- und Blindleistung getrennt an jedem Bauelement.
+  \item Berechnen Sie den Gesamtstrom $\cx I$ und daraus $\cx S = \cx U\cdot\cx I^*$. Lesen Sie $P$ und $Q$ ab und vergleichen Sie mit a).
+  \item Wie groß sind Scheinleistung $S$ und Leistungsfaktor $\lambda = \cos\varphi$?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Bauelement für Bauelement}
+An beiden liegt die volle Spannung $U = \SI{230}{V}$. $\omega L = \SI{157.1}{\ohm}$.
+\[
+  P = \frac{U^2}{R} = \ergebnis{\SI{529}{W}},\qquad Q_L = \frac{U^2}{\omega L} = \frac{(\SI{230}{V})^2}{\SI{157.1}{\ohm}} \approx \ergebnis{\SI{337}{var}}
+\]
+Die Spule nimmt keine Wirkleistung auf, der Widerstand keine Blindleistung.
+\schritt{b) Über die komplexe Scheinleistung}
+\[
+  \cx I = \frac{\cx U}{R} + \frac{\cx U}{\jj\omega L} = (2{,}3 - \jj1{,}464)\,\si{A},\qquad
+  \cx S = \cx U\cdot\cx I^* = \SI{230}{V}\cdot(2{,}3+\jj1{,}464)\,\si{A} = \ergebnis{(529+\jj337)\,\si{VA}}
+\]
+$P = \Real\{\cx S\} = \SI{529}{W}$, \ $Q = \Imag\{\cx S\} = \SI{337}{var}$ \checkmark
+\leitfrage{Warum das Konjugierte $\cx I^*$ und nicht $\cx I$?}
+$\cx U\cdot\cx I^*$ hat den Winkel $\varphi_u-\varphi_i = \varphi$. Ohne Konjugation käme $\varphi_u+\varphi_i$ heraus -- ein Winkel ohne physikalische Bedeutung, der z.\,B.\ von der willkürlichen Wahl des Nullzeitpunkts abhinge.
+\schritt{c) Schein- und Leistungsfaktor}
+$S = |\cx S| = U\cdot I = \SI{230}{V}\cdot\SI{2.727}{A} \approx \ergebnis{\SI{627}{VA}}$, \quad $\lambda = P/S \approx \ergebnis{0{,}84}$ (induktiv).
+\typfehler{$P = U\cdot I$ rechnen ($\SI{627}{W}$). Das Produkt der Effektivwerte ist die \emph{Schein}leistung. Wirkleistung ist nur der Anteil $UI\cos\varphi$.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Motor als RL-Last}{10}
+Ein Wechselstrommotor wird am $\SI{230}{V}$/$\SI{50}{Hz}$-Netz durch die Reihenschaltung aus $R = \SI{8}{\ohm}$ und $\omega L = \SI{6}{\ohm}$ beschrieben.
+\begin{teilaufgaben}
+  \item Berechnen Sie $\cx I$ (Bezug: $\cx U = \SI{230}{V}\cdot\eg{0}$).
+  \item Berechnen Sie $\cx S$, $P$, $Q$, $S$ und $\lambda$.
+  \item Zeichnen Sie das Leistungsdreieck. In welchen zwei weiteren Zeigerbildern finden Sie denselben Winkel $\varphi$ wieder?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Strom}
+$\cx Z = (8+\jj6)\,\si{\ohm} = \SI{10}{\ohm}\cdot\eg{36.87}$, \ $\cx I = \cx U/\cx Z = \ergebnis{\SI{23}{A}\cdot\eg{-36.87}}$
+\schritt{b) Leistungen}
+\[
+  \cx S = \cx U\cx I^* = \SI{230}{V}\cdot\SI{23}{A}\cdot\eg{36.87} = \ergebnis{(4232+\jj3174)\,\si{VA}}
+\]
+$P = \SI{4232}{W}$, \ $Q = \SI{3174}{var}$, \ $S = \SI{5290}{VA}$, \ $\lambda = \cos\ang{36.87} = \ergebnis{0{,}8}$.\\
+Alternative ohne $\cx S$: $P = I^2R = (\SI{23}{A})^2\cdot\SI{8}{\ohm}$, \ $Q = I^2\omega L$ -- gleiches Ergebnis.
+\schritt{c) Leistungsdreieck}
+Rechtwinkliges Dreieck mit Katheten $P$ (waagrecht) und $Q$ (senkrecht), Hypotenuse $S$. Derselbe Winkel steckt laut Skript im Zeigerbild von $\cx U$ und $\cx I$ sowie im Impedanzdreieck aus $R$, $X$ und $Z$.
+\typfehler{$\lambda = Q/S$ oder $\lambda = P/Q$ verwenden. Der Leistungsfaktor ist immer $P/S$ -- also der Anteil der Scheinleistung, der wirklich als Wirkleistung genutzt wird.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Blindleistungskompensation}{15}
+Parallel zum Motor aus Aufgabe 19.2 soll ein Kondensator $C$ geschaltet werden.
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) to[sV, v<=$\cx U$] (0,3) to[short, i=$\cx I$] (2.5,3) -- (5,3)
+        to[R, l=$R$, i>^=$\cx I_\text{M}$] (5,1.5) to[L, l=$L$] (5,0) -- (0,0);
+  \draw (2.5,3) to[C, l_=$C$, *-*, i>^=$\cx I_C$] (2.5,0);
+\end{circuitikz}
+\end{center}
+\begin{teilaufgaben}
+  \item Warum ändert der Kondensator nichts an Strom und Leistung des Motors selbst?
+  \item Dimensionieren Sie $C$ so, dass das Netz nur noch Wirkleistung liefert ($\lambda = 1$).
+  \item Wie groß ist der Netzstrom $I$ vor und nach der Kompensation?
+  \item In der Praxis kompensiert man oft nur auf $\lambda = 0{,}95$ (induktiv). Welche Kapazität genügt dann, und wie groß ist $I$?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Motor unverändert}
+Der Motor liegt weiterhin direkt an der Netzspannung $\cx U$. Deshalb bleiben $\cx I_\text{M}$, $P$ und $Q_\text{M}$ gleich -- nur der \emph{Netz}strom ändert sich.
+\schritt{b) Vollständige Kompensation}
+\leitfrage{Welche Blindleistung muss der Kondensator aufnehmen?}
+$Q_\text{ges} = Q_\text{M}+Q_C \overset{!}{=} 0$, also $Q_C = \SI{-3174}{var}$. Am Kondensator gilt $Q_C = -\omega CU^2$:
+\[
+  C = \frac{|Q_C|}{\omega U^2} = \frac{\SI{3174}{var}}{\SI{314.16}{s^{-1}}\cdot(\SI{230}{V})^2} \approx \ergebnis{\SI{191}{\micro F}}
+\]
+\schritt{c) Netzstrom}
+Vorher: $I = S/U = \ergebnis{\SI{23}{A}}$. \ Nachher: $S = P$, also $I = P/U = \SI{4232}{W}/\SI{230}{V} = \ergebnis{\SI{18.4}{A}}$.\\
+Die Leitungsverluste ($\sim I^2$) sinken um $1-(18{,}4/23)^2 = \SI{36}{\percent}$.
+\schritt{d) Teilkompensation}
+Bei $\lambda = 0{,}95$ darf noch $Q = P\tan(\arccos0{,}95) = \SI{4232}{W}\cdot0{,}329 \approx \SI{1391}{var}$ übrig bleiben:
+\[
+  |Q_C| = \SI{3174}{var}-\SI{1391}{var} = \SI{1783}{var},\qquad C \approx \ergebnis{\SI{107}{\micro F}},\qquad
+  I = \frac{P}{\lambda U} \approx \ergebnis{\SI{19.4}{A}}
+\]
+Mit gut der halben Kapazität erreicht man fast die ganze Stromreduktion.
+\typfehler{Den Kondensator in \emph{Reihe} zum Motor schalten. Dann würde sich die Motorspannung ändern -- der Motor bekäme nicht mehr $\SI{230}{V}$. Kompensationskondensatoren liegen immer parallel zur Last.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Leistungsanpassung im Wechselstromkreis}{13}
+Die Ersatzspannungsquelle aus Aufgabe 17.2 hat die Leerlaufspannung $U_0 = \SI{8.49}{V}$ und die Innenimpedanz $\cx Z_\text{i} = (50-\jj50)\,\si{\ohm}$. Angeschlossen wird eine Last $\cx Z_\text{L} = R_\text{L}+\jj X_\text{L}$.
+\begin{teilaufgaben}
+  \item Stellen Sie die Wirkleistung $P_\text{L} = I^2R_\text{L}$ in Abhängigkeit von $R_\text{L}$ und $X_\text{L}$ auf.
+  \item Welches $X_\text{L}$ maximiert $P_\text{L}$ bei festem $R_\text{L}$? Welches $R_\text{L}$ dann? Folgern Sie $\cx Z_\text{L} = \cx Z_\text{i}^*$.
+  \item Berechnen Sie die maximale Lastleistung.
+  \item Steht nur ein ohmscher Lastwiderstand zur Verfügung, ist $R_\text{L} = |\cx Z_\text{i}|$ optimal. Welche Leistung erreicht man damit?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Lastleistung}
+\[
+  P_\text{L} = \frac{U_0^2\,R_\text{L}}{|\cx Z_\text{i}+\cx Z_\text{L}|^2} = \frac{U_0^2\,R_\text{L}}{(R_\text{i}+R_\text{L})^2+(X_\text{i}+X_\text{L})^2}
+\]
+\schritt{b) Optimum}
+\leitfrage{Welcher Summand im Nenner lässt sich durch $X_\text{L}$ zum Verschwinden bringen?}
+Der Nenner ist minimal für $X_\text{L} = -X_\text{i} = \SI{+50}{\ohm}$. Übrig bleibt der Gleichstromfall aus Teil~1 mit dem Ergebnis $R_\text{L} = R_\text{i}$. Zusammen: $\ergebnis{\cx Z_\text{L} = R_\text{i}-\jj X_\text{i} = \cx Z_\text{i}^* = (50+\jj50)\,\si{\ohm}}$ -- genau die Last aus 17.2.
+\schritt{c) Maximale Leistung}
+\[
+  P_\text{max} = \frac{U_0^2}{4R_\text{i}} = \frac{(\SI{8.49}{V})^2}{\SI{200}{\ohm}} \approx \ergebnis{\SI{0.36}{W}}
+\]
+\schritt{d) Rein ohmsche Last}
+$R_\text{L} = |\cx Z_\text{i}| \approx \SI{70.7}{\ohm}$:
+\[
+  P_\text{L} = \frac{\SI{72}{V^2}\cdot\SI{70.7}{\ohm}}{(\SI{120.7}{\ohm})^2+(\SI{50}{\ohm})^2} \approx \ergebnis{\SI{0.30}{W}}
+\]
+Rund $\SI{17}{\percent}$ weniger als bei konjugiert komplexer Anpassung.
+\typfehler{$\cx Z_\text{L} = \cx Z_\text{i}$ wählen. Dann addieren sich die Blindanteile ($\cx Z_\text{i}+\cx Z_\text{L} = 100-\jj100$), der Strom wird kleiner und die Leistung sinkt auf $\SI{0.18}{W}$.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Fiese Falle: Scheinleistungen addieren}{8}
+An einer Steckdose ($\SI{230}{V}$) hängen zwei Verbraucher: Last 1 nimmt $P_1 = \SI{1000}{W}$ bei $\lambda_1 = 0{,}8$ (induktiv) auf, Last 2 nimmt $P_2 = \SI{500}{W}$ bei $\lambda_2 = 0{,}6$ (kapazitiv) auf.
+\begin{teilaufgaben}
+  \item Wie groß ist die Gesamtscheinleistung? Ist sie $S_1+S_2$?
+  \item Wie groß ist der Gesamtstrom?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Komplex addieren}
+$Q_1 = P_1\tan(\arccos0{,}8) = \SI{+750}{var}$, \ $Q_2 = -P_2\tan(\arccos0{,}6) \approx \SI{-667}{var}$ (kapazitiv: negativ!).
+\[
+  \cx S = (1500+\jj83)\,\si{VA},\qquad S = \ergebnis{\SI{1502}{VA}}\quad\text{statt}\quad S_1+S_2 = \SI{1250}{VA}+\SI{833}{VA} = \SI{2083}{VA}
+\]
+\schritt{b) Gesamtstrom}
+$I = S/U = \ergebnis{\SI{6.53}{A}}$. Die kapazitive Last kompensiert die induktive fast vollständig.
+\typfehler{Beträge von Scheinleistungen addieren. Wirk- und Blindleistungen sind (mit Vorzeichen) additiv, deshalb auch $\cx S$ -- der Betrag $S$ aber nicht.}
+\end{loesung}
+
+\end{document}

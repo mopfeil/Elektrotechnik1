@@ -1,0 +1,222 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{get-uebung}
+
+\blatt{13}{Mittelwert, Gleichrichtwert und Effektivwert}{Kap.~4.1}
+
+% Achsenkreuz fuer Zeitsignale: \zeitachse{x-Ende}{y-unten}{y-oben}{y-Beschriftung}
+\newcommand{\zeitachse}[4]{%
+  \draw[->] (-0.2,0) -- (#1,0) node[below left]{$t$};
+  \draw[->] (0,#2) -- (0,#3) node[left]{#4};}
+
+\begin{document}
+
+\blattkopf{
+  \item Mittelwert, Gleichrichtwert und Effektivwert eines periodischen Signals über die Definitionsintegrale berechnen,
+  \item die Effektivwerte von Sinus, Dreieck und Rechteck \emph{ohne} Integral angeben und damit Leistungen berechnen,
+  \item ein Signal in Gleich- und Wechselanteil zerlegen und $U = \sqrt{U_\sim^2 + \bar u^2}$ anwenden,
+  \item erklären, warum sich Effektivwerte im Allgemeinen \emph{nicht} einfach addieren.
+}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Effektivwerte ohne Integrale}{10}
+An einem Widerstand liegt jeweils eine mittelwertfreie periodische Spannung mit der Amplitude (dem Scheitelwert) $\hat u$ an.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & Sinus & Dreieck & Rechteck\\\midrule
+$\hat u$ & $\SI{7}{V}$ & $\SI{9}{V}$ & $\SI{12}{V}$\\
+$f$ & $\SI{50}{Hz}$ & $\SI{100}{Hz}$ & $\SI{25}{kHz}$\\
+$R$ & $\SI{20}{\ohm}$ & $\SI{30}{\ohm}$ & $\SI{25}{\ohm}$\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{teilaufgaben}
+  \item Geben Sie für das Sinussignal die Periodendauer $T$ und die Kreisfrequenz $\omega$ an.
+  \item Berechnen Sie für alle drei Signale den Effektivwert $U$ und die im Widerstand umgesetzte Wirkleistung $P$.
+  \item Welche Rolle spielt die Frequenz für das Ergebnis?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Kenngrößen}
+\[
+  T = \frac1f = \frac{1}{\SI{50}{Hz}} = \ergebnis{\SI{20}{ms}},\qquad
+  \omega = 2\pi f = \ergebnis{\SI{314.2}{s^{-1}}}
+\]
+\leitfrage{Was bedeutet „Effektivwert“ physikalisch?}
+Der Effektivwert ist diejenige Gleichspannung, die im selben Widerstand im Mittel dieselbe Leistung umsetzt. Deshalb gilt einfach $P = U^2/R$ mit dem Effektivwert $U$.
+\schritt{b) Effektivwerte und Leistungen}
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & Sinus & Dreieck & Rechteck\\\midrule
+Formel & $U = \hat u/\sqrt2$ & $U = \hat u/\sqrt3$ & $U = \hat u$\\
+$U$ & $\SI{4.95}{V}$ & $\SI{5.20}{V}$ & $\SI{12}{V}$\\
+$P = U^2/R$ & $\dfrac{\SI{24.5}{V^2}}{\SI{20}{\ohm}} = \ergebnis{\SI{1.225}{W}}$ & $\dfrac{\SI{27}{V^2}}{\SI{30}{\ohm}} = \ergebnis{\SI{0.9}{W}}$ & $\dfrac{\SI{144}{V^2}}{\SI{25}{\ohm}} = \ergebnis{\SI{5.76}{W}}$\\\bottomrule
+\end{tabular}
+\end{center}
+Tipp zum Rechnen: Erst $U^2$ bilden ($\hat u^2/2$ bzw.\ $\hat u^2/3$) -- dann muss man gar keine Wurzel ziehen.
+\schritt{c) Frequenz}
+Keine. Der Effektivwert hängt nur von der \emph{Kurvenform} und der Amplitude ab, nicht davon, wie schnell sich das Signal wiederholt. (Bei Spulen und Kondensatoren wird das später anders sein -- deren Widerstand hängt von $f$ ab.)
+\typfehler{$P = \hat u^2/R$ rechnen. Beim Sinus kommt dann die doppelte Leistung heraus. Die Amplitude gehört in keine Leistungsformel -- immer zuerst den Effektivwert bilden.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Pulssignal: Gleich- und Wechselanteil}{12}
+Eine periodische Spannung hat den folgenden Verlauf (Periodendauer $T$):
+\begin{center}
+\begin{tikzpicture}[>=Latex,xscale=1.6,yscale=0.45]
+  \zeitachse{6.6}{-1}{7.5}{$u/\si{V}$}
+  \draw[very thick,hsublau] (0,6) -- (1,6) -- (1,0) -- (3,0) -- (3,6) -- (4,6) -- (4,0) -- (6,0) -- (6,6) -- (6.3,6);
+  \foreach \x/\l in {1/{T/3},3/T,4/{4T/3},6/2T} \draw (\x,0.2) -- (\x,-0.2) node[below]{$\l$};
+  \draw (0.05,6) -- (-0.05,6) node[left]{$6$};
+\end{tikzpicture}
+\end{center}
+\begin{teilaufgaben}
+  \item Berechnen Sie den Mittelwert $\bar u$, den Gleichrichtwert $\overline{|u|}$ und den Effektivwert $U$ von $u(t)$.
+  \item Skizzieren Sie den Wechselanteil $u_\sim(t) = u(t) - \bar u$.
+  \item Berechnen Sie den Gleichrichtwert und den Effektivwert $U_\sim$ des Wechselanteils.
+  \item Bestätigen Sie mit Ihren Ergebnissen die Beziehung $U = \sqrt{U_\sim^2 + \bar u^2}$.
+\end{teilaufgaben}
+\begin{tipp}Bei stückweise konstanten Signalen werden alle Integrale zu Rechteckflächen: $\int_0^T u\,\mathrm{d}t = \sum$ (Höhe $\times$ Breite).\end{tipp}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Kenngrößen von $u(t)$}
+\[
+  \bar u = \frac1T\int_0^T u\,\mathrm{d}t = \frac1T\left(\SI{6}{V}\cdot\frac T3 + 0\right) = \ergebnis{\SI{2}{V}}
+\]
+Da $u(t)\ge0$ ist, gilt $|u| = u$ und damit $\overline{|u|} = \bar u = \ergebnis{\SI{2}{V}}$.
+\[
+  U = \sqrt{\frac1T\int_0^T u^2\,\mathrm{d}t} = \sqrt{\frac1T\cdot\SI{36}{V^2}\cdot\frac T3} = \sqrt{\SI{12}{V^2}} \approx \ergebnis{\SI{3.46}{V}}
+\]
+\schritt{b) Wechselanteil}
+Das Signal wird um $\bar u = \SI{2}{V}$ nach unten verschoben: $u_\sim = \SI{4}{V}$ für $0<t<T/3$ und $u_\sim = \SI{-2}{V}$ für $T/3<t<T$.
+\begin{center}
+\begin{tikzpicture}[>=Latex,xscale=1.6,yscale=0.45]
+  \zeitachse{6.6}{-3}{5.5}{$u_\sim/\si{V}$}
+  \draw[very thick,loesungfarbe] (0,4) -- (1,4) -- (1,-2) -- (3,-2) -- (3,4) -- (4,4) -- (4,-2) -- (6,-2) -- (6,4) -- (6.3,4);
+  \foreach \x/\l in {1/{T/3},3/T,6/2T} \draw (\x,0.2) -- (\x,-0.2) node[below right]{$\l$};
+  \draw (0.05,4) -- (-0.05,4) node[left]{$4$};
+  \draw (0.05,-2) -- (-0.05,-2) node[left]{$-2$};
+\end{tikzpicture}
+\end{center}
+Kontrolle: Fläche oben $4\cdot T/3$ = Fläche unten $2\cdot 2T/3$ \checkmark\ (mittelwertfrei).
+\schritt{c) Kenngrößen des Wechselanteils}
+\[
+  \overline{|u_\sim|} = \frac1T\left(\SI{4}{V}\cdot\frac T3 + \SI{2}{V}\cdot\frac{2T}3\right) = \frac83\,\si{V} \approx \ergebnis{\SI{2.67}{V}},\qquad
+  U_\sim = \sqrt{\frac{16}{3}+\frac{4\cdot 2}{3}}\;\si{V} = \sqrt8\,\si{V}\approx\ergebnis{\SI{2.83}{V}}
+\]
+\schritt{d) Kontrolle}
+$\sqrt{U_\sim^2+\bar u^2} = \sqrt{\SI{8}{V^2}+\SI{4}{V^2}} = \sqrt{\SI{12}{V^2}} = U$ \checkmark\\
+Die Leistung eines Signals teilt sich also auf in die Leistung des Gleichanteils und die des Wechselanteils.
+\typfehler{Den Gleichrichtwert des Wechselanteils mit dem Mittelwert verwechseln: Der Mittelwert von $u_\sim$ ist definitionsgemäß null, der Gleichrichtwert nicht -- beim Gleichrichtwert werden die negativen Flächen \emph{umgeklappt}, nicht abgezogen.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Sinusstrom mit Gleichanteil}{10}
+Durch einen Widerstand $R = \SI{10}{\ohm}$ fließt der Strom $i(t) = I_0 + I_0\sin(\omega t)$ mit $I_0 = \SI{2}{A}$.
+\begin{teilaufgaben}
+  \item Skizzieren Sie $i(t)$ über zwei Perioden.
+  \item Bestimmen Sie Mittelwert, Gleichrichtwert und Effektivwert von $i(t)$ -- ohne ein Integral auszurechnen.
+  \item Welche Wirkleistung wird im Widerstand umgesetzt? Wie viel davon stammt vom Gleichanteil, wie viel vom Wechselanteil?
+  \item Ein Drehspulinstrument zeigt den Mittelwert an, ein „True-RMS“-Multimeter den Effektivwert. Was zeigen beide an?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Skizze}
+Sinus mit Amplitude $\SI{2}{A}$ um die Mittellinie $\SI{2}{A}$, er pendelt also zwischen $0$ und $\SI{4}{A}$ und berührt die Nulllinie nur.
+\schritt{b) Kenngrößen}
+\leitfrage{Woraus besteht $i(t)$? Was wissen Sie über die einzelnen Anteile?}
+Gleichanteil $\bar i = I_0 = \ergebnis{\SI{2}{A}}$, Wechselanteil ein Sinus mit $\hat\imath_\sim = I_0$, also $I_\sim = I_0/\sqrt2$.
+Weil $i(t)\ge 0$ ist, gilt $\overline{|i|} = \bar i = \ergebnis{\SI{2}{A}}$.
+\[
+  I = \sqrt{\bar i^2 + I_\sim^2} = \sqrt{I_0^2+\frac{I_0^2}{2}} = I_0\sqrt{\tfrac32} \approx \ergebnis{\SI{2.45}{A}}
+\]
+\schritt{c) Leistung}
+\[
+  P = I^2R = \SI{6}{A^2}\cdot\SI{10}{\ohm} = \ergebnis{\SI{60}{W}},\qquad
+  P_= = \bar i^2R = \SI{40}{W},\qquad P_\sim = I_\sim^2R = \SI{2}{A^2}\cdot\SI{10}{\ohm} = \SI{20}{W}
+\]
+\schritt{d) Messgeräte}
+Drehspulinstrument: $\SI{2}{A}$. True-RMS-Multimeter: $\SI{2.45}{A}$. Für Leistungsberechnungen braucht man den Effektivwert!
+\typfehler{$I = \bar i + I_\sim = \SI{2}{A}+\SI{1.41}{A} = \SI{3.41}{A}$ rechnen. Effektivwerte von Gleich- und Wechselanteil addieren sich „pythagoräisch“, weil sich die \emph{Leistungen} addieren, nicht die Ströme.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Einweg- und Zweiweggleichrichtung}{15}
+Die Netzspannung $u(t) = \hat u\sin(\omega t)$ mit $\hat u = \SI{325}{V}$ wird gleichgerichtet. Die Einweggleichrichtung lässt nur die positiven Halbwellen durch ($u_1(t) = u(t)$ für $0<\omega t<\pi$, sonst $0$). Die Zweiweggleichrichtung liefert $u_2(t) = |u(t)|$.
+\begin{center}
+\begin{tikzpicture}[>=Latex,xscale=0.75,yscale=1]
+  \draw[->] (-0.2,0) -- (10.6,0) node[below]{$\omega t$};
+  \draw[->] (0,-0.3) -- (0,1.5) node[left]{$u_1$};
+  \draw[very thick,hsublau,domain=0:3.1416,samples=40] plot (\x,{sin(\x r)});
+  \draw[very thick,hsublau] (3.1416,0) -- (6.2832,0);
+  \draw[very thick,hsublau,domain=6.2832:9.4248,samples=40] plot (\x,{sin(\x r)});
+  \foreach \x/\l in {3.1416/\pi,6.2832/2\pi,9.4248/3\pi} \draw (\x,0.08) -- (\x,-0.08) node[below]{$\l$};
+  \draw (0.08,1) -- (-0.08,1) node[left]{$\hat u$};
+\end{tikzpicture}
+\end{center}
+\begin{teilaufgaben}
+  \item Berechnen Sie Mittelwert, Gleichrichtwert und Effektivwert von $u_1(t)$ allgemein und als Zahlenwert.
+  \item Leiten Sie die gleichen Größen für $u_2(t)$ her. Nutzen Sie dabei Ihre Ergebnisse aus a), statt neu zu integrieren.
+  \item Ein Heizwiderstand $R = \SI{50}{\ohm}$ wird über die Einweg- bzw.\ Zweiweggleichrichtung betrieben. Vergleichen Sie die Leistungen.
+\end{teilaufgaben}
+\begin{tipp}$\displaystyle\int_0^{\pi}\sin x\,\mathrm{d}x = 2$ \quad und \quad $\displaystyle\int_0^{\pi}\sin^2 x\,\mathrm{d}x = \frac{\pi}{2}$. Rechnen Sie mit der Variablen $x = \omega t$ und der Periode $2\pi$.\end{tipp}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Einweggleichrichtung}
+\leitfrage{Wie sieht das Mittelwertintegral aus, wenn man über $x=\omega t$ statt über $t$ integriert?}
+$\bar u = \frac1T\int_0^T u\,\mathrm{d}t = \frac1{2\pi}\int_0^{2\pi}u\,\mathrm{d}x$. Die zweite Halbperiode liefert nichts:
+\[
+  \bar u_1 = \frac{1}{2\pi}\int_0^\pi\hat u\sin x\,\mathrm{d}x = \frac{2\hat u}{2\pi} = \frac{\hat u}{\pi} \approx \ergebnis{\SI{103.5}{V}}
+  \qquad(\overline{|u_1|} = \bar u_1,\ \text{da } u_1\ge0)
+\]
+\[
+  U_1 = \sqrt{\frac1{2\pi}\int_0^\pi \hat u^2\sin^2x\,\mathrm{d}x} = \sqrt{\frac{\hat u^2}{2\pi}\cdot\frac\pi2} = \frac{\hat u}{2} = \ergebnis{\SI{162.5}{V}}
+\]
+\schritt{b) Zweiweggleichrichtung}
+Jede Periode enthält jetzt \emph{zwei} gleiche Halbwellen statt einer. Integrale verdoppeln sich:
+\[
+  \bar u_2 = \overline{|u_2|} = 2\cdot\frac{\hat u}{\pi} \approx \ergebnis{\SI{206.9}{V}},\qquad
+  U_2 = \sqrt{2}\cdot\frac{\hat u}{2} = \frac{\hat u}{\sqrt2} \approx \ergebnis{\SI{229.8}{V}}
+\]
+Der Effektivwert ist derselbe wie bei der unveränderten Sinusspannung -- logisch, denn $u^2$ ändert sich durch das Umklappen nicht. Und der Mittelwert von $u_2$ ist gleich dem \emph{Gleichrichtwert} des Sinus ($2\hat u/\pi$): daher der Name.
+\schritt{c) Leistungen}
+\[
+  P_1 = \frac{U_1^2}{R} = \frac{(\SI{162.5}{V})^2}{\SI{50}{\ohm}} \approx \ergebnis{\SI{528}{W}},\qquad
+  P_2 = \frac{U_2^2}{R} \approx \ergebnis{\SI{1056}{W}} = 2P_1
+\]
+Einleuchtend: Bei der Einweggleichrichtung ist der Heizer die halbe Zeit aus.
+\typfehler{Beim Effektivwert von $u_1$ durch $\pi$ statt durch $2\pi$ teilen (also nur über die Halbperiode mitteln). Gemittelt wird immer über die \emph{ganze} Periode -- auch über die Zeit, in der das Signal null ist.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Fiese Falle: Addieren sich Effektivwerte?}{10}
+Zwei Spannungsquellen sind in Reihe geschaltet und speisen einen Widerstand $R = \SI{5}{\ohm}$. Berechnen Sie jeweils den Effektivwert $U$ der Summenspannung und die Leistung im Widerstand.
+\begin{teilaufgaben}
+  \item $u_a(t) = \SI{3}{V}$ (Gleichspannung) und $u_b(t) = \SI{4}{V}\cdot\sqrt2\sin(\omega t)$.
+  \item $u_a(t) = \SI{3}{V}\cdot\sqrt2\sin(\omega t)$ und $u_b(t) = \SI{4}{V}\cdot\sqrt2\sin(\omega t)$.
+  \item $u_a(t) = \SI{3}{V}\cdot\sqrt2\sin(\omega t)$ und $u_b(t) = \SI{4}{V}\cdot\sqrt2\sin(3\omega t)$.
+  \item Formulieren Sie eine Regel: Wann darf man Effektivwerte direkt addieren?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Gleich- plus Wechselanteil}
+Wie in Aufgabe 13.2: $U = \sqrt{(\SI{3}{V})^2+(\SI{4}{V})^2} = \ergebnis{\SI{5}{V}}$, \quad $P = \SI{25}{V^2}/\SI{5}{\ohm} = \ergebnis{\SI{5}{W}}$.
+\schritt{b) Gleiche Frequenz, gleiche Phase}
+Die Summe ist wieder ein Sinus: $u = \SI{7}{V}\cdot\sqrt2\sin(\omega t)$, also $U = \ergebnis{\SI{7}{V}}$, $P = \SI{49}{V^2}/\SI{5}{\ohm} = \ergebnis{\SI{9.8}{W}}$.
+\schritt{c) Verschiedene Frequenzen}
+\leitfrage{Was ergibt der Mittelwert des Mischprodukts $2u_au_b$ über eine Periode?}
+$u^2 = u_a^2 + u_b^2 + 2u_au_b$. Das Produkt $\sin(\omega t)\sin(3\omega t)$ ist mittelwertfrei, sein Beitrag verschwindet. Also wie in a):
+\[
+  U = \sqrt{U_a^2+U_b^2} = \ergebnis{\SI{5}{V}},\qquad P = \ergebnis{\SI{5}{W}}
+\]
+\schritt{d) Regel}
+Direkt addieren darf man Effektivwerte nur bei Signalen \emph{gleicher Kurvenform, gleicher Frequenz und gleicher Phase}. Bei verschiedenen Frequenzen (dazu zählt auch $f=0$) addieren sich die Quadrate. Bei gleicher Frequenz, aber unterschiedlicher Phase hilft erst die komplexe Rechnung aus Blatt 15 -- dort werden aus Effektivwerten Zeiger.
+\typfehler{Reflexartig $\SI{3}{V}+\SI{4}{V} = \SI{7}{V}$ rechnen. Nur b) liefert $\SI{7}{V}$.}
+\end{loesung}
+
+\end{document}

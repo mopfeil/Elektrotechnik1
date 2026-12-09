@@ -1,0 +1,209 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{get-uebung}
+
+\blatt{24}{Fourierreihe}{Kap.~7 (Videos) und Trainingsaufgaben 31}
+
+% kleines Achsenkreuz fuer periodische Signale von -T/2 bis T/2 (Breite 4 cm)
+\newcommand{\sigachse}{%
+  \draw[->,gray] (-2.4,0) -- (2.5,0) node[right,black]{\small$t$};
+  \draw[->,gray] (0,-1.2) -- (0,1.4) node[above,black]{\small$f$};
+  \draw (-2,0.07) -- (-2,-0.07) node[below]{\tiny$-\frac T2$};
+  \draw (2,0.07) -- (2,-0.07) node[below]{\tiny$\frac T2$};}
+
+\begin{document}
+
+\blattkopf{
+  \item die Koeffizienten der reellen Fourierreihe über die Integralformeln berechnen,
+  \item anhand von Symmetrien (gerade, ungerade, Halbwellensymmetrie) vorhersagen, welche Koeffizienten verschwinden,
+  \item aus den Koeffizienten Amplitudenspektrum und Effektivwert bestimmen,
+  \item die Wirkung einer linearen Schaltung auf ein nichtsinusförmiges Signal harmonischenweise berechnen.
+}
+
+\begin{tcolorbox}[colback=hsublau!4,colframe=hsublau!50,boxrule=0.4pt,arc=2pt,fontupper=\small]
+\textbf{Konvention auf diesem Blatt} (wie in den Trainingsaufgaben): Periodendauer $T$, Grundkreisfrequenz $\omega = 2\pi/T$,
+\[
+  f(t) = \frac{a_0}{2} + \sum_{m=1}^{\infty}\big(a_m\cos(m\omega t) + b_m\sin(m\omega t)\big),\]
+\[
+  a_m = \frac2T\int_T f(t)\cos(m\omega t)\,\mathrm dt,\qquad b_m = \frac2T\int_T f(t)\sin(m\omega t)\,\mathrm dt .
+\]
+Der Gleichanteil ist $a_0/2$. (Manche Musterlösungen schreiben $a_0$ statt $a_0/2$ -- achten Sie immer auf die verwendete Definition!)
+\end{tcolorbox}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Symmetrien erkennen}{12}
+Bestimmen Sie für die vier periodischen Funktionen ohne Rechnung, welche Koeffizienten ($a_0$, $a_m$, $b_m$, gerade oder ungerade $m$) null werden.
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=0.8]
+  \begin{scope}
+    \sigachse
+    \draw[very thick,hsublau] (-2.3,-1) -- (-1,-1) -- (-1,1) -- (1,1) -- (1,-1) -- (2.3,-1);
+    \node at (0.2,-1.8) {\small(A)};
+  \end{scope}
+  \begin{scope}[xshift=5.8cm]
+    \sigachse
+    \draw[very thick,hsublau] (-2.3,0.85) -- (-2,1) -- (-2,-1) -- (2,1) -- (2,-1) -- (2.3,-0.85);
+    \node at (0.2,-1.8) {\small(B)};
+  \end{scope}
+  \begin{scope}[xshift=11.6cm]
+    \sigachse
+    \draw[very thick,hsublau] (-2.3,0.15) -- (-2,0) -- (0,1.2) -- (2,0) -- (2.3,0.15);
+    \node at (0.2,-1.8) {\small(C)};
+  \end{scope}
+\end{tikzpicture}
+
+\begin{tikzpicture}[>=Latex,scale=0.8]
+    \sigachse
+    \draw[very thick,hsublau] (-2.3,0) -- (-2,0) -- (-2,0) -- (0,0) -- (0,1) -- (2,1) -- (2,0) -- (2.3,0);
+    \node at (0.2,-1.8) {\small(D)};
+\end{tikzpicture}
+\end{center}
+(A) Rechteck $\pm1$, symmetrisch zu $t=0$; (B) Sägezahn mit $f(t) = 2t/T$ für $|t|<T/2$; (C) Dreieck, nur positive Werte; (D) Puls: $1$ für $0<t<T/2$, sonst $0$.
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{Werkzeugkasten}
+\leitfrage{Was liefert das Integral über eine Periode, wenn der Integrand ungerade ist?}
+Null. Daraus folgt: \textbf{gerade} Funktion ($f(-t) = f(t)$) $\Rightarrow$ alle $b_m = 0$ (nur Cosinusanteile); \textbf{ungerade} Funktion ($f(-t) = -f(t)$) $\Rightarrow$ alle $a_m = 0$ und $a_0 = 0$; \textbf{Halbwellensymmetrie} ($f(t+T/2) = -f(t)$) $\Rightarrow$ $a_0 = 0$ und alle Koeffizienten mit geradem $m$ verschwinden.
+\schritt{Auswertung}
+\begin{center}
+\begin{tabular}{cp{4.6cm}p{7.2cm}}
+\toprule
+ & Symmetrie & Es verschwinden\\\midrule
+(A) & gerade, halbwellensymmetrisch & $a_0$, alle $b_m$, alle $a_m$ mit geradem $m$ \\
+(B) & ungerade & $a_0$, alle $a_m$ (es bleiben alle $b_m$)\\
+(C) & gerade, Mittelwert $\neq0$ & alle $b_m$ (es bleiben $a_0$ und $a_m$)\\
+(D) & $f-\frac12$ ist ungerade und halbwellensymmetrisch & alle $a_m$ ($m\ge1$), $b_m$ mit geradem $m$; $a_0/2 = \frac12$ bleibt\\\bottomrule
+\end{tabular}
+\end{center}
+\typfehler{Bei (D) sagen „weder gerade noch ungerade, also alle Koeffizienten vorhanden“. Erst den Gleichanteil abziehen -- danach werden Symmetrien oft sichtbar. Und: Ob eine Funktion gerade oder ungerade ist, hängt von der Wahl des Zeitnullpunkts ab; die Halbwellensymmetrie nicht.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Fourierreihe eines Rechtecksignals}{16}
+Gegeben ist das Rechtecksignal $u(t) = \hat u$ für $0<t<T/2$ und $u(t) = -\hat u$ für $T/2<t<T$.
+\begin{teilaufgaben}
+  \item Welche Koeffizienten verschwinden aufgrund der Symmetrie?
+  \item Berechnen Sie $b_m$ und zeigen Sie: $b_m = \dfrac{4\hat u}{m\pi}$ für ungerade $m$, sonst $0$.
+  \item Geben Sie die ersten drei von null verschiedenen Glieder der Reihe an und skizzieren Sie das Amplitudenspektrum.
+  \item Für den Effektivwert gilt (Parsevalsche Gleichung) $U^2 = \left(\frac{a_0}{2}\right)^2+\sum_m\frac{a_m^2+b_m^2}{2}$. Zeigen Sie mit $\sum_{m\ \text{ungerade}}\frac1{m^2} = \frac{\pi^2}{8}$, dass $U = \hat u$ herauskommt.
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Symmetrie}
+Ungerade (bezüglich $t=0$) und halbwellensymmetrisch: $a_0 = a_m = 0$, nur $b_m$ mit ungeradem $m$.
+\schritt{b) Integration}
+\[
+  b_m = \frac2T\left(\int_0^{T/2}\hat u\sin(m\omega t)\,\mathrm dt - \int_{T/2}^{T}\hat u\sin(m\omega t)\,\mathrm dt\right)
+\]
+\[
+  \phantom{b_m} = \frac{2\hat u}{T\,m\omega}\Big(\big[-\cos(m\omega t)\big]_0^{T/2} - \big[-\cos(m\omega t)\big]_{T/2}^{T}\Big)
+\]
+Mit $\omega T = 2\pi$: $\cos(m\omega T/2) = \cos(m\pi) = (-1)^m$ und $\cos(m\omega T) = 1$:
+\[
+  b_m = \frac{\hat u}{m\pi}\Big(\big(1-(-1)^m\big) + \big(1-(-1)^m\big)\Big) = \frac{2\hat u}{m\pi}\big(1-(-1)^m\big)
+  = \ergebnis{\begin{cases}\dfrac{4\hat u}{m\pi} & m \text{ ungerade}\\[2pt] 0 & m \text{ gerade}\end{cases}}
+\]
+\schritt{c) Reihe und Spektrum}
+\[
+  u(t) = \frac{4\hat u}{\pi}\left(\sin(\omega t) + \frac13\sin(3\omega t) + \frac15\sin(5\omega t) + \dots\right)
+\]
+Amplituden: $1{,}27\,\hat u$, \ $0{,}42\,\hat u$, \ $0{,}25\,\hat u$, \dots\ -- fallend mit $1/m$. Die Grundschwingung ist sogar \emph{größer} als die Rechteckamplitude.
+\begin{center}
+\begin{tikzpicture}[>=Latex,xscale=0.6,yscale=1.6]
+  \draw[->] (0,0) -- (10,0) node[right]{\small$m$};
+  \draw[->] (0,0) -- (0,1.5) node[above]{\small$|b_m|/\hat u$};
+  \foreach \m in {1,3,5,7,9} \draw[very thick,loesungfarbe] (\m,0) -- (\m,{4/(\m*pi)});
+  \foreach \m in {1,...,9} \draw (\m,0.03) -- (\m,-0.03) node[below]{\tiny\m};
+  \draw (0.1,1) -- (-0.1,1) node[left]{\tiny1};
+\end{tikzpicture}
+\end{center}
+\schritt{d) Parseval}
+\[
+  U^2 = \sum_{m\ \text{ungerade}}\frac12\left(\frac{4\hat u}{m\pi}\right)^2 = \frac{8\hat u^2}{\pi^2}\sum_{m\ \text{ungerade}}\frac1{m^2} = \frac{8\hat u^2}{\pi^2}\cdot\frac{\pi^2}{8} = \hat u^2 \quad\Rightarrow\quad U = \hat u\ \checkmark
+\]
+(vgl.\ Blatt 13: Effektivwert eines Rechtecks ist $\hat u$). Die Grundschwingung allein trägt schon $8/\pi^2 \approx \SI{81}{\percent}$ der Leistung.
+\typfehler{$\cos(m\pi) = 1$ setzen. $\cos(m\pi) = (-1)^m$ -- genau dieser Wechsel erzeugt das Muster „nur ungerade Harmonische“.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Zweiweggleichrichter}{16}
+Die Spannung eines Zweiweggleichrichters ist $u(t) = U_0\,|\cos(\pi t/T)|$; ihre Periodendauer ist $T$ (eine Halbwelle der Netzspannung), $\omega = 2\pi/T$.
+\begin{center}
+\begin{tikzpicture}[>=Latex,xscale=0.9,yscale=1]
+  \draw[->,gray] (-3.4,0) -- (3.6,0) node[right,black]{\small$t$};
+  \draw[->,gray] (0,-0.2) -- (0,1.4) node[above,black]{\small$u$};
+  \draw[very thick,hsublau,domain=-3.3:3.3,samples=120] plot (\x,{abs(cos(deg(pi*\x/2)))});
+  \foreach \x/\l in {-1/-\frac T2,1/\frac T2,3/\frac{3T}2} \draw (\x,0.05) -- (\x,-0.05) node[below]{\tiny$\l$};
+  \draw (0.08,1) -- (-0.08,1) node[left]{\small$U_0$};
+\end{tikzpicture}
+\end{center}
+\begin{teilaufgaben}
+  \item Welche Koeffizienten verschwinden? Begründen Sie.
+  \item Berechnen Sie den Gleichanteil $a_0/2$. Mit welcher Kenngröße aus Blatt 13 stimmt er überein?
+  \item Berechnen Sie $a_m$. Nutzen Sie $\cos x\cos y = \frac12\big(\cos(x-y)+\cos(x+y)\big)$ und zeigen Sie: $a_m = \dfrac{4U_0}{\pi}\cdot\dfrac{(-1)^{m+1}}{4m^2-1}$.
+  \item Wie groß sind $a_1$ und $a_2$ in Prozent des Gleichanteils? Was bedeutet das für die Glättung?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Symmetrie}
+$u(t)$ ist gerade $\Rightarrow$ $b_m = 0$. Nicht halbwellensymmetrisch (Mittelwert $\neq 0$).
+\schritt{b) Gleichanteil}
+Gerade Funktion $\Rightarrow$ halbe Periode integrieren und verdoppeln:
+\[
+  \frac{a_0}{2} = \frac1T\int_{-T/2}^{T/2}U_0\cos\frac{\pi t}{T}\,\mathrm dt = \frac{2}{T}\cdot\frac{U_0T}{\pi}\Big[\sin\frac{\pi t}T\Big]_0^{T/2} = \ergebnis{\frac{2U_0}{\pi}}
+\]
+Das ist der Gleichrichtwert der Sinusspannung -- wie in Aufgabe 13.4.
+\schritt{c) Cosinuskoeffizienten}
+Mit $m\omega t = 2\pi mt/T$:
+\[
+  a_m = \frac4T\int_0^{T/2}U_0\cos\frac{\pi t}{T}\cos\frac{2\pi mt}{T}\,\mathrm dt
+      = \frac{2U_0}{T}\int_0^{T/2}\Big(\cos\frac{(1-2m)\pi t}{T}+\cos\frac{(1+2m)\pi t}{T}\Big)\mathrm dt
+\]
+\[
+  = \frac{2U_0}{\pi}\left(\frac{\sin\big((1-2m)\frac\pi2\big)}{1-2m}+\frac{\sin\big((1+2m)\frac\pi2\big)}{1+2m}\right)
+\]
+\leitfrage{Was ist $\sin\big((1\pm2m)\pi/2\big)$?}
+$\sin(\pi/2\pm m\pi) = \cos(m\pi) = (-1)^m$. Damit
+\[
+  a_m = \frac{2U_0(-1)^m}{\pi}\left(\frac1{1-2m}+\frac1{1+2m}\right) = \frac{2U_0(-1)^m}{\pi}\cdot\frac{2}{1-4m^2}
+      = \ergebnis{\frac{4U_0}{\pi}\cdot\frac{(-1)^{m+1}}{4m^2-1}}
+\]
+\schritt{d) Oberschwingungen}
+$a_1 = \dfrac{4U_0}{3\pi}\approx 0{,}424\,U_0$ $\Rightarrow$ $\ergebnis{\SI{67}{\percent}}$ des Gleichanteils ($0{,}637\,U_0$); \ $a_2 = -\dfrac{4U_0}{15\pi}$ $\Rightarrow$ $\ergebnis{\SI{13}{\percent}}$.\\
+Die stärkste Störung liegt bei der Frequenz $1/T$ -- bei Netzbetrieb also bei $\SI{100}{Hz}$, nicht bei $\SI{50}{Hz}$! Ein Glättungsfilter (Tiefpass) muss vor allem diese Frequenz unterdrücken.
+\typfehler{$\omega$ mit der Netzkreisfrequenz verwechseln. Die Periode des gleichgerichteten Signals ist halb so lang wie die der Netzspannung, also ist seine Grundfrequenz doppelt so hoch.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Fiese Falle: Rechteck durch einen Tiefpass}{12}
+Das Rechtecksignal aus Aufgabe 24.2 wird auf den RC-Tiefpass aus Blatt 23 gegeben. Seine Grenzkreisfrequenz ist gleich der Grundkreisfrequenz des Rechtecks: $\omega_\text{g} = \omega$.
+\begin{teilaufgaben}
+  \item Ein Student rechnet: „Der Effektivwert am Eingang ist $\hat u$, bei $\omega_\text{g}$ ist $|\cx k| = 1/\sqrt2$, also ist der Effektivwert am Ausgang $\hat u/\sqrt2$.“ Was ist falsch?
+  \item Berechnen Sie Amplitude und Phase der 1., 3.\ und 5.\ Harmonischen am Ausgang.
+  \item Ist das Ausgangssignal noch ein Rechteck? Was passiert mit der Kurvenform?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Fehler}
+Der Tiefpass hat für jede Harmonische einen \emph{anderen} Übertragungsfaktor. Eine komplexe Übertragungsfunktion darf man nur auf Sinusgrößen \emph{einer} Frequenz anwenden -- wie in Aufgabe 17.4: jede Frequenz einzeln!
+\schritt{b) Harmonische einzeln}
+$\cx k(m\omega) = \dfrac{1}{1+\jj m}$:
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$m$ & Eingangsamplitude & $|\cx k|$, \ $\arg\cx k$ & Ausgangsamplitude\\\midrule
+1 & $1{,}273\,\hat u$ & $0{,}707$, \ $\ang{-45}$ & $\ergebnis{0{,}900\,\hat u}$\\
+3 & $0{,}424\,\hat u$ & $0{,}316$, \ $\ang{-71.6}$ & $\ergebnis{0{,}134\,\hat u}$\\
+5 & $0{,}255\,\hat u$ & $0{,}196$, \ $\ang{-78.7}$ & $\ergebnis{0{,}050\,\hat u}$\\\bottomrule
+\end{tabular}
+\end{center}
+\schritt{c) Kurvenform}
+\leitfrage{Wie ändert sich das Verhältnis der Harmonischen zueinander?}
+Höhere Harmonische werden stärker gedämpft und unterschiedlich verschoben. Das Ausgangssignal ist kein Rechteck mehr, sondern abgerundet (die bekannten „Ladekurven“ aus Teil~1). Am Ausgang dominiert die Grundschwingung -- ein Tiefpass macht aus einem Rechteck näherungsweise einen Sinus.
+\typfehler{Annehmen, ein lineares Netzwerk ändere nur Amplitude und Phase des \emph{ganzen} Signals. Das stimmt nur für reine Sinussignale. Bei allen anderen ändert sich im Allgemeinen die Kurvenform.}
+\end{loesung}
+
+\end{document}

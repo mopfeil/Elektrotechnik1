@@ -1,0 +1,82 @@
+% ===================================================================
+%  get-klausur.sty -- Vorlage fuer Beispielklausuren GET 1 + 2
+%  baut auf get-uebung.sty auf (gleiche Farben, Makros, Loesungsschalter)
+%     \def\mitloesung{0}  -> Klausur        (loesung-Umgebungen entfallen)
+%     \def\mitloesung{1}  -> Musterloesung  (mit Punkteverteilung)
+% ===================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{get-klausur}[2026/12/09 GET Beispielklausuren]
+\RequirePackage{get-uebung}
+
+\newcommand{\klausurname}{Beispielklausur}
+\newcommand{\klausurbuchstabe}{A}
+
+\fancyhf{}
+\lhead{\small\color{hsublau}Grundlagen der Elektrotechnik 1 + 2}
+\rhead{\small\color{hsublau}\klausurname\ \klausurbuchstabe\ifloesung\ -- Musterlösung\fi}
+\cfoot{\small Seite \thepage\ von \pageref*{LastPage}}
+
+% ---------- Punkte ----------
+\newcommand{\pkt}[1]{\hfill\mbox{\small(#1~P)}}
+% Punktemarke in der Loesung
+\newcommand{\lp}[1]{\hfill{\small\bfseries\color{loesungfarbe}[#1~P]}}
+
+% ---------- Klausuraufgaben ----------
+% \begin{kaufgabe}{Titel}{Punkte}{Themengebiet}
+\newenvironment{kaufgabe}[3]{%
+  \refstepcounter{aufgabe}%
+  \par\Needspace{16\baselineskip}\bigskip\noindent
+  {\large\bfseries\color{hsublau}Aufgabe \theaufgabe: #1}%
+  \hfill{\small\color{hsublau}#3 \quad|\quad #2~Punkte}\par\nopagebreak\smallskip
+}{\par}
+
+\ifloesung
+  \renewenvironment{loesung}{%
+    \begin{tcolorbox}[breakable,enhanced,colback=loesungfarbe!4,colframe=loesungfarbe,
+      boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,
+      title={\textbf{Lösung zu Aufgabe \theaufgabe}},coltitle=white,fonttitle=\small]}
+    {\end{tcolorbox}}
+\fi
+
+% Platz zum Rechnen in der Klausur
+\newcommand{\platz}[1]{\ifloesung\else\par\vspace{#1}\fi}
+
+% ---------- Deckblatt ----------
+% \deckblatt{Gesamtpunkte}{Tabellenzeilen der Punktetabelle}
+\newcommand{\deckblatt}[2]{%
+  \thispagestyle{fancy}
+  \begin{center}
+    {\LARGE\bfseries\color{hsublau}Grundlagen der Elektrotechnik 1 + 2\par}
+    \vspace{4pt}
+    {\Large\klausurname\ \klausurbuchstabe\ifloesung\ -- Musterlösung mit Punkteverteilung\fi\par}
+    \vspace{4pt}
+    {\small Gleichspannung (GET 1) und Wechselspannung (GET 2) \quad|\quad 1.~Semester\par}
+  \end{center}
+  \vspace{6pt}
+  \ifloesung\else
+  \begin{tabularx}{\textwidth}{@{}lX@{\quad}lX@{}}
+    Name: & \hrulefill & Matrikelnummer: & \hrulefill\\[10pt]
+    Vorname: & \hrulefill & Studiengang: & \hrulefill
+  \end{tabularx}
+  \vspace{10pt}
+  \fi
+  \begin{tcolorbox}[colback=hsublau!5,colframe=hsublau,boxrule=0.6pt,arc=2pt]
+    \small
+    \textbf{Bearbeitungszeit:} 90 Minuten \qquad \textbf{Punkte:} #1 (1 Punkt $\approx$ 1 Minute)\\
+    \textbf{Hilfsmittel:} nicht programmierbarer Taschenrechner, Formelsammlung der Lehrveranstaltung.\\[3pt]
+    \textbf{Hinweise:} Lösungswege müssen nachvollziehbar sein -- Ergebnisse ohne Rechenweg erhalten keine Punkte.
+    Zählpfeile wie in der Vorlesung (Spannungspfeil von $+$ nach $-$). Komplexe Größen sind unterstrichen,
+    Zeiger sind Effektivwertzeiger mit Sinus-Bezug. Geben Sie Ergebnisse mit Einheit an. Verwenden Sie für jede Aufgabe ein neues Blatt.
+  \end{tcolorbox}
+  \vspace{6pt}
+  \begin{center}
+  \renewcommand{\arraystretch}{1.6}
+  #2
+  \end{center}
+  \ifloesung\else
+  \vspace{4pt}
+  \begin{center}\small Note: \rule{3cm}{0.4pt}\qquad Datum, Unterschrift: \rule{5cm}{0.4pt}\end{center}
+  \fi
+  \vspace{4pt}}
+
+\endinput

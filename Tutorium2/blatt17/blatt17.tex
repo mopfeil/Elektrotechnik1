@@ -1,0 +1,172 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{get-uebung}
+
+\blatt{17}{Wechselstromnetzwerke}{Kap.~5.5}
+
+\begin{document}
+
+\blattkopf{
+  \item eine geforderte Phasenlage („$\cx I_C$ eilt $\cx U$ um $\ang{90}$ vor“) in eine Bedingung an Real- oder Imaginärteil übersetzen,
+  \item Ersatzspannungsquellen, Überlagerungssatz und Knotenpotentialverfahren aus Teil~1 mit komplexen Größen anwenden,
+  \item erkennen, wann die komplexe Rechnung \emph{nicht} anwendbar ist (Quellen verschiedener Frequenz).
+}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Phasenverschiebung von $\ang{90}$ einstellen}{15}
+In der folgenden Schaltung sind $R$ und $C$ bekannt. Die Quelle liefert die Sinusspannung $\cx U$ mit der Kreisfrequenz $\omega$.
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) to[sV, v<=$\cx U$] (0,3) to[R, l=$R$] (2.5,3) to[C, l=$C$] (4.5,3) -- (6.5,3)
+        to[short, i=$\cx I_C$] (6.5,2.4) to[C, l=$C$] (6.5,0) -- (0,0);
+  \draw (4.5,3) to[R, l_=$R_1$, *-*] (4.5,0);
+\end{circuitikz}
+\end{center}
+\begin{teilaufgaben}
+  \item Zeigen Sie: $\cx U = \cx I_C\left[\left(R+\frac{1}{\jj\omega C}\right)\left(1+\frac{1}{\jj\omega CR_1}\right)+\frac{1}{\jj\omega C}\right]$.
+  \item Welche Bedingung muss der Ausdruck in der eckigen Klammer erfüllen, damit $\cx I_C$ der Spannung $\cx U$ um $\pi/2$ \emph{voreilt}?
+  \item Bestimmen Sie daraus $R_1$ in Abhängigkeit von $R$, $C$ und $\omega$.
+  \item Zahlenwerte: $R = \SI{1}{k\ohm}$, $C = \SI{1}{\micro F}$, $\omega = \SI{1000}{s^{-1}}$. Berechnen Sie $R_1$ und das Verhältnis $U/I_C$.
+\end{teilaufgaben}
+\begin{tipp}Gehen Sie von hinten nach vorn: Aus $\cx I_C$ folgt die Spannung am rechten $C$, daraus der Strom durch $R_1$, daraus der Strom durch $R$ und das linke $C$.\end{tipp}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Von hinten nach vorn rechnen}
+Spannung am rechten Kondensator (gleichzeitig an $R_1$): $\cx U_C = \cx I_C/(\jj\omega C)$. Strom durch $R_1$: $\cx U_C/R_1$. Knotensatz -- Strom durch $R$ und linkes $C$:
+\[
+  \cx I = \cx I_C + \frac{\cx I_C}{\jj\omega CR_1} = \cx I_C\left(1+\frac{1}{\jj\omega CR_1}\right)
+\]
+Maschensatz: $\cx U = \cx I\left(R+\frac{1}{\jj\omega C}\right) + \cx U_C$ -- einsetzen liefert die angegebene Gleichung.
+\schritt{b) Phasenbedingung}
+\leitfrage{Wenn $\cx I_C$ um $\ang{90}$ voreilt -- welchen Winkel hat dann $\cx U/\cx I_C$?}
+$\arg(\cx U/\cx I_C) = \varphi_u-\varphi_i = \ang{-90}$. Die eckige Klammer muss also \emph{rein imaginär mit negativem Imaginärteil} sein: \ergebnis{\Real\{[\dots]\} = 0}.
+\schritt{c) Realteil null setzen}
+Ausmultiplizieren:
+\[
+  [\dots] = R + \frac{R}{\jj\omega CR_1} + \frac{1}{\jj\omega C} + \frac{1}{(\jj\omega C)^2R_1} + \frac1{\jj\omega C}
+  = \underbrace{R - \frac{1}{\omega^2C^2R_1}}_{\Real} - \jj\,\frac{1}{\omega C}\left(2+\frac{R}{R_1}\right)
+\]
+$\Real = 0 \Rightarrow \ergebnis{R_1 = \dfrac{1}{\omega^2C^2R}}$. Der Imaginärteil ist automatisch negativ \checkmark
+\schritt{d) Zahlenwerte}
+$\omega C = \SI{1}{mS}$, also $\dfrac1{\omega C} = \SI{1}{k\ohm}$:
+\[
+  R_1 = \frac{1}{(\SI{1}{mS})^2\cdot\SI{1}{k\ohm}} = \ergebnis{\SI{1}{k\ohm}},\qquad
+  \frac{U}{I_C} = \frac{1}{\omega C}\left(2+\frac{R}{R_1}\right) = \ergebnis{\SI{3}{k\ohm}}
+\]
+\typfehler{Bei „eilt um $\ang{90}$ vor“ den \emph{Imaginärteil} null setzen. Der Imaginärteil null bedeutet Phasengleichheit ($\ang{0}$ oder $\ang{180}$); für $\pm\ang{90}$ muss der \emph{Realteil} verschwinden. Am Ende immer das Vorzeichen des verbleibenden Teils prüfen!}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Komplexe Ersatzspannungsquelle}{15}
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) to[sV, v<=$\cx U_\text{q}$] (0,3) to[R, l=$R$] (3,3) to[C, l_=$C$, *-*] (3,0) -- (0,0);
+  \draw (3,3) -- (4.5,3) node[ocirc]{} node[above]{A};
+  \draw (3,0) -- (4.5,0) node[ocirc]{} node[below]{B};
+  \draw (4.5,3) -- (6.5,3) to[R, l=$R_\text{L}$] (6.5,1.5) to[L, l=$L$] (6.5,0) -- (4.5,0);
+  \draw[dashed] (5.6,3.4) rectangle (7.6,-0.4); \node at (6.6,-0.7) {\small Last};
+\end{circuitikz}
+\end{center}
+\gegeben{$\cx U_\text{q} = \SI{12}{V}\cdot\eg{0}$, $\omega = \SI{1000}{s^{-1}}$, $R = \SI{100}{\ohm}$, $C = \SI{10}{\micro F}$, $R_\text{L} = \SI{50}{\ohm}$, $L = \SI{50}{mH}$}
+\begin{teilaufgaben}
+  \item Bestimmen Sie die Ersatzspannungsquelle bezüglich der Klemmen A--B (Last abgeklemmt): Leerlaufspannung $\cx U_0$ und Innenimpedanz $\cx Z_\text{i}$.
+  \item Berechnen Sie mit der Ersatzquelle den Laststrom $\cx I_\text{L}$ und die Lastspannung $\cx U_\text{AB}$.
+  \item Vergleichen Sie $\cx Z_\text{i}$ mit der Lastimpedanz $\cx Z_\text{L}$. Was fällt auf? (Die Bedeutung klären Sie auf Blatt 19.)
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Ersatzquelle}
+$1/(\omega C) = \SI{100}{\ohm}$, also $\cx Z_C = -\jj\SI{100}{\ohm}$.
+\leitfrage{Wie bestimmt man $\cx Z_\text{i}$? Was passiert dabei mit der idealen Spannungsquelle?}
+Quelle durch Kurzschluss ersetzen, dann liegen $R$ und $C$ parallel. Die Leerlaufspannung folgt aus dem Spannungsteiler:
+\[
+  \cx U_0 = \cx U_\text{q}\,\frac{-\jj100}{100-\jj100} = \cx U_\text{q}\,\frac{1-\jj}{2} = \ergebnis{(6-\jj6)\,\si{V} \approx \SI{8.49}{V}\cdot\eg{-45}}
+\]
+\[
+  \cx Z_\text{i} = \frac{100\cdot(-\jj100)}{100-\jj100}\,\si{\ohm} = \ergebnis{(50-\jj50)\,\si{\ohm}}
+\]
+\schritt{b) Laststrom und Lastspannung}
+$\cx Z_\text{L} = R_\text{L}+\jj\omega L = (50+\jj50)\,\si{\ohm}$. Gesamtimpedanz im Ersatzkreis: $\cx Z_\text{i}+\cx Z_\text{L} = \SI{100}{\ohm}$ -- rein reell!
+\[
+  \cx I_\text{L} = \frac{(6-\jj6)\,\si{V}}{\SI{100}{\ohm}} = \ergebnis{(60-\jj60)\,\si{mA} \approx \SI{84.9}{mA}\cdot\eg{-45}},\qquad
+  \cx U_\text{AB} = \cx Z_\text{L}\cx I_\text{L} = \ergebnis{\SI{6}{V}\cdot\eg{0}}
+\]
+\schritt{c) Beobachtung}
+$\cx Z_\text{L} = \cx Z_\text{i}^*$ (konjugiert komplex): Die Blindanteile heben sich im Kreis auf. Das ist die Bedingung für \emph{Leistungsanpassung} im Wechselstromkreis.
+\typfehler{$\cx Z_\text{i}$ mit Quelle bestimmen oder die ideale Spannungsquelle durch einen Leerlauf ersetzen. Wie in Teil~1: Spannungsquellen $\to$ Kurzschluss, Stromquellen $\to$ Leerlauf.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Zwei Quellen gleicher Frequenz}{15}
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) to[sV, v<=$\cx U_1$] (0,3) to[R, l=$R$, i_=$\cx I_1$] (2.6,3) -- (4,3)
+        to[short, i_=$\cx I_C$, *-] (4,2.2) to[C, l=$C$, -*] (4,0) -- (0,0);
+  \draw (8,0) to[sV, v<=$\cx U_2$] (8,3) to[L, l_=$L$, i^=$\cx I_2$] (5.4,3) -- (4,3);
+  \draw (4,0) -- (8,0);
+  \node[above] at (4,3.05) {$\cx\varphi_\text{A}$};
+\end{circuitikz}
+\end{center}
+\gegeben{$\cx U_1 = \SI{10}{V}\cdot\eg{0}$, $\cx U_2 = \SI{10}{V}\cdot\eg{90}$, $R = \SI{10}{\ohm}$, $\omega L = \SI{10}{\ohm}$, $1/(\omega C) = \SI{20}{\ohm}$}
+\begin{teilaufgaben}
+  \item Berechnen Sie das Potential $\cx\varphi_\text{A}$ des oberen Knotens mit dem Knotenpotentialverfahren (Bezugsknoten unten).
+  \item Kontrollieren Sie das Ergebnis mit dem Überlagerungssatz.
+  \item Berechnen Sie $\cx I_C$, $\cx I_1$ und $\cx I_2$ und prüfen Sie den Knotensatz.
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Knotenpotentialverfahren}
+Eine Unbekannte, eine Gleichung (Summe der abfließenden Ströme $= 0$):
+\[
+  \frac{\cx\varphi_\text{A}-\cx U_1}{R} + \frac{\cx\varphi_\text{A}-\cx U_2}{\jj\omega L} + \frac{\cx\varphi_\text{A}}{-\jj\SI{20}{\ohm}} = 0
+\]
+Mit Leitwerten in $\si{S}$: $\cx\varphi_\text{A}\,(0{,}1 - \jj0{,}1 + \jj0{,}05) = 0{,}1\cdot10 + \frac{\jj10}{\jj10}$, also
+\[
+  \cx\varphi_\text{A} = \frac{\SI{2}{A}}{(0{,}1-\jj0{,}05)\,\si{S}} = \ergebnis{(16+\jj8)\,\si{V} \approx \SI{17.9}{V}\cdot\eg{26.6}}
+\]
+\schritt{b) Überlagerung}
+Nur $\cx U_1$ ($\cx U_2$ kurzgeschlossen): $L\parallel C = \dfrac{\jj10\cdot(-\jj20)}{\jj10-\jj20} = \jj20\,\si{\ohm}$, \
+$\cx\varphi'_\text{A} = 10\,\si{V}\cdot\dfrac{\jj20}{10+\jj20} = (8+\jj4)\,\si{V}$.\\
+Nur $\cx U_2$: $R\parallel C = \dfrac{10\cdot(-\jj20)}{10-\jj20} = (8-\jj4)\,\si{\ohm}$, \
+$\cx\varphi''_\text{A} = \jj10\,\si{V}\cdot\dfrac{8-\jj4}{\jj10+8-\jj4} = (8+\jj4)\,\si{V}$.\\
+Summe: $(16+\jj8)\,\si{V}$ \checkmark
+\schritt{c) Ströme}
+\[
+  \cx I_C = \frac{\cx\varphi_\text{A}}{-\jj20\,\si{\ohm}} = \ergebnis{(-0{,}4+\jj0{,}8)\,\si{A}},\quad
+  \cx I_1 = \frac{\cx U_1-\cx\varphi_\text{A}}{R} = \ergebnis{(-0{,}6-\jj0{,}8)\,\si{A}},\quad
+  \cx I_2 = \frac{\cx U_2-\cx\varphi_\text{A}}{\jj10\,\si{\ohm}} = \ergebnis{(0{,}2+\jj1{,}6)\,\si{A}}
+\]
+Knotensatz: $\cx I_1+\cx I_2 = (-0{,}4+\jj0{,}8)\,\si{A} = \cx I_C$ \checkmark\par
+Bemerkenswert: Die von $\cx U_1$ abgegebene Wirkleistung ist $\Real\{\cx U_1\cx I_1^*\} = \Real\{10\cdot(-0{,}6+\jj0{,}8)\}\,\si{W} = \SI{-6}{W}$ -- die Quelle $\cx U_1$ \emph{nimmt} Wirkleistung auf (mehr dazu auf Blatt 19).
+\typfehler{$\cx U_2 = \SI{10}{V}$ einsetzen und den Winkel vergessen. Bei mehreren Quellen gehört jede Phasenangabe in die Rechnung -- genau dadurch unterscheidet sich das Ergebnis von einer Gleichstromrechnung.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Fiese Falle: Gleich- und Wechselquelle gemeinsam}{13}
+Eine Gleichspannungsquelle $U_= = \SI{12}{V}$ und eine Wechselspannungsquelle $u_\sim(t) = \sqrt2\cdot\SI{10}{V}\cdot\sin(\omega t)$ mit $\omega = \SI{1000}{s^{-1}}$ sind in Reihe geschaltet und speisen die Reihenschaltung aus $R = \SI{8}{\ohm}$ und $L = \SI{6}{mH}$.
+\begin{teilaufgaben}
+  \item Eine Studentin rechnet $\cx U = \SI{12}{V}+\SI{10}{V} = \SI{22}{V}$ und $\cx I = \cx U/(R+\jj\omega L)$. Warum ist das falsch?
+  \item Berechnen Sie den Strom $i(t)$ korrekt mit dem Überlagerungssatz.
+  \item Berechnen Sie den Effektivwert $I$ und die Wirkleistung im Widerstand.
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Fehleranalyse}
+Komplexe Zeiger beschreiben Sinusgrößen \emph{einer} Frequenz. Eine Gleichspannung hat $\omega = 0$ -- für sie ist die Spule ein Kurzschluss, für die Wechselspannung hat sie $\SI{6}{\ohm}$. Größen verschiedener Frequenz darf man nicht in einem Zeigerdiagramm addieren.
+\schritt{b) Überlagerung -- jede Frequenz für sich}
+Gleichanteil ($\omega=0$, $L$ ist Kurzschluss): $I_= = \dfrac{\SI{12}{V}}{\SI{8}{\ohm}} = \SI{1.5}{A}$.\\
+Wechselanteil: $\cx I_\sim = \dfrac{\SI{10}{V}}{(8+\jj6)\,\si{\ohm}} = \SI{1}{A}\cdot\eg{-36.87}$.\\
+Zurück in den Zeitbereich und addieren (die Überlagerung ist \emph{im Zeitbereich} erlaubt):
+\[
+  \ergebnis{i(t) = \SI{1.5}{A} + \sqrt2\cdot\SI{1}{A}\cdot\sin(\omega t-\ang{36.87})}
+\]
+\schritt{c) Effektivwert und Leistung}
+Wie auf Blatt 13: $I = \sqrt{I_=^2+I_\sim^2} = \sqrt{2{,}25+1}\,\si{A} \approx \ergebnis{\SI{1.80}{A}}$, \
+$P = I^2R = \SI{3.25}{A^2}\cdot\SI{8}{\ohm} = \ergebnis{\SI{26}{W}}$ \ ($\SI{18}{W}$ vom Gleich-, $\SI{8}{W}$ vom Wechselanteil).
+\typfehler{Nach dem Überlagern das Ergebnis wieder als einen Zeiger angeben (z.\,B.\ „$\cx I = 1{,}5 + 1\,\eg{-36.87}$“). Bei verschiedenen Frequenzen gibt es keinen gemeinsamen Zeiger -- die Antwort ist eine Zeitfunktion.}
+\end{loesung}
+
+\end{document}

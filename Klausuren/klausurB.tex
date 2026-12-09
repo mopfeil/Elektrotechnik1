@@ -1,0 +1,300 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{get-klausur}
+\renewcommand{\klausurbuchstabe}{B}
+\renewcommand{\blattnr}{B}
+
+% Netz mit Sternlast (wie Blatt 20)
+\newcommand{\sternlast}[4]{%
+  \draw (0,4) node[ocirc]{} node[left]{1} -- (6,4);
+  \draw (0,3.3) node[ocirc]{} node[left]{2} -- (6,3.3);
+  \draw (0,2.6) node[ocirc]{} node[left]{3} -- (6,2.6);
+  \draw (0,-0.6) node[ocirc]{} node[left]{N} -- (2.2,-0.6);
+  \draw (2.5,4) node[circ]{} to[generic, l_=#1, i>^=$\cx I_1$] (2.5,0.6) -- (2.5,0);
+  \draw (4,3.3) node[circ]{} to[generic, l_=#2, i>^=$\cx I_2$] (4,0.6) -- (4,0);
+  \draw (5.5,2.6) node[circ]{} to[generic, l_=#3, i>^=$\cx I_3$] (5.5,0.6) -- (5.5,0);
+  \draw (2.5,0) -- (5.5,0); \draw (4,0) node[circ]{} node[below]{0};
+  \draw (2.2,-0.6) #4 (4.6,-0.6) -- (6,-0.6) -- (6,0) -- (5.5,0);}
+
+\begin{document}
+
+\deckblatt{90}{%
+\begin{tabular}{|l|*{7}{c|}c|}\hline
+Aufgabe & 1 & 2 & 3 & 4 & 5 & 6 & 7 & $\Sigma$\\\hline
+Thema & \scriptsize Überlag. & \scriptsize Ersatzqu. & \scriptsize Schaltvorg. & \scriptsize Effektivw. & \scriptsize Phase & \scriptsize Drehstrom & \scriptsize Bode & \\\hline
+max.\ Punkte & 8 & 14 & 14 & 10 & 12 & 16 & 16 & 90\\\hline
+erreicht & & & & & & & & \\\hline
+\end{tabular}}
+
+\ifloesung
+\begin{tcolorbox}[colback=loesungfarbe!6,colframe=loesungfarbe,boxrule=0.5pt,arc=2pt,fontupper=\small]
+\textbf{Herkunft der Aufgaben:} zusammengestellt aus \emph{GET\_Musterloesungen.pdf} (Aufgaben 1, 9, 17, 24, 33, 46, 45), teilweise leicht angepasst. Die Punkte in eckigen Klammern sind ein Vorschlag für die Bewertung; Folgefehler werden nicht erneut abgezogen.
+\end{tcolorbox}
+\fi
+
+\newpage
+% ===================================================================
+\begin{kaufgabe}{Überlagerungssatz}{8}{GET 1}
+Ein Gleichstromnetzwerk besteht aus vier Widerständen $R$, einem Widerstand $R_1 = 2R$ und zwei idealen Spannungsquellen mit der Spannung $U$.
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) to[V, v<=$U$] (0,4) -- (6,4);
+  \draw (0,0) -- (6,0);
+  \draw (2,4) node[circ]{} to[R, l_=$R$] (2,2) to[R, l_=$R$] (2,0) node[circ]{};
+  \draw (6,4) to[R, l=$R$] (6,2) to[R, l=$R$] (6,0);
+  \draw (2,2) node[circ]{} to[R, l=$R_1$, i_<=$I$] (4,2) to[V, v=$U$] (6,2) node[circ]{};
+\end{circuitikz}
+\end{center}
+Berechnen Sie die Leistung $P$, die im Widerstand $R_1$ umgesetzt wird. \pkt{8}
+\platz{4cm}
+\end{kaufgabe}
+
+\begin{loesung}
+\schritt{Überlagerung, nur linke Quelle\hfill[3~P]}
+Rechte Quelle kurzgeschlossen: $R_1$ liegt im Brückenzweig einer Brücke aus vier gleichen Widerständen. Die Brücke ist abgeglichen ($R/R = R/R$), also $I' = 0$.
+\schritt{Nur rechte Quelle\hfill[3~P]}
+Linke Quelle kurzgeschlossen: oberer und unterer Knoten sind verbunden, links und rechts liegen je zwei $R$ parallel:
+\[
+  |I''| = \frac{U}{R_1 + 2\,(R\parallel R)} = \frac{U}{2R+R} = \frac{U}{3R}
+\]
+\schritt{Leistung\hfill[2~P]}
+$I = I'+I''$, also $|I| = \dfrac{U}{3R}$ und $\ergebnis{P = I^2R_1 = \dfrac{U^2}{9R^2}\cdot 2R = \dfrac{2U^2}{9R}}$
+\end{loesung}
+
+% ===================================================================
+\begin{kaufgabe}{Ersatzspannungsquelle und Leistungsanpassung}{14}{GET 1}
+Über das Netzwerk wird ein Verbraucher mit veränderbarem Widerstand $R_\text{V}$ an den Klemmen 1--2 versorgt.
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) to[V, v<=$U$] (0,3) -- (1.5,3) to[R, l=$2R$] (4,3) to[V, v=$U/2$] (6,3) to[R, l=$R$] (8,3) node[ocirc]{} node[above]{1};
+  \draw (1.5,3) to[R, l_=$R$, *-*] (1.5,0);
+  \draw (4,3) node[circ]{} -- (4,2.6) -- (3.3,2.6) to[I, l=$I$] (3.3,0.4) -- (4,0.4) -- (4,0) node[circ]{};
+  \draw (4,2.6) -- (4.7,2.6) to[R, l=$2R$] (4.7,0.4) -- (4,0.4);
+  \draw (0,0) -- (8,0) node[ocirc]{} node[below]{2};
+  \draw[dashed] (8,3) -- (9.5,3) to[vR, l=$R_\text{V}$] (9.5,0) -- (8,0);
+\end{circuitikz}
+\end{center}
+\begin{teilaufgaben}
+  \item Wandeln Sie das Netzwerk bezüglich der Klemmen 1 und 2 in eine Ersatzspannungsquelle um und bestimmen Sie $R_\text{i}$ und $U_0$. \pkt{7}
+  \item Wie groß ist der Kurzschlussstrom $I_\text{k}$ der Ersatzstromquelle? \pkt{2}
+  \item Wie muss $R_\text{V}$ gewählt werden, damit im Verbraucher die maximale Leistung umgesetzt wird? \pkt{2}
+  \item Wie groß ist diese maximale Leistung? \pkt{3}
+\end{teilaufgaben}
+\platz{4cm}
+\end{kaufgabe}
+
+\begin{loesung}
+\schritt{a) Ersatzspannungsquelle\hfill[7~P]}
+Der Widerstand $R$ parallel zur idealen Spannungsquelle $U$ hat keinen Einfluss (1 P). Innenwiderstand (Quellen null setzen): $R_\text{i} = (2R\parallel2R)+R = \ergebnis{2R}$ (2 P).\\
+Leerlaufspannung: Knotensatz am Knoten zwischen $2R$ und Stromquelle (Potential $\varphi_\text{A}$):
+\[
+  \frac{U-\varphi_\text{A}}{2R} + I = \frac{\varphi_\text{A}}{2R}\quad\Rightarrow\quad \varphi_\text{A} = \frac U2 + RI
+\]
+Im Leerlauf fließt durch das rechte $R$ kein Strom; die Quelle $U/2$ (Pfeil von $+$ nach $-$, also $+$ links) senkt das Potential um $U/2$:
+$\ergebnis{U_0 = \varphi_\text{A}-\tfrac U2 = RI}$ (4 P; alternativ über Quellenumwandlungen wie in der Musterlösung).
+\schritt{b) Kurzschlussstrom\hfill[2~P]}
+$I_\text{k} = U_0/R_\text{i} = \ergebnis{I/2}$
+\schritt{c) Leistungsanpassung\hfill[2~P]}
+$\ergebnis{R_\text{V} = R_\text{i} = 2R}$
+\schritt{d) Maximale Leistung\hfill[3~P]}
+Bei Anpassung liegt die halbe Leerlaufspannung am Verbraucher:
+$P_\text{max} = \dfrac{(U_0/2)^2}{R_\text{V}} = \dfrac{U_0^2}{4R_\text{i}} = \ergebnis{\dfrac{RI^2}{8}}$
+\end{loesung}
+
+% ===================================================================
+\begin{kaufgabe}{Schaltvorgang mit Stromquelle}{14}{GET 1}
+In der Schaltung ist der Schalter S zunächst geschlossen; der Kondensator ist entladen. Zum Zeitpunkt $t = 0$ wird der Schalter geöffnet.
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) to[I, l=$I_0$] (0,3) -- (2,3) to[R, l=$R_1$] (4.5,3) -- (6.5,3);
+  \draw (2,3) to[opening switch, l_=S, *-*] (2,0);
+  \draw (4.5,3) to[R, l_=$R$, i>^=$i_R(t)$, *-*] (4.5,0);
+  \draw (6.5,3) to[C, l=$C$, v^=$u_C(t)$] (6.5,0) -- (0,0);
+\end{circuitikz}
+\end{center}
+\begin{teilaufgaben}
+  \item Bestimmen Sie $u_C$ direkt nach dem Öffnen ($t\to0^+$) und für $t\to\infty$. \pkt{3}
+  \item Stellen Sie die Differentialgleichung für $u_C(t)$ auf. \pkt{4}
+  \item Bestimmen und skizzieren Sie $u_C(t)$ und $i_R(t)$. \pkt{5}
+  \item Welche Energie ist zum Zeitpunkt $t_0 = RC$ und für $t\to\infty$ im Kondensator gespeichert? \pkt{2}
+\end{teilaufgaben}
+\platz{4cm}
+\end{kaufgabe}
+
+\begin{loesung}
+\schritt{a) Anfangs- und Endwert\hfill[3~P]}
+Vor dem Öffnen schließt S die Quelle kurz, $C$ ist entladen; $u_C$ ist stetig: $\ergebnis{u_C(0^+) = 0}$.
+Für $t\to\infty$ ist $C$ ein Leerlauf, $I_0$ fließt ganz durch $R$ ($R_1$ in Reihe zur Stromquelle ist ohne Einfluss): $\ergebnis{u_C(\infty) = RI_0}$.
+\schritt{b) Differentialgleichung\hfill[4~P]}
+Knotensatz: $I_0 = i_R+i_C = \dfrac{u_C}{R} + C\dfrac{\mathrm du_C}{\mathrm dt}$ \ $\Rightarrow$ \ $\ergebnis{RC\,\dfrac{\mathrm du_C}{\mathrm dt} + u_C = RI_0}$, \ $\tau = RC$.
+\schritt{c) Lösung\hfill[5~P]}
+\[
+  \ergebnis{u_C(t) = RI_0\left(1-\ee^{-t/(RC)}\right)},\qquad \ergebnis{i_R(t) = \frac{u_C}{R} = I_0\left(1-\ee^{-t/(RC)}\right)}
+\]
+Beide Verläufe haben dieselbe Form: Start bei $0$, Tangente im Ursprung erreicht den Endwert ($RI_0$ bzw.\ $I_0$) bei $t=\tau$, nach $5\tau$ praktisch eingeschwungen. (Lösung 3 P, Skizze mit Beschriftung 2 P)
+\schritt{d) Energie\hfill[2~P]}
+$W_C(\infty) = \frac12C(RI_0)^2$, \quad $W_C(RC) = \frac12C\,R^2I_0^2\left(1-\frac1\ee\right)^2 \approx 0{,}40\cdot W_C(\infty)$.
+\end{loesung}
+
+% ===================================================================
+\begin{kaufgabe}{Kenngrößen eines periodischen Signals}{10}{GET 2}
+Eine periodische Spannung $u(t)$ mit der Periodendauer $T$ hat den skizzierten Verlauf.
+\begin{center}
+\begin{tikzpicture}[>=Latex,xscale=1.5,yscale=1.5]
+  \draw[gray!30] (0,-1) grid[xstep=1,ystep=0.5] (4,1);
+  \draw[->] (-0.2,0) -- (4.5,0) node[right]{$t$};
+  \draw[->] (0,-1.3) -- (0,1.4) node[above]{$u(t)$};
+  \foreach \y/\l in {1/U_0,0.5/{U_0/2},-0.5/{-U_0/2},-1/-U_0} \node[left] at (0,\y) {\small$\l$};
+  \foreach \x/\l in {1/{T/4},2/{T/2},3/{3T/4},4/T} \node[below right] at (\x,0) {\small$\l$};
+  \draw[very thick,hsublau] (0,0.5) -- (1,0.5) -- (1,1) -- (2,1) -- (2,-1) -- (3,-1) -- (3,-0.5) -- (4,-0.5) -- (4,0.5);
+\end{tikzpicture}
+\end{center}
+\begin{teilaufgaben}
+  \item Berechnen Sie den arithmetischen Mittelwert $\bar u$. \pkt{2}
+  \item Berechnen Sie den Gleichrichtwert $\overline{|u|}$. \pkt{4}
+  \item Berechnen Sie den Effektivwert $U$. \pkt{4}
+\end{teilaufgaben}
+\platz{3cm}
+\end{kaufgabe}
+
+\begin{loesung}
+\schritt{a) Mittelwert\hfill[2~P]}
+Die Flächen oberhalb ($\frac{U_0}2\cdot\frac T4 + U_0\cdot\frac T4$) und unterhalb sind gleich groß: $\ergebnis{\bar u = 0}$.
+\schritt{b) Gleichrichtwert\hfill[4~P]}
+\[
+  \overline{|u|} = \frac2T\left(\frac{U_0}{2}\cdot\frac T4 + U_0\cdot\frac T4\right) = \ergebnis{\frac34\,U_0}
+\]
+\schritt{c) Effektivwert\hfill[4~P]}
+\[
+  U = \sqrt{\frac2T\left(\frac{U_0^2}{4}\cdot\frac T4 + U_0^2\cdot\frac T4\right)} = U_0\sqrt{\frac18+\frac12} = \ergebnis{U_0\sqrt{\tfrac58} \approx 0{,}79\,U_0}
+\]
+\end{loesung}
+
+% ===================================================================
+\begin{kaufgabe}{Phasenverschiebung von $\ang{45}$}{12}{GET 2}
+Die Schaltung mit gegebenen Werten von $L$ und $C$ wird von einer Sinusspannungsquelle $\cx U_0$ mit der Kreisfrequenz $\omega = 1/\sqrt{LC}$ gespeist. Bei dieser Kreisfrequenz eilt $\cx U_0$ der Spannung $\cx U_1$ um $\ang{45}$ vor.
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) to[sV, v<=$\cx U_0$] (0,5) -- (5,5);
+  \draw (2.5,5) node[circ]{} to[R, l_=$R$] (2.5,3.6) to[C, l_=$C$] (2.5,2.3) to[L, l_=$L$, *-*] (2.5,0);
+  \draw (5,5) to[R, l=$R$] (5,2.3) to[R, l=$R$, *-] (5,0) -- (0,0);
+  \draw (2.5,2.3) -- (3.1,2.3) node[ocirc]{};
+  \draw (5,2.3) -- (4.4,2.3) node[ocirc]{};
+  \draw (4.4,2.6) to[open, v_=$\cx U_1$] (3.1,2.6);
+\end{circuitikz}
+\end{center}
+Berechnen Sie $R$ in Abhängigkeit von $L$ und $C$. \pkt{12}
+\platz{4cm}
+\end{kaufgabe}
+
+\begin{loesung}
+\schritt{Ansatz mit Maschensatz\hfill[4~P]}
+Mit $\cx U_R$ am unteren rechten Widerstand und $\cx U_L$ an der Spule (beide Pfeile nach unten): $\cx U_1 = \cx U_R-\cx U_L$. Beide Zweige sind Spannungsteiler an $\cx U_0$:
+\[
+  \cx U_R = \frac{\cx U_0}{2},\qquad \cx U_L = \cx U_0\,\frac{\jj\omega L}{R+\jj\omega L+\frac1{\jj\omega C}}
+\]
+\schritt{Vereinfachung bei $\omega = 1/\sqrt{LC}$\hfill[4~P]}
+$\jj\omega L + \frac{1}{\jj\omega C} = 0$ (Reihenresonanz im linken Zweig), $\omega L = \sqrt{L/C}$:
+\[
+  \frac{\cx U_1}{\cx U_0} = \frac12 - \jj\,\frac{\omega L}{R} = \frac12 - \frac{\jj}{R}\sqrt{\frac LC}
+\]
+\schritt{Phasenbedingung\hfill[4~P]}
+$\cx U_0$ eilt $\cx U_1$ um $\ang{45}$ vor $\Leftrightarrow$ $\arg(\cx U_1/\cx U_0) = \ang{-45}$ $\Leftrightarrow$ $\Real = -\Imag$ (bei positivem Realteil):
+\[
+  \frac12 = \frac1R\sqrt{\frac LC}\quad\Rightarrow\quad \ergebnis{R = 2\sqrt{\frac LC}}
+\]
+\end{loesung}
+
+% ===================================================================
+\begin{kaufgabe}{Drehstrom mit unsymmetrischer Last}{16}{GET 2}
+Ein Drehstromnetz mit $\cx U_{1\text{N}} = U\,\eg{0}$, $\cx U_{2\text{N}} = U\,\eg{-120}$, $\cx U_{3\text{N}} = U\,\eg{120}$ und $U = \SI{230}{V}$ speist eine Sternlast. Es gilt $\cx Z_2 = \jj\sqrt3R$, $\cx Z_3 = -\jj\sqrt3R$ mit $R = \SI{10}{\ohm}$.
+\begin{center}
+\begin{circuitikz}
+  \sternlast{$\cx Z_1$}{$\cx Z_2$}{$\cx Z_3$}{to[closing switch, l_=S, i<=$\cx I_\text{N}$]}
+\end{circuitikz}
+\end{center}
+Der Schalter S ist geschlossen. Für den Neutralleiterstrom gilt $\cx I_\text{N} = 0$.
+\begin{teilaufgaben}
+  \item Bestimmen Sie $\cx Z_1$. \pkt{6}
+\end{teilaufgaben}
+Der Schalter S wird nun geöffnet; die Impedanzen bleiben unverändert.
+\begin{teilaufgaben}[resume]
+  \item Bestimmen Sie die Außenleiterströme $\cx I_1$, $\cx I_2$ und $\cx I_3$ nach Betrag und Phase. \pkt{7}
+  \item Bestimmen Sie die Spannung $\cx U_{0\text{N}}$ zwischen den Sternpunkten. \pkt{3}
+\end{teilaufgaben}
+\textit{Hinweise:} $\sin\ang{120} = \frac{\sqrt3}{2}$, \ $\cos\ang{120} = -\frac12$.
+\platz{4cm}
+\end{kaufgabe}
+
+\begin{loesung}
+\schritt{a) Impedanz $\cx Z_1$\hfill[6~P]}
+Mit geschlossenem S liegt an jedem Strang seine Strangspannung. Knotensatz am Sternpunkt mit $\cx I_\text{N} = 0$:
+\[
+  \frac{\cx U_{1\text{N}}}{\cx Z_1} + \frac{\cx U_{2\text{N}}}{\jj\sqrt3R} + \frac{\cx U_{3\text{N}}}{-\jj\sqrt3R} = 0
+  \quad\Rightarrow\quad
+  \frac{1}{\cx Z_1} = \frac{\jj}{\sqrt3R}\left(\eg{-120}-\eg{120}\right) = \frac{\jj}{\sqrt3R}\cdot(-\jj\sqrt3) = \frac1R
+\]
+$\ergebnis{\cx Z_1 = R = \SI{10}{\ohm}}$ (rein ohmsch).
+\schritt{b) Außenleiterströme\hfill[7~P]}
+\leitfrage{Ändert das Öffnen von S etwas?}
+Nein -- durch S floss ohnehin kein Strom, also bleiben alle Strangspannungen und Ströme gleich (2 P):
+\[
+  \cx I_1 = \frac{\SI{230}{V}}{\SI{10}{\ohm}} = \ergebnis{\SI{23}{A}\cdot\eg{0}},\quad
+\]
+\[
+  \cx I_2 = \frac{\SI{230}{V}\,\eg{-120}}{\SI{17.32}{\ohm}\,\eg{90}} = \ergebnis{\SI{13.28}{A}\cdot\eg{150}},\quad
+  \cx I_3 = \frac{\SI{230}{V}\,\eg{120}}{\SI{17.32}{\ohm}\,\eg{-90}} = \ergebnis{\SI{13.28}{A}\cdot\eg{-150}}
+\]
+Kontrolle: $23 + 2\cdot13{,}28\cos\ang{150} = 23-23 = 0$ \checkmark
+\schritt{c) Sternpunktspannung\hfill[3~P]}
+$\ergebnis{\cx U_{0\text{N}} = 0}$ -- trotz unsymmetrischer Last, weil die Lastströme sich genau zu null addieren.
+\end{loesung}
+
+% ===================================================================
+\begin{kaufgabe}{Bodediagramm}{16}{GET 2}
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) node[ocirc]{} to[open, v<=$\cx U_1$] (0,2.5) node[ocirc]{} to[R, l=$R$] (2.5,2.5) to[L, l=$9L$] (5,2.5)
+        to[L, l=$L$, *-*] (5,0) -- (0,0);
+  \draw (5,2.5) -- (6.5,2.5) node[ocirc]{} to[open, v^=$\cx U_2$] (6.5,0) node[ocirc]{} -- (5,0);
+\end{circuitikz}
+\end{center}
+\begin{teilaufgaben}
+  \item Stellen Sie die Übertragungsfunktion $\cx k(\jj\omega) = \cx U_2/\cx U_1$ auf und zerlegen Sie sie in ein Produkt aus Grundfunktionen. \pkt{5}
+  \item Geben Sie die Eckfrequenz an. \pkt{3}
+  \item Zeichnen Sie das Bodediagramm (Betrags- und Phasenfrequenzgang) mit Asymptoten, Frequenzachse normiert auf die Eckfrequenz. \pkt{8}
+\end{teilaufgaben}
+\platz{6cm}
+\end{kaufgabe}
+
+\begin{loesung}
+\schritt{a) Übertragungsfunktion\hfill[5~P]}
+\[
+  \cx k = \frac{\jj\omega L}{R+\jj\omega\,10L} = \frac{\jj\omega L/R}{1+\jj\omega\,10L/R}
+  = \underbrace{\jj\frac{\omega}{10\,\omega_\text{g}}}_{\cx k_0}\cdot\underbrace{\frac{1}{1+\jj\omega/\omega_\text{g}}}_{\cx k_\infty}
+\]
+\schritt{b) Eckfrequenz\hfill[3~P]}
+$\ergebnis{\omega_\text{g} = \dfrac{R}{10L}}$
+\schritt{c) Bodediagramm\hfill[8~P]}
+$\cx k_0$: $\SI{+20}{dB}$/Dekade, $\SI{0}{dB}$ bei $\omega = 10\,\omega_\text{g}$, Phase $\ang{90}$. $\cx k_\infty$: Tiefpass mit Knick bei $\omega_\text{g}$.
+Summe: Anstieg mit $\SI{20}{dB}$/Dekade bis $\omega_\text{g}$ (dort $\SI{-20}{dB}$, exakt $\SI{-23}{dB}$), danach konstant $\SI{-20}{dB}$ $= 20\lg\frac1{10}$ (Hochpass; für $\omega\to\infty$ Spannungsteiler $L/(10L)$). Phase von $\ang{90}$ über $\ang{45}$ (bei $\omega_\text{g}$) nach $\ang{0}$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=4cm,xmode=log,axis lines=left,grid=both,grid style={gray!25},minor grid style={gray!12},
+  xmin=0.001,xmax=100,ymin=-75,ymax=0,ylabel={$|\cx k|/\si{dB}$},xticklabels={},label style={font=\small},tick label style={font=\small}]
+  \addplot[hsublau,dashed,thick] coordinates {(0.001,-80) (1,-20) (100,-20)};
+  \addplot[loesungfarbe,thick,domain=0.001:100,samples=120] {20*log10(x/10)-10*log10(1+x^2)};
+\end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=4cm,xmode=log,axis lines=left,grid=both,grid style={gray!25},minor grid style={gray!12},
+  xmin=0.001,xmax=100,ymin=-10,ymax=100,ytick={0,45,90},xlabel={$\omega/\omega_\text{g}$},ylabel={$\arg\cx k/{}^\circ$},label style={font=\small},tick label style={font=\small}]
+  \addplot[hsublau,dashed,thick] coordinates {(0.001,90) (0.1,90) (10,0) (100,0)};
+  \addplot[loesungfarbe,thick,domain=0.001:100,samples=120] {90-atan(x)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+(Zerlegung/Asymptoten 3 P, Betragsgang 3 P, Phasengang 2 P)
+\end{loesung}
+
+\end{document}

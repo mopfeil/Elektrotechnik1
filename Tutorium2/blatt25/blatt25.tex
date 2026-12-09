@@ -1,0 +1,179 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{get-uebung}
+
+\blatt{25}{Laplacetransformation}{Kap.~8}
+
+\begin{document}
+
+\blattkopf{
+  \item die Anfangswerte $u_C(0)$ und $i_L(0)$ aus dem stationären Zustand vor dem Schalten bestimmen,
+  \item eine Schaltung in den Bildbereich umzeichnen -- einschließlich der Ersatzquellen für die Anfangswerte,
+  \item die gesuchte Größe im Bildbereich wie eine Gleichstromgröße berechnen und mit der Korrespondenztabelle (Skript Tab.~8.1) zurücktransformieren,
+  \item anhand der Polstellen Schwingfall, Kriechfall und aperiodischen Grenzfall unterscheiden.
+}
+
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) to[V, v<=$U$] (0,3) to[opening switch, l={S, $t=0$}] (3,3) -- (6,3)
+        to[R, l=$R$, i>^=$i(t)$] (6,1.5) to[L, l=$L$] (6,0) -- (0,0);
+  \draw (3,3) to[C, l_=$C$, v^=$u_C$, *-*] (3,0);
+\end{circuitikz}
+\par\small Schaltung für die Aufgaben 25.1--25.3: $U = \SI{10}{V}$, $R = \SI{10}{\ohm}$, $L = \SI{10}{mH}$, $C = \SI{10}{\micro F}$. Der Schalter S war lange geschlossen und wird bei $t = 0$ \emph{geöffnet}.
+\end{center}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Anfangswerte}{8}
+\begin{teilaufgaben}
+  \item Wie verhalten sich $L$ und $C$ im stationären Zustand vor dem Öffnen?
+  \item Bestimmen Sie $u_C(0)$ und $i(0) = i_L(0)$.
+  \item Welche Größen dürfen beim Öffnen springen, welche nicht?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Stationärer Zustand}
+Gleichstrom: $C$ wirkt als Leerlauf, $L$ als Kurzschluss (wie auf Blatt 12).
+\schritt{b) Anfangswerte}
+Bei geschlossenem S liegt die Quelle an $C$ und am Zweig $R$--$L$:
+\[
+  u_C(0) = \ergebnis{U = \SI{10}{V}},\qquad i_L(0) = \frac{U}{R} = \ergebnis{\SI{1}{A}}
+\]
+\schritt{c) Stetigkeit}
+$u_C$ und $i_L$ sind stetig -- sie sind genau die Anfangswerte, die man im Bildbereich braucht. Springen dürfen z.\,B.\ der Kondensatorstrom (von $0$ auf $\SI{1}{A}$ Entladestrom) und die Spulenspannung. Letztere ist direkt nach dem Öffnen $u_L(0^+) = u_C(0)-R\,i(0) = 0$ -- sie springt hier also zufällig nicht.
+\typfehler{Die Anfangswerte aus der Schaltung \emph{nach} dem Schalten bestimmen wollen. Man braucht immer den Zustand unmittelbar \emph{vor} dem Schalten -- dort ist alles stationär und leicht zu berechnen.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Schaltung im Bildbereich}{14}
+Nach dem Öffnen bilden $C$, $R$ und $L$ einen geschlossenen Kreis.
+\begin{teilaufgaben}
+  \item Zeichnen Sie die Schaltung für $t\ge0$ im Bildbereich. Ersetzen Sie dazu $C$ durch $\frac1{sC}$ in Reihe mit einer Quelle $\frac{u_C(0)}{s}$ und $L$ durch $sL$ in Reihe mit einer Quelle $L\,i_L(0)$. Achten Sie auf die Richtungen!
+  \item Stellen Sie mit dem Maschensatz $I(s)$ auf und zeigen Sie:
+  \[ I(s) = \frac{U}{L}\cdot\frac{1}{s^2+\frac RLs+\frac1{LC}} + \frac{U}{R}\cdot\frac{s}{s^2+\frac RLs+\frac1{LC}} \]
+  \item Kontrollieren Sie mit dem Anfangswertsatz $i(0^+) = \lim_{s\to\infty}sI(s)$ und dem Endwertsatz $i(\infty) = \lim_{s\to0}sI(s)$.
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Bildbereichsschaltung}
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) to[V, v<=$\frac{u_C(0)}{s}$] (0,1.8) to[generic, l=$\frac{1}{sC}$] (0,3.6) -- (3,3.6)
+        to[R, l=$R$, i>^=$I(s)$] (3,2.2) to[generic, l=$sL$] (3,0.9) to[V, v<=$L\,i_L(0)$] (3,-0.5) -- (3,-0.5) -- (0,-0.5) -- (0,0);
+\end{circuitikz}
+\end{center}
+Die Kondensatorquelle treibt den Strom in Richtung von $I(s)$ (der geladene Kondensator entlädt sich). Die Spulenquelle wirkt so, dass sie den bisherigen Strom $i_L(0)$ \emph{aufrechterhält} -- also ebenfalls in Richtung von $I(s)$.
+\schritt{b) Maschensatz}
+\leitfrage{Welche Summe ergibt sich, wenn Sie einmal im Uhrzeigersinn umlaufen?}
+\[
+  \frac{U}{s} + L\,\frac{U}{R} = I(s)\left(R + sL + \frac{1}{sC}\right)
+\]
+Mit $s/L$ erweitern:
+\[
+  I(s) = \frac{\frac UL + \frac UR\,s}{s^2+\frac RLs+\frac1{LC}} \quad\checkmark
+\]
+\schritt{c) Grenzwertsätze}
+$\lim_{s\to\infty}sI(s) = \lim\dfrac{\frac UL s+\frac UR s^2}{s^2+\dots} = \dfrac UR = \SI{1}{A}$ \checkmark\ ($= i_L(0)$).\\
+$\lim_{s\to0}sI(s) = 0$ \checkmark: Ohne Quelle klingt alles ab.
+\typfehler{Die Anfangswertquellen vergessen oder mit falscher Richtung einzeichnen. Probe: Der Anfangswertsatz muss den bekannten Anfangsstrom liefern -- wenn er $0$ oder $-\SI{1}{A}$ ergibt, stimmt eine Quelle nicht.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Rücktransformation und Dämpfungsfälle}{16}
+\begin{teilaufgaben}
+  \item Bestimmen Sie die Polstellen von $I(s)$ für die gegebenen Werte. Welcher Fall liegt vor?
+  \item Bringen Sie den Nenner auf die Form $s^2+2\delta s+\delta^2+\omega^2$ und transformieren Sie mit den Korrespondenzen
+  \[ \frac{1}{s^2+2\delta s+\delta^2+\omega^2} \;\bullet\!\!-\!\!\circ\; \frac1\omega\,\ee^{-\delta t}\sin\omega t,\qquad
+     \frac{s}{s^2+2\delta s+\delta^2+\omega^2} \;\bullet\!\!-\!\!\circ\; \ee^{-\delta t}\Big(\cos\omega t-\frac\delta\omega\sin\omega t\Big) \]
+  in den Zeitbereich zurück.
+  \item Skizzieren Sie $i(t)$. Nach welcher Zeit ist die Einhüllende auf $\SI{5}{\percent}$ abgeklungen?
+  \item Für welchen Widerstand $R$ tritt der aperiodische Grenzfall auf? Was passiert für größere $R$?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Polstellen}
+$\frac RL = \SI{1000}{s^{-1}}$, $\frac1{LC} = \SI{e7}{s^{-2}}$:
+\[
+  s_{\text{p}1,2} = -\frac{R}{2L}\pm\sqrt{\left(\frac R{2L}\right)^2-\frac1{LC}} = -500\pm\sqrt{2{,}5\cdot10^5-10^7}\ \si{s^{-1}} = (-500\pm\jj3122{,}5)\,\si{s^{-1}}
+\]
+Konjugiert komplexes Polpaar: \ergebnis{\text{Schwingfall}}.
+\schritt{b) Rücktransformation}
+$\delta = \SI{500}{s^{-1}}$, $\omega = \SI{3122.5}{s^{-1}}$ ($f \approx \SI{497}{Hz}$). Mit $U/L = \SI{1000}{A/s}$ und $U/R = \SI{1}{A}$:
+\[
+  i(t) = \SI{1000}{A/s}\cdot\frac{1}{\omega}\ee^{-\delta t}\sin\omega t + \SI{1}{A}\cdot\ee^{-\delta t}\Big(\cos\omega t-\frac{\delta}{\omega}\sin\omega t\Big)
+\]
+Die Sinusterme fassen sich zusammen ($1000/3122{,}5 - 500/3122{,}5 = 0{,}160$):
+\[
+  \ergebnis{i(t) = \SI{1}{A}\cdot\ee^{-\delta t}\big(\cos\omega t + 0{,}160\,\sin\omega t\big)},\qquad t\ge0
+\]
+Probe: $i(0) = \SI{1}{A}$ \checkmark
+\schritt{c) Verlauf}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=4.5cm,axis lines=middle,xlabel={$t/\si{ms}$},ylabel={$i/\si{A}$},
+  xmin=0,xmax=8,ymin=-0.8,ymax=1.1,grid=major,grid style={gray!25},label style={font=\small},tick label style={font=\small},
+  xlabel style={at={(ticklabel* cs:1)},anchor=north west}]
+  \addplot[thick,loesungfarbe,domain=0:8,samples=400] {exp(-0.5*x)*(cos(deg(3.1225*x))+0.16*sin(deg(3.1225*x)))};
+  \addplot[dashed,gray,domain=0:8] {exp(-0.5*x)};
+  \addplot[dashed,gray,domain=0:8] {-exp(-0.5*x)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Einhüllende $\ee^{-\delta t} = 0{,}05$ $\Rightarrow$ $t = \ln(20)/\delta \approx \ergebnis{\SI{6}{ms}}$ (etwa drei Schwingungsperioden).
+\schritt{d) Aperiodischer Grenzfall}
+\leitfrage{Wann wird die Wurzel in den Polstellen null?}
+$\left(\frac{R}{2L}\right)^2 = \frac1{LC}$ $\Rightarrow$ $R = 2\sqrt{L/C} \approx \ergebnis{\SI{63.2}{\ohm}}$. Für größere $R$ gibt es zwei verschiedene reelle Pole: \emph{Kriechfall}, der Strom klingt ohne Überschwingen, aber langsamer ab.
+\typfehler{Beim Koeffizientenvergleich $\delta = R/L$ statt $R/(2L)$ setzen (der lineare Term ist $2\delta s$). Und: Die Frequenz der gedämpften Schwingung ist $\omega = \sqrt{1/(LC)-\delta^2}$, nicht $1/\sqrt{LC}$.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Bekanntes neu gerechnet: RC-Einschaltvorgang}{12}
+Eine Gleichspannung $U_0$ wird bei $t=0$ über $R$ auf einen ungeladenen Kondensator $C$ geschaltet.
+\begin{teilaufgaben}
+  \item Zeichnen Sie die Schaltung im Bildbereich. Warum braucht man hier keine Anfangswertquelle?
+  \item Berechnen Sie $I(s)$ und $U_C(s)$.
+  \item Transformieren Sie zurück (Korrespondenzen $\frac1{s+a}\bullet\!\!-\!\!\circ\ \ee^{-at}$ und $\frac{1}{s(s+a)}\bullet\!\!-\!\!\circ\ \frac1a(1-\ee^{-at})$) und vergleichen Sie mit Teil~1 (Blatt 12).
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Bildbereich}
+Quelle $U_0/s$, Widerstand $R$, Kondensator $1/(sC)$. Wegen $u_C(0) = 0$ entfällt die Anfangswertquelle.
+\schritt{b) Im Bildbereich rechnen}
+\[
+  I(s) = \frac{U_0/s}{R+\frac1{sC}} = \frac{U_0}{R}\cdot\frac{1}{s+\frac1{RC}},\qquad
+  U_C(s) = \frac{I(s)}{sC} = \frac{U_0}{RC}\cdot\frac{1}{s\left(s+\frac1{RC}\right)}
+\]
+\schritt{c) Zeitbereich}
+Mit $a = 1/(RC) = 1/\tau$:
+\[
+  \ergebnis{i(t) = \frac{U_0}{R}\,\ee^{-t/\tau}},\qquad
+  \ergebnis{u_C(t) = \frac{U_0}{RC}\cdot RC\left(1-\ee^{-t/\tau}\right) = U_0\left(1-\ee^{-t/\tau}\right)}
+\]
+Genau die Ergebnisse aus Teil~1 -- diesmal ohne Differentialgleichung und ohne Ansatz. Der Gewinn der Laplacetransformation zeigt sich bei Schaltungen mit zwei Speichern wie in 25.3.
+\typfehler{Die Quelle im Bildbereich als $U_0$ statt $U_0/s$ einsetzen. Eine Gleichspannung, die bei $t=0$ eingeschaltet wird, ist ein Sprung -- und der Sprung hat die Transformierte $1/s$.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Fiese Falle: Grenzwertsätze richtig anwenden}{8}
+Ein Kommilitone hat für eine Schaltung $I(s) = \dfrac{2}{s(s+3)}\,\si{A\,s}$ berechnet und behauptet: „Für $t\to\infty$ fließt $\lim_{s\to0}I(s) = \infty$.“
+\begin{teilaufgaben}
+  \item Wo liegt der Fehler? Berechnen Sie $i(\infty)$ und $i(0^+)$ korrekt.
+  \item Kontrollieren Sie durch Rücktransformation.
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Faktor $s$ vergessen}
+Die Grenzwertsätze lauten $i(\infty) = \lim_{s\to0}\,s\,I(s)$ und $i(0^+) = \lim_{s\to\infty}\,s\,I(s)$:
+\[
+  i(\infty) = \lim_{s\to0}\frac{2}{s+3}\,\si{A} = \ergebnis{\tfrac23\,\si{A}},\qquad
+  i(0^+) = \lim_{s\to\infty}\frac{2}{s+3}\,\si{A} = \ergebnis{0}
+\]
+\schritt{b) Kontrolle}
+$\frac{1}{s(s+3)}\bullet\!\!-\!\!\circ\ \frac13(1-\ee^{-3t})$ $\Rightarrow$ $i(t) = \frac23\,\si{A}\,(1-\ee^{-3t/\si{s}})$: Start bei $0$, Ende bei $\frac23\,\si{A}$ \checkmark
+\typfehler{Die Grenzwertsätze ohne den Faktor $s$ anwenden. Der Endwertsatz gilt außerdem nur, wenn $i(t)$ überhaupt einen Endwert hat (alle Pole von $sI(s)$ in der linken Halbebene) -- bei einem ungedämpften Schwingkreis liefert er Unsinn.}
+\end{loesung}
+
+\end{document}

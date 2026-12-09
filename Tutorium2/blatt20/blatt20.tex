@@ -1,0 +1,193 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{get-uebung}
+
+\blatt{20}{Drehstrom}{Kap.~5.8}
+
+\newcommand{\zebene}[4]{%
+  \draw[->,gray] (#1,0) -- (#2,0) node[below left,black]{$\Real$};
+  \draw[->,gray] (0,#3) -- (0,#4) node[below left,black]{$\Imag$};}
+\tikzset{zeiger/.style={-{Latex[length=2.5mm]},very thick}}
+
+% Netz mit Sternlast: \sternlast{Z1}{Z2}{Z3}{Neutralleiter-Element}
+\newcommand{\sternlast}[4]{%
+  \draw (0,4) node[ocirc]{} node[left]{1} -- (6,4);
+  \draw (0,3.3) node[ocirc]{} node[left]{2} -- (6,3.3);
+  \draw (0,2.6) node[ocirc]{} node[left]{3} -- (6,2.6);
+  \draw (0,-0.6) node[ocirc]{} node[left]{N} -- (2.2,-0.6);
+  \draw (2.5,4) node[circ]{} to[generic, l_=#1] (2.5,0.6) -- (2.5,0);
+  \draw (4,3.3) node[circ]{} to[generic, l_=#2] (4,0.6) -- (4,0);
+  \draw (5.5,2.6) node[circ]{} to[generic, l_=#3] (5.5,0.6) -- (5.5,0);
+  \draw (2.5,0) -- (5.5,0); \draw (4,0) node[circ]{} node[below]{0};
+  \draw (2.2,-0.6) #4 (4.6,-0.6) -- (6,-0.6) -- (6,0) -- (5.5,0);}
+
+\begin{document}
+
+\blattkopf{
+  \item Strang- und Außenleiterspannungen eines symmetrischen Drehstromsystems nach Betrag und Phase angeben,
+  \item Ströme und Leistung bei symmetrischer Last in Stern- und Dreieckschaltung berechnen,
+  \item den Neutralleiterstrom bei unsymmetrischer Last bestimmen,
+  \item die Sternpunktverschiebung bei fehlendem Neutralleiter berechnen und ihre Folgen beurteilen.
+}
+
+Für alle Aufgaben gilt (wie im Skript): $\cx U_{1\text{N}} = U_Y\,\eg{0}$, $\cx U_{2\text{N}} = U_Y\,\eg{-120}$, $\cx U_{3\text{N}} = U_Y\,\eg{120}$ mit $U_Y = \SI{230}{V}$, $f = \SI{50}{Hz}$.
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Die Spannungen des Drehstromnetzes}{10}
+\begin{teilaufgaben}
+  \item Berechnen Sie die Außenleiterspannung $\cx U_{12} = \cx U_{1\text{N}}-\cx U_{2\text{N}}$ nach Betrag und Phase.
+  \item Geben Sie ohne weitere Rechnung $\cx U_{23}$ und $\cx U_{31}$ an.
+  \item Zeichnen Sie ein Zeigerbild mit allen sechs Spannungen. Hängen Sie die Außenleiterspannungen so an, dass ein Dreieck entsteht.
+  \item Zeigen Sie: $\cx U_{1\text{N}}+\cx U_{2\text{N}}+\cx U_{3\text{N}} = 0$.
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Außenleiterspannung}
+$\cx U_{2\text{N}} = 230\,(-0{,}5-\jj0{,}866)\,\si{V} = (-115-\jj199{,}2)\,\si{V}$:
+\[
+  \cx U_{12} = (230+115+\jj199{,}2)\,\si{V} = (345+\jj199{,}2)\,\si{V} \approx \ergebnis{\SI{398}{V}\cdot\eg{30}}
+\]
+Also $U_\Delta = \sqrt3\,U_Y \approx \SI{400}{V}$ -- die bekannten „$\SI{400}{V}$ Drehstrom“.
+\schritt{b) Weitere Außenleiterspannungen}
+Alles ist um je $\ang{120}$ weitergedreht: $\cx U_{23} = \ergebnis{U_\Delta\,\eg{-90}}$, \ $\cx U_{31} = \ergebnis{U_\Delta\,\eg{150}}$.
+\schritt{c) Zeigerbild}
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=0.9]
+  \zebene{-2.6}{3.6}{-2.6}{2.8}
+  \coordinate (N) at (0,0);
+  \coordinate (P1) at (2,0); \coordinate (P2) at ({2*cos(-120)},{2*sin(-120)}); \coordinate (P3) at ({2*cos(120)},{2*sin(120)});
+  \draw[zeiger,hsublau] (N) -- (P1) node[above right]{$\cx U_{1\text{N}}$};
+  \draw[zeiger,hsublau] (N) -- (P2) node[below]{$\cx U_{2\text{N}}$};
+  \draw[zeiger,hsublau] (N) -- (P3) node[above left]{$\cx U_{3\text{N}}$};
+  \draw[zeiger,loesungfarbe] (P2) -- (P1) node[pos=0.5,below right]{$\cx U_{12}$};
+  \draw[zeiger,loesungfarbe] (P3) -- (P2) node[pos=0.5,left]{$\cx U_{23}$};
+  \draw[zeiger,loesungfarbe] (P1) -- (P3) node[pos=0.5,above right]{$\cx U_{31}$};
+\end{tikzpicture}
+\end{center}
+Der Zeiger $\cx U_{12}$ zeigt von der Spitze von $\cx U_{2\text{N}}$ zur Spitze von $\cx U_{1\text{N}}$ (Potentialdifferenz $\varphi_1-\varphi_2$).
+\schritt{d) Summe null}
+$230\,[1 + (-0{,}5-\jj0{,}866) + (-0{,}5+\jj0{,}866)] = 0$ \checkmark. Geometrisch: drei gleich lange Zeiger im $\ang{120}$-Abstand schließen sich zum Dreieck.
+\typfehler{$U_\Delta = 2U_Y = \SI{460}{V}$ rechnen (Beträge subtrahiert, als lägen die Zeiger gegenphasig). Zwischen $\cx U_{1\text{N}}$ und $\cx U_{2\text{N}}$ liegen $\ang{120}$, nicht $\ang{180}$.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Symmetrische Sternlast}{14}
+An das Netz wird eine symmetrische Last in Sternschaltung angeschlossen; jeder Strang hat die Impedanz $\cx Z = (20+\jj15)\,\si{\ohm}$. Der Schalter S im Neutralleiter ist zunächst geschlossen.
+\begin{center}
+\begin{circuitikz}
+  \sternlast{$\cx Z$}{$\cx Z$}{$\cx Z$}{to[closing switch, l_=S, i<=$\cx I_\text{N}$]}
+\end{circuitikz}
+\end{center}
+\begin{teilaufgaben}
+  \item Berechnen Sie die Außenleiterströme $\cx I_1$, $\cx I_2$, $\cx I_3$ und den Neutralleiterstrom $\cx I_\text{N} = \cx I_1+\cx I_2+\cx I_3$.
+  \item Was ändert sich, wenn der Schalter S geöffnet wird? Begründen Sie.
+  \item Berechnen Sie die gesamte Wirkleistung auf zwei Wegen: als Summe der Strangleistungen und mit $P = \sqrt3\,U_\Delta I\cos\varphi$.
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Ströme}
+Bei geschlossenem S liegt an jedem Strang genau eine Strangspannung. $\cx Z = \SI{25}{\ohm}\cdot\eg{36.87}$:
+\[
+  \cx I_1 = \frac{\cx U_{1\text{N}}}{\cx Z} = \ergebnis{\SI{9.2}{A}\cdot\eg{-36.87}},\quad
+  \cx I_2 = \ergebnis{\SI{9.2}{A}\cdot\eg{-156.87}},\quad
+  \cx I_3 = \ergebnis{\SI{9.2}{A}\cdot\eg{83.13}}
+\]
+Drei gleich lange Zeiger im $\ang{120}$-Abstand: $\cx I_\text{N} = \ergebnis{0}$.
+\schritt{b) Schalter offen}
+\leitfrage{Welcher Strom fließt durch S, bevor man ihn öffnet?}
+Keiner. Öffnen ändert also nichts: Die Sternpunkte 0 und N liegen bei symmetrischer Last auf demselben Potential (Merksatz aus dem Skript, Beispiel 1).
+\schritt{c) Wirkleistung}
+Strangweise: $P = 3\,I^2R = 3\cdot(\SI{9.2}{A})^2\cdot\SI{20}{\ohm} \approx \ergebnis{\SI{5078}{W}}$.\\
+Formel: $\sqrt3\cdot\SI{398.4}{V}\cdot\SI{9.2}{A}\cdot0{,}8 \approx \SI{5078}{W}$ \checkmark\ \ (wegen $\sqrt3U_\Delta = 3U_Y$ dasselbe wie $3U_YI\cos\varphi$).
+\typfehler{In die Leistungsformel $\sqrt3U_\Delta I\cos\varphi$ für $\varphi$ den Winkel des Stroms ($\ang{-36.87}$) oder den Winkel zwischen $\cx U_{12}$ und $\cx I_1$ einsetzen. $\varphi$ ist der Impedanzwinkel eines Strangs, also der Winkel zwischen Strang\emph{spannung} und Strang\emph{strom}.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Stern oder Dreieck?}{12}
+Ein Heizofen besteht aus drei Heizwiderständen mit je $R = \SI{100}{\ohm}$. Sie können in Stern oder in Dreieck an das Drehstromnetz geschaltet werden.
+\begin{teilaufgaben}
+  \item Welche Spannung liegt jeweils an einem Widerstand?
+  \item Berechnen Sie für beide Schaltungen die Strangströme, die Außenleiterströme und die Gesamtleistung.
+  \item Um welchen Faktor unterscheiden sich die Leistungen? (Diese Umschaltung nutzt man z.\,B.\ beim Stern-Dreieck-Anlauf von Motoren.)
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Spannungen}
+Stern: Strangspannung $U_Y = \SI{230}{V}$. \ Dreieck: Jeder Widerstand liegt zwischen zwei Außenleitern, also an $U_\Delta \approx \SI{398}{V}$.
+\schritt{b) Ströme und Leistungen}
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+ & Stern & Dreieck\\\midrule
+Strangstrom & $\SI{230}{V}/\SI{100}{\ohm} = \SI{2.3}{A}$ & $\SI{398}{V}/\SI{100}{\ohm} \approx \SI{3.98}{A}$\\
+Außenleiterstrom & $\SI{2.3}{A}$ (= Strangstrom) & $\sqrt3\cdot\SI{3.98}{A} = \SI{6.9}{A}$\\
+Leistung $3U_\text{Str}^2/R$ & $\ergebnis{\SI{1587}{W}}$ & $\ergebnis{\SI{4761}{W}}$\\\bottomrule
+\end{tabular}
+\end{center}
+\leitfrage{Warum ist der Außenleiterstrom bei Dreieckschaltung $\sqrt3$-mal so groß wie der Strangstrom?}
+Jeder Außenleiterstrom ist die Differenz zweier Strangströme, die um $\ang{120}$ gegeneinander verschoben sind -- genau wie bei den Spannungen in Aufgabe 20.1.
+\schritt{c) Faktor}
+$P_\Delta/P_Y = (U_\Delta/U_Y)^2 = \ergebnis{3}$.
+\typfehler{Bei der Dreieckschaltung die Strangspannung $\SI{230}{V}$ verwenden. In einer Dreieckschaltung gibt es keinen Sternpunkt und keinen Neutralleiter -- jeder Strang liegt an einer Außenleiterspannung.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Unsymmetrische Last mit Neutralleiter}{10}
+Nun sind die Stränge der Sternlast unterschiedlich: $R_1 = \SI{23}{\ohm}$, $R_2 = \SI{46}{\ohm}$, $R_3 = \SI{69}{\ohm}$ (rein ohmsch). Der Schalter S ist geschlossen.
+\begin{teilaufgaben}
+  \item Berechnen Sie die drei Außenleiterströme.
+  \item Berechnen Sie den Neutralleiterstrom $\cx I_\text{N}$ nach Betrag und Phase.
+  \item Ist ein Neutralleiterstrom ein Fehler?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Außenleiterströme}
+Mit Neutralleiter liegt weiterhin an jedem Strang seine Strangspannung:
+$\cx I_1 = \SI{10}{A}\cdot\eg{0}$, \ $\cx I_2 = \SI{5}{A}\cdot\eg{-120}$, \ $\cx I_3 = \SI{3.33}{A}\cdot\eg{120}$.
+\schritt{b) Neutralleiterstrom}
+\[
+  \cx I_\text{N} = \cx I_1+\cx I_2+\cx I_3 = \big[10 + (-2{,}5-\jj4{,}33) + (-1{,}67+\jj2{,}89)\big]\,\si{A}
+  = (5{,}83-\jj1{,}44)\,\si{A} \approx \ergebnis{\SI{6.01}{A}\cdot\eg{-13.9}}
+\]
+\schritt{c) Bewertung}
+Nein -- der Neutralleiter ist genau dafür da: Er führt den Differenzstrom einer unsymmetrischen Last zurück und hält die Strangspannungen bei $\SI{230}{V}$. Die Hausinstallation ist nie symmetrisch belastet.
+\typfehler{Die Beträge addieren ($\SI{18.3}{A}$) oder subtrahieren. Der Neutralleiterstrom ist eine \emph{Zeiger}summe.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Fiese Falle: Der Neutralleiter bricht}{14}
+Bei der Last aus Aufgabe 20.4 wird der Schalter S geöffnet (Neutralleiterbruch).
+\begin{teilaufgaben}
+  \item Stellen Sie mit dem Knotenpotentialverfahren eine Gleichung für die Spannung $\cx U_{0\text{N}}$ zwischen den Sternpunkten auf und zeigen Sie:
+  \[ \cx U_{0\text{N}} = \frac{\cx U_{1\text{N}}/R_1 + \cx U_{2\text{N}}/R_2 + \cx U_{3\text{N}}/R_3}{1/R_1+1/R_2+1/R_3} \]
+  \item Berechnen Sie $\cx U_{0\text{N}}$.
+  \item Berechnen Sie die Spannungen $U_{10}$, $U_{20}$, $U_{30}$ an den drei Strängen. Was bedeutet das für ein Gerät, das nur $\SI{230}{V}$ verträgt?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Knotengleichung}
+Bezugsknoten N, unbekannt ist nur $\cx U_{0\text{N}}$. Knotensatz am Sternpunkt 0 (ohne Neutralleiter):
+\[
+  \frac{\cx U_{1\text{N}}-\cx U_{0\text{N}}}{R_1} + \frac{\cx U_{2\text{N}}-\cx U_{0\text{N}}}{R_2} + \frac{\cx U_{3\text{N}}-\cx U_{0\text{N}}}{R_3} = 0
+\]
+Nach $\cx U_{0\text{N}}$ auflösen ergibt die angegebene Formel (ein „gewichteter Mittelwert“ der Strangspannungen).
+\schritt{b) Sternpunktverschiebung}
+Der Zähler ist genau $\cx I_\text{N}$ aus 20.4, der Nenner $\left(\frac1{23}+\frac1{46}+\frac1{69}\right)\si{S} = \frac{11}{138}\,\si{S}$:
+\[
+  \cx U_{0\text{N}} = \frac{\SI{6.01}{A}\cdot\eg{-13.9}}{\SI{0.0797}{S}} \approx \ergebnis{\SI{75.4}{V}\cdot\eg{-13.9}}
+\]
+\schritt{c) Strangspannungen}
+$\cx U_{k0} = \cx U_{k\text{N}}-\cx U_{0\text{N}}$:
+\[
+  U_{10} \approx \ergebnis{\SI{158}{V}},\qquad U_{20} \approx \ergebnis{\SI{261}{V}},\qquad U_{30} \approx \ergebnis{\SI{287}{V}}
+\]
+\leitfrage{Welcher Strang bekommt die kleinste Spannung?}
+Der mit dem \emph{kleinsten} Widerstand (größte Last) -- er „zieht“ den Sternpunkt zu sich. Die schwächer belasteten Stränge bekommen Überspannung: Geräte an Strang 3 werden mit $\SI{287}{V}$ betrieben und können zerstört werden. Deshalb darf der Neutralleiter in Hausinstallationen nie allein abgesichert oder abgeschaltet werden.
+\typfehler{Annehmen, dass ohne Neutralleiter einfach $\cx I_\text{N}$ „fehlt“ und sonst alles bleibt. Ohne Neutralleiter ändern sich \emph{alle} Strangspannungen und -ströme; man muss neu rechnen.}
+\end{loesung}
+
+\end{document}

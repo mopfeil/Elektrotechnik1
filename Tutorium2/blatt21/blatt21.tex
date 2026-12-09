@@ -1,0 +1,162 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{get-uebung}
+
+\blatt{21}{Transformator}{Kap.~5.9}
+
+\begin{document}
+
+\blattkopf{
+  \item mit dem Übersetzungsverhältnis $\ddot u = N_1/N_2$ Spannungen, Ströme und Widerstände des idealen Transformators umrechnen,
+  \item die Elemente des T-Ersatzschaltbilds erklären und aus Leerlauf- und Kurzschlussversuch berechnen,
+  \item mit dem vereinfachten Ersatzschaltbild das Verhalten eines belasteten Transformators abschätzen.
+}
+
+\begin{center}
+\begin{circuitikz}[scale=0.95, transform shape]
+  \draw (0,3) node[ocirc]{} to[R, l=$R_1$] (2,3) to[L, l=$L_{1\sigma}$] (4,3) -- (6,3)
+        to[L, l=$L'_{2\sigma}$] (8,3) to[R, l=$R'_2$, -o] (10,3);
+  \draw (0,0) node[ocirc]{} -- (10,0) node[ocirc]{};
+  \draw (4,3) to[R, l_=$R_\text{Fe}$, *-*] (4,0);
+  \draw (6,3) to[L, l=$L_\text{h}$, *-*] (6,0);
+  \draw (0,3) to[open, v<=$\cx U_1$] (0,0);
+  \draw (10,3) to[open, v^=$\cx U'_2$] (10,0);
+  \draw (0.4,3) node[above]{$\cx I_1$};
+  \draw (9.6,3) node[above]{$\cx I'_2$};
+\end{circuitikz}
+\par\small T-Ersatzschaltbild (Skript Kap.~5.9.2). Umrechnung: $R'_2 = \ddot u^2R_2$, $L'_{2\sigma} = \ddot u^2L_{2\sigma}$, $\cx U'_2 = \ddot u\,\cx U_2$, $\cx I'_2 = \cx I_2/\ddot u$.
+\end{center}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Idealer Transformator}{12}
+Ein idealer Transformator mit $N_1 = 400$ und $N_2 = 20$ Windungen liegt primärseitig an $U_1 = \SI{230}{V}$. Sekundärseitig ist ein Widerstand $R_\text{L} = \SI{2}{\ohm}$ angeschlossen.
+\begin{teilaufgaben}
+  \item Berechnen Sie $\ddot u$, $U_2$, $I_2$ und $I_1$.
+  \item Mit welchem Widerstand $R'_\text{L}$ „sieht“ die Primärseite die Last? Bestätigen Sie damit $I_1$.
+  \item Zeigen Sie, dass primär- und sekundärseitige Leistung übereinstimmen.
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Spannungen und Ströme}
+\[
+  \ddot u = \frac{N_1}{N_2} = \ergebnis{20},\qquad U_2 = \frac{U_1}{\ddot u} = \ergebnis{\SI{11.5}{V}},\qquad
+  I_2 = \frac{U_2}{R_\text{L}} = \ergebnis{\SI{5.75}{A}},\qquad I_1 = \frac{I_2}{\ddot u} = \ergebnis{\SI{0.2875}{A}}
+\]
+\leitfrage{Warum wird der Strom mit dem \emph{Kehrwert} des Übersetzungsverhältnisses übersetzt?}
+Der ideale Trafo ist verlustlos: $U_1I_1 = U_2I_2$. Wenn die Spannung um $\ddot u$ sinkt, muss der Strom um $\ddot u$ steigen.
+\schritt{b) Transformierter Widerstand}
+$R'_\text{L} = \ddot u^2R_\text{L} = 400\cdot\SI{2}{\ohm} = \ergebnis{\SI{800}{\ohm}}$, \quad $I_1 = \SI{230}{V}/\SI{800}{\ohm} = \SI{0.2875}{A}$ \checkmark
+\schritt{c) Leistung}
+$P_1 = \SI{230}{V}\cdot\SI{0.2875}{A} = \SI{66.1}{W}$, \quad $P_2 = \SI{11.5}{V}\cdot\SI{5.75}{A} = \SI{66.1}{W}$ \checkmark
+\typfehler{$R'_\text{L} = R_\text{L}/\ddot u^2$ rechnen. Merkhilfe: Auf der Seite mit der \emph{höheren} Spannung erscheinen alle Widerstände \emph{größer} (mehr Spannung bei weniger Strom).}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Leerlaufversuch}{12}
+An einem T-symmetrischen Transformator wird bei $f = \SI{50}{Hz}$ der Leerlaufversuch durchgeführt (Sekundärseite offen). Primärseitig gemessen: $U_1 = \SI{200}{V}$, $I_1 = \SI{1}{A}$, $P_1 = \SI{50}{W}$.
+\begin{teilaufgaben}
+  \item Begründen Sie, warum man im Leerlauf nur den Querzweig ($R_\text{Fe}\parallel L_\text{h}$) betrachten muss.
+  \item Berechnen Sie $R_\text{Fe}$ und $L_\text{h}$.
+  \item Statt der Wirkleistung wird der Phasenwinkel $\varphi_1 = \ang{80}$ gemessen ($U_1$, $I_1$ wie oben). Berechnen Sie $R_\text{Fe}$ und $L_\text{h}$ erneut.
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Leerlauf-Ersatzschaltbild}
+Sekundärseitig fließt kein Strom ($\cx I'_2 = 0$), $L'_{2\sigma}$ und $R'_2$ sind stromlos. Wegen $R_1 \ll R_\text{Fe}$ und $L_{1\sigma}\ll L_\text{h}$ fällt fast die ganze Spannung am Querzweig ab.
+\schritt{b) Bauelemente aus $P$}
+Parallelschaltung an $U_1$ $\Rightarrow$ Leistungen getrennt berechnen:
+\[
+  R_\text{Fe} = \frac{U_1^2}{P_1} = \frac{(\SI{200}{V})^2}{\SI{50}{W}} = \ergebnis{\SI{800}{\ohm}},\qquad
+  Q_1 = \sqrt{(U_1I_1)^2-P_1^2} = \sqrt{200^2-50^2}\,\si{var} \approx \SI{193.6}{var}
+\]
+\[
+  \omega L_\text{h} = \frac{U_1^2}{Q_1} \approx \SI{206.6}{\ohm}\quad\Rightarrow\quad L_\text{h} \approx \ergebnis{\SI{0.658}{H}}
+\]
+\schritt{c) Bauelemente aus $\varphi$}
+$P_1 = U_1I_1\cos\ang{80} \approx \SI{34.7}{W}$, \ $Q_1 = U_1I_1\sin\ang{80} \approx \SI{197.0}{var}$:
+\[
+  R_\text{Fe} \approx \ergebnis{\SI{1152}{\ohm}},\qquad L_\text{h} = \frac{U_1^2}{\omega Q_1} \approx \ergebnis{\SI{0.646}{H}}
+\]
+\typfehler{$R_\text{Fe} = U_1/I_1$ rechnen. $U_1/I_1$ ist der Betrag der Impedanz des \emph{gesamten} Querzweigs. Bei Parallelschaltungen arbeitet man am besten mit den Leistungen, weil an beiden Elementen dieselbe Spannung liegt.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Kurzschlussversuch}{14}
+An einem zweiten T-symmetrischen Transformator ($\ddot u = 10$, primäre Nennspannung $U_{1\text{N}} = \SI{230}{V}$) wird der Kurzschlussversuch durchgeführt: Sekundärseite kurzgeschlossen, primärseitige Spannung langsam erhöht, bis der Nennstrom fließt. Gemessen: $U_{1\text{k}} = \SI{5}{V}$, $I_{1\text{N}} = \SI{10}{A}$, $P_\text{k} = \SI{20}{W}$.
+\begin{teilaufgaben}
+  \item Zeichnen Sie das Kurzschluss-Ersatzschaltbild und begründen Sie, warum der Querzweig entfällt.
+  \item Berechnen Sie $R_\text{k} = R_1+R'_2$ und $L_\text{k} = L_{1\sigma}+L'_{2\sigma}$.
+  \item Berechnen Sie mit der T-Symmetrie $R_1$, $R'_2$, $L_{1\sigma}$, $L'_{2\sigma}$ sowie die realen sekundärseitigen Werte $R_2$ und $L_{2\sigma}$.
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) KS-Ersatzschaltbild}
+Der Kurzschluss liegt parallel zum Querzweig hinter den kleinen Längsimpedanzen $R'_2$, $L'_{2\sigma}$. Da der Querzweig sehr hochohmig ist, fließt fast der ganze Strom durch den Kurzschluss. Übrig bleibt die Reihenschaltung $R_\text{k}$ -- $L_\text{k}$.
+\schritt{b) Kurzschlussimpedanz}
+\[
+  R_\text{k} = \frac{P_\text{k}}{I_{1\text{N}}^2} = \frac{\SI{20}{W}}{\SI{100}{A^2}} = \ergebnis{\SI{0.2}{\ohm}},\qquad
+  Q_\text{k} = \sqrt{(\SI{50}{VA})^2-(\SI{20}{W})^2} \approx \SI{45.8}{var}
+\]
+\[
+  \omega L_\text{k} = \frac{Q_\text{k}}{I_{1\text{N}}^2} \approx \SI{0.458}{\ohm}\quad\Rightarrow\quad L_\text{k} \approx \ergebnis{\SI{1.46}{mH}}
+\]
+\schritt{c) Aufteilen und zurückrechnen}
+\leitfrage{Was besagt die T-Symmetrie?}
+$R_1 = R'_2$ und $L_{1\sigma} = L'_{2\sigma}$ -- die Längsimpedanzen werden je zur Hälfte aufgeteilt.
+\[
+  R_1 = R'_2 = \ergebnis{\SI{0.1}{\ohm}},\qquad L_{1\sigma} = L'_{2\sigma} \approx \ergebnis{\SI{0.73}{mH}}
+\]
+\[
+  R_2 = \frac{R'_2}{\ddot u^2} = \ergebnis{\SI{1}{m\ohm}},\qquad L_{2\sigma} = \frac{L'_{2\sigma}}{\ddot u^2} \approx \ergebnis{\SI{7.3}{\micro H}}
+\]
+Plausibel: Die Sekundärwicklung (wenige, dicke Windungen) hat einen viel kleineren Widerstand.
+\typfehler{Bei der Rückrechnung mit $\ddot u^2$ multiplizieren statt teilen. Gestrichene Größen sind auf die Primärseite \emph{umgerechnet}; zurück zur Sekundärseite geht es mit der Umkehroperation.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Belasteter Transformator}{12}
+Der Transformator aus Aufgabe 21.3 wird an $U_1 = \SI{230}{V}$ betrieben und sekundärseitig mit $R_\text{L} = \SI{0.5}{\ohm}$ belastet. Vernachlässigen Sie den Querzweig.
+\begin{teilaufgaben}
+  \item Zeichnen Sie das vereinfachte Ersatzschaltbild und tragen Sie die auf die Primärseite umgerechnete Last ein.
+  \item Berechnen Sie $\cx I_1$ (Bezug $\cx U_1 = \SI{230}{V}\cdot\eg{0}$).
+  \item Berechnen Sie die Sekundärspannung $U_2$ und vergleichen Sie sie mit dem Leerlaufwert $U_1/\ddot u$.
+  \item Wie groß sind die Wicklungsverluste? Wie groß ist der Wirkungsgrad (ohne Eisenverluste)?
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Ersatzschaltbild}
+Reihenschaltung aus $R_\text{k} = \SI{0.2}{\ohm}$, $\omega L_\text{k} = \SI{0.458}{\ohm}$ und $R'_\text{L} = \ddot u^2R_\text{L} = \SI{50}{\ohm}$ an $\cx U_1$.
+\schritt{b) Primärstrom}
+\[
+  \cx I_1 = \frac{\SI{230}{V}}{(50{,}2+\jj0{,}458)\,\si{\ohm}} \approx \ergebnis{\SI{4.58}{A}\cdot\eg{-0.52}}
+\]
+\schritt{c) Sekundärspannung}
+$U'_2 = I_1R'_\text{L} \approx \SI{229.1}{V}$, \ $U_2 = U'_2/\ddot u \approx \ergebnis{\SI{22.9}{V}}$ statt $\SI{23}{V}$ im Leerlauf -- ein Spannungsabfall von nur $\SI{0.4}{\percent}$.
+\schritt{d) Verluste und Wirkungsgrad}
+$P_\text{Cu} = I_1^2R_\text{k} \approx \SI{4.2}{W}$, \ $P_2 = I_1^2R'_\text{L} \approx \SI{1049.5}{W}$, \
+$\eta = \dfrac{P_2}{P_2+P_\text{Cu}} \approx \ergebnis{\SI{99.6}{\percent}}$.\\
+(Mit Eisenverlusten -- bei Nennspannung etwa $U_1^2/R_\text{Fe}$ -- sinkt der Wirkungsgrad etwas.)
+\typfehler{$R_\text{L}$ unumgerechnet in die primärseitige Rechnung einsetzen. Im Ersatzschaltbild müssen alle Größen auf \emph{dieselbe} Seite bezogen sein.}
+\end{loesung}
+
+% -------------------------------------------------------------------
+\begin{aufgabe}{Fiese Falle: Kurzschlussversuch mit Nennspannung}{8}
+Ein Praktikant schließt den Transformator aus Aufgabe 21.3 sekundärseitig kurz und legt primärseitig direkt die Nennspannung $\SI{230}{V}$ an.
+\begin{teilaufgaben}
+  \item Welcher Primärstrom würde fließen? Vergleichen Sie mit dem Nennstrom.
+  \item Welche Kenngröße beschreibt dieses Verhalten? Berechnen Sie die relative Kurzschlussspannung $u_\text{k} = U_{1\text{k}}/U_{1\text{N}}$.
+\end{teilaufgaben}
+\end{aufgabe}
+
+\begin{loesung}
+\schritt{a) Dauerkurzschlussstrom}
+$|\cx Z_\text{k}| = U_{1\text{k}}/I_{1\text{N}} = \SI{0.5}{\ohm}$, \quad $I_1 = \dfrac{\SI{230}{V}}{\SI{0.5}{\ohm}} = \ergebnis{\SI{460}{A}}$ -- das 46-fache des Nennstroms. Die Wicklungen würden in kürzester Zeit zerstört.
+\schritt{b) Kurzschlussspannung}
+$u_\text{k} = \dfrac{\SI{5}{V}}{\SI{230}{V}} \approx \ergebnis{\SI{2.2}{\percent}}$. Allgemein gilt $I_\text{Dauer-KS}/I_\text{N} = 1/u_\text{k}$. Ein kleines $u_\text{k}$ bedeutet eine „steife“ Spannung, aber hohe Kurzschlussströme.
+\typfehler{Glauben, der Kurzschlussversuch werde bei Nennspannung durchgeführt. Im Skript ausdrücklich: Spannung \emph{langsam} erhöhen, bis der Nenn\emph{strom} fließt.}
+\end{loesung}
+
+\end{document}
